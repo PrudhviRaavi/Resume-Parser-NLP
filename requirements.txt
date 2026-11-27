@@ -1,0 +1,10 @@
+streamlit
+spacy
+nltk
+PyMuPDF
+python-docx
+pandas
+numpy
+plotly
+scikit-learn
+Pillow
