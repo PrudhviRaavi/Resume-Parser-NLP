@@ -21,33 +21,27 @@ def extract_email(text: str) -> Optional[str]:
 # 2. PHONE NUMBER EXTRACTION
 # =========================================================
 
-def extract_phone(text: str) -> Optional[str]:
-    """
-    Extract an Indian or international phone number.
 
-    Supports common formats such as:
-    +91 9876543210
-    9876543210
-    +1 234 567 8901
-    """
+def extract_phone(text: str) -> Optional[str]:
+    """Extract Indian or international phone numbers."""
+
+    if not isinstance(text, str):
+        return None
 
     pattern = (
         r"(?<!\d)"
-        r"(?:\+?\d{1,3}[\s.-]?)?"
-        r"(?:\(?\d{3,5}\)?[\s.-]?)?"
-        r"\d{5,10}"
+        r"(?:\+\d{1,3}[\s.-]?)?"
+        r"(?:\(?\d{2,5}\)?[\s.-]?)?"
+        r"(?:\d[\s.-]?){5,10}"
         r"(?!\d)"
     )
 
-    candidates = re.findall(pattern, text)
-
-    for candidate in candidates:
-
+    for match in re.finditer(pattern, text):
+        candidate = match.group(0).strip()
         digits = re.sub(r"\D", "", candidate)
 
-        # Accept common phone lengths.
         if 10 <= len(digits) <= 13:
-            return candidate.strip()
+            return candidate
 
     return None
 
@@ -59,18 +53,19 @@ def extract_phone(text: str) -> Optional[str]:
 def extract_linkedin(text: str) -> Optional[str]:
     """Extract a LinkedIn profile URL."""
 
+    if not isinstance(text, str):
+        return None
+
     pattern = (
         r"(?:https?://)?(?:www\.)?"
-        r"linkedin\.com/in/[A-Za-z0-9_-]+/?"
+        r"linkedin\.com/"
+        r"(?:in/)?"
+        r"[A-Za-z0-9_-]+/?"
     )
 
     match = re.search(pattern, text, re.IGNORECASE)
 
-    if match:
-        return match.group(0)
-
-    return None
-
+    return match.group(0) if match else None
 
 # =========================================================
 # 4. GITHUB PROFILE EXTRACTION

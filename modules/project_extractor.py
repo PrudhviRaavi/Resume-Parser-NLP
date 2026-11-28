@@ -27,29 +27,25 @@ def _normalize_heading(text):
 def _is_heading(line, headings):
     """Check whether a line matches one of the supplied headings."""
     normalized = _normalize_heading(line)
-    return normalized in {
+    normalized_headings = {
         _normalize_heading(heading) for heading in headings
     }
+    return normalized in normalized_headings
 
 
 def extract_project_sections(text):
-    """
-    Extract the Projects section from resume text.
-
-    Returns a list of detected project section contents.
-    """
+    """Extract the contents of detected Projects sections."""
     if not isinstance(text, str):
         raise ProjectExtractionError("Input must be a string.")
 
     if not text.strip():
         raise ProjectExtractionError("Input text cannot be empty.")
 
-    lines = text.splitlines()
     sections = []
     current_section = []
     inside_project_section = False
 
-    for line in lines:
+    for line in text.splitlines():
         cleaned_line = line.strip()
 
         if _is_heading(cleaned_line, PROJECT_SECTION_HEADINGS):
@@ -91,7 +87,7 @@ def _clean_project_title(line):
     """Clean a possible project title."""
     line = line.strip()
 
-    line = re.sub(r"^[\-\*\•\▪\●\d\.\)\s]+", "", line)
+    line = re.sub(r"^[\s\d.)\-*•▪●]+", "", line)
 
     line = re.sub(
         r"^(project name|project)\s*:\s*",
@@ -100,6 +96,7 @@ def _clean_project_title(line):
         flags=re.IGNORECASE,
     )
 
+    # Remove a technology-stack suffix, if present.
     line = re.split(
         r"\s+\|\s+|\s+—\s+|\s+–\s+",
         line,
@@ -110,18 +107,32 @@ def _clean_project_title(line):
 
 
 def _is_project_title_candidate(line):
-    """Determine whether a line could represent a project title."""
-    cleaned = _clean_project_title(line)
+    """Determine whether a line is likely to be a project title."""
+    original = line.strip()
+
+    if not original:
+        return False
+
+    # Project descriptions commonly begin with bullet characters.
+    if original.startswith(("-", "*", "•", "▪", "●", "‣", "◦")):
+        return False
+
+    cleaned = _clean_project_title(original)
 
     if not cleaned:
+        return False
+        # Ignore lines containing URLs, including labeled links.
+    if re.search(r"(https?://|www\.)", cleaned, re.IGNORECASE):
         return False
 
     normalized = _normalize_heading(cleaned)
 
-    if normalized in {
+    excluded_titles = {
         _normalize_heading(item)
         for item in PROJECT_TITLE_EXCLUSIONS
-    }:
+    }
+
+    if normalized in excluded_titles:
         return False
 
     if len(cleaned) > 100:
@@ -133,22 +144,95 @@ def _is_project_title_candidate(line):
     if re.match(r"^(https?://|www\.)", cleaned, re.IGNORECASE):
         return False
 
+    # Ignore link labels and metadata lines.
+    link_labels = {
+        _normalize_heading(item)
+        for item in PROJECT_LINK_KEYWORDS
+    }
+
+    if normalized in link_labels:
+        return False
+
     if re.match(
-        r"^(technologies|tech stack|tools used|description)\s*:",
+        r"^(technologies|tech stack|tools used|description|"
+        r"skills summary|relevant coursework)\s*:",
         cleaned,
         re.IGNORECASE,
     ):
         return False
 
+    # Description lines usually begin with action words.
+    description_starters = {
+        item.lower()
+        for item in PROJECT_DESCRIPTION_KEYWORDS
+    }
+
+    first_word = re.match(r"[A-Za-z]+", cleaned)
+
+    if first_word and first_word.group(0).lower() in description_starters:
+        return False
+
     return True
 
 
-def extract_project_names(text):
-    """
-    Extract possible project names from project text.
+def _extract_project_entries(text):
+    """Split project text into title and associated content entries."""
+    lines = text.splitlines()
 
-    Uses paragraph boundaries and title-line heuristics.
-    """
+    title_positions = []
+
+    for index, line in enumerate(lines):
+        if _is_project_title_candidate(line):
+            title_positions.append(index)
+
+    entries = []
+
+    for position, start in enumerate(title_positions):
+        end = (
+            title_positions[position + 1]
+            if position + 1 < len(title_positions)
+            else len(lines)
+        )
+
+        title = _clean_project_title(lines[start])
+
+        if not title:
+            continue
+
+        content_lines = []
+
+        for line in lines[start + 1:end]:
+            cleaned = line.strip()
+
+            if not cleaned:
+                continue
+
+            # Exclude standalone link labels and raw URLs from descriptions.
+            normalized = _normalize_heading(cleaned)
+
+            link_labels = {
+                _normalize_heading(item)
+                for item in PROJECT_LINK_KEYWORDS
+            }
+
+            if normalized in link_labels:
+                continue
+
+            if re.match(r"^(https?://|www\.)", cleaned, re.IGNORECASE):
+                continue
+
+            content_lines.append(cleaned)
+
+        entries.append({
+            "title": title,
+            "description": " ".join(content_lines).strip(),
+        })
+
+    return entries
+
+
+def extract_project_names(text):
+    """Extract unique project names."""
     if not isinstance(text, str):
         raise ProjectExtractionError("Input must be a string.")
 
@@ -156,39 +240,21 @@ def extract_project_names(text):
         raise ProjectExtractionError("Input text cannot be empty.")
 
     project_text = _get_project_text(text)
+    entries = _extract_project_entries(project_text)
 
-    paragraphs = re.split(r"\n\s*\n", project_text)
+    names = []
 
-    project_names = []
+    for entry in entries:
+        title = entry["title"]
 
-    for paragraph in paragraphs:
-        lines = [
-            line.strip()
-            for line in paragraph.splitlines()
-            if line.strip()
-        ]
+        if title not in names:
+            names.append(title)
 
-        if not lines:
-            continue
-
-        first_line = lines[0]
-
-        if _is_project_title_candidate(first_line):
-            title = _clean_project_title(first_line)
-
-            if title and title not in project_names:
-                project_names.append(title)
-
-    return project_names
+    return names
 
 
 def extract_project_descriptions(text):
-    """
-    Extract project description paragraphs.
-
-    The first line of each detected project paragraph is treated as
-    the project title; remaining lines form its description.
-    """
+    """Extract descriptions associated with detected project titles."""
     if not isinstance(text, str):
         raise ProjectExtractionError("Input must be a string.")
 
@@ -196,37 +262,13 @@ def extract_project_descriptions(text):
         raise ProjectExtractionError("Input text cannot be empty.")
 
     project_text = _get_project_text(text)
-    paragraphs = re.split(r"\n\s*\n", project_text)
+    entries = _extract_project_entries(project_text)
 
-    descriptions = []
-
-    for paragraph in paragraphs:
-        lines = [
-            line.strip()
-            for line in paragraph.splitlines()
-            if line.strip()
-        ]
-
-        if len(lines) < 2:
-            continue
-
-        if not _is_project_title_candidate(lines[0]):
-            continue
-
-        description_lines = lines[1:]
-
-        description = " ".join(description_lines)
-
-        description = re.sub(
-            r"\s+",
-            " ",
-            description,
-        ).strip()
-
-        if description:
-            descriptions.append(description)
-
-    return descriptions
+    return [
+        entry["description"]
+        for entry in entries
+        if entry["description"]
+    ]
 
 
 def _flatten_skill_results(skill_results):
@@ -247,10 +289,7 @@ def _flatten_skill_results(skill_results):
 
 
 def extract_project_technologies(text):
-    """
-    Extract technologies mentioned in project-related text
-    using the existing technical skills extractor.
-    """
+    """Extract technologies mentioned in project-related text."""
     if not isinstance(text, str):
         raise ProjectExtractionError("Input must be a string.")
 
@@ -266,9 +305,7 @@ def extract_project_technologies(text):
 
 
 def extract_project_links(text):
-    """
-    Extract GitHub, GitLab, Bitbucket and live project links.
-    """
+    """Extract GitHub, GitLab, Bitbucket and live project links."""
     if not isinstance(text, str):
         raise ProjectExtractionError("Input must be a string.")
 
@@ -292,7 +329,6 @@ def extract_project_links(text):
             continue
 
         seen_urls.add(url)
-
         lowered_url = url.lower()
 
         if any(
@@ -319,26 +355,17 @@ def extract_project_links(text):
 
 
 def extract_project_information(text):
-    """
-    Extract all available project information from resume text.
-    """
+    """Extract all available project information from resume text."""
     if not isinstance(text, str):
         raise ProjectExtractionError("Input must be a string.")
 
     if not text.strip():
         raise ProjectExtractionError("Input text cannot be empty.")
 
-    project_text = _get_project_text(text)
-
-    project_names = extract_project_names(project_text)
-    descriptions = extract_project_descriptions(project_text)
-    technologies = extract_project_technologies(project_text)
-    links = extract_project_links(project_text)
-
     return {
-        "project_names": project_names,
-        "project_descriptions": descriptions,
-        "technologies": technologies,
-        "project_links": links,
+        "project_names": extract_project_names(text),
+        "project_descriptions": extract_project_descriptions(text),
+        "technologies": extract_project_technologies(text),
+        "project_links": extract_project_links(text),
         "project_sections": extract_project_sections(text),
     }

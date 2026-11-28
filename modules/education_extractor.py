@@ -44,10 +44,8 @@ def extract_degrees(text):
 
 def extract_institutions(text):
     """
-    Identify lines that appear to contain institution names.
-
-    This is a heuristic: it uses institution-related keywords
-    and does not guarantee that every detected line is an institution.
+    Identify likely educational institution names
+    while ignoring achievement and description bullets.
     """
 
     if not isinstance(text, str):
@@ -61,6 +59,10 @@ def extract_institutions(text):
         if not cleaned_line:
             continue
 
+        # Ignore bullet-point descriptions and achievements.
+        if re.match(r"^[\s•●▪◦‣*\-]", cleaned_line):
+            continue
+
         lowered_line = cleaned_line.lower()
 
         if any(
@@ -69,33 +71,92 @@ def extract_institutions(text):
         ):
             institutions.append(cleaned_line)
 
-    # Remove duplicate lines while preserving their original order.
     return list(dict.fromkeys(institutions))
+
 
 
 def extract_academic_years(text):
     """
-    Extract year values and year ranges.
+    Extract academic years only from the Education section.
 
-    Examples:
-        2022 - 2026
-        2022-2026
-        2026
+    Supports:
+    2024 - 2028
+    Jul 2024 - May 2028
+    2022
     """
 
     if not isinstance(text, str):
         raise EducationExtractionError("Input must be a string.")
 
+    lines = text.splitlines()
+
+    education_lines = []
+    inside_education = False
+    education_heading_found = False
+
+    stop_headings = {
+        "experience",
+        "work experience",
+        "professional experience",
+        "internships",
+        "projects",
+        "skills",
+        "skills summary",
+        "technical skills",
+        "certifications",
+        "achievements",
+        "leadership and achievements",
+        "awards",
+    }
+
+    for line in lines:
+        cleaned_line = line.strip()
+        normalized_line = cleaned_line.lower().strip(" :#")
+
+        if normalized_line == "education":
+            inside_education = True
+            education_heading_found = True
+            continue
+
+        if inside_education and normalized_line in stop_headings:
+            break
+
+        if inside_education:
+            education_lines.append(cleaned_line)
+
+    # Preserve compatibility with resumes that have no Education heading.
+    if not education_heading_found:
+        education_text = text
+    else:
+        education_text = "\n".join(education_lines)
+
     year_pattern = re.compile(
-        r"(?<!\d)(?:19|20)\d{2}"
-        r"(?:\s*[-–—]\s*(?:19|20)\d{2})?"
-        r"(?!\d)"
+        r"(?<!\d)"
+        r"(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|"
+        r"May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|"
+        r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+)?"
+        r"((?:19|20)\d{2})"
+        r"(?:\s*[-–—]\s*"
+        r"(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|"
+        r"May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|"
+        r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+)?"
+        r"((?:19|20)\d{2}))?"
+        r"(?!\d)",
+        re.IGNORECASE,
     )
 
     years = []
 
-    for match in year_pattern.finditer(text):
-        value = re.sub(r"\s+", "", match.group())
+    for match in year_pattern.finditer(education_text):
+        start_year = match.group(1)
+        end_year = match.group(2)
+
+        value = (
+            f"{start_year}-{end_year}"
+            if end_year
+            else start_year
+        )
+
         years.append(value)
 
     return list(dict.fromkeys(years))
