@@ -1,0 +1,60 @@
+
+ALEX MORGAN
+alex.morgan@email.com | +1 555 234 7890
+LinkedIn: linkedin.com/in/alexmorgan
+
+PROFESSIONAL SUMMARY
+Software developer with experience building web applications,
+REST APIs, and machine learning solutions.
+
+TECHNICAL SKILLS
+Programming: Python, Java, JavaScript
+Frameworks: React, Node.js, FastAPI
+Databases: MySQL, PostgreSQL
+Tools: Git, Docker, VS Code
+
+EDUCATION
+Bachelor of Technology in Computer Science
+North Valley University | 2022 - 2026
+CGPA: 8.7/10
+
+INTERNSHIP EXPERIENCE
+Software Developer Intern | BrightTech Solutions
+June 2025 - August 2025
+- Developed REST APIs using Python and FastAPI.
+- Improved application performance and database queries.
+
+WORK EXPERIENCE
+Junior Web Developer | Cloud Systems Ltd.
+September 2025 - Present
+- Built responsive frontend applications using React.
+- Integrated backend services and authentication.
+
+PERSONAL PROJECTS
+1. Resume Parser NLP
+   - Built a resume parsing application using Python and spaCy.
+   - Implemented skill extraction and section detection.
+   Technologies: Python, spaCy, Streamlit
+   GitHub: https://github.com/example/resume-parser
+
+2. Smart Expense Tracker
+   - Developed a personal expense tracking application.
+   - Added authentication and expense analytics.
+   Technologies: React, Node.js, MongoDB
+
+CERTIFICATIONS
+Python Programming Certificate | Example Academy | 2025
+AWS Cloud Practitioner | Amazon Web Services | 2026
+
+ACHIEVEMENTS
+- Winner of the university-level coding competition.
+- Recognized for outstanding project development.
+
+PUBLICATIONS
+Research paper on NLP-based document processing.
+
+LANGUAGES
+English, German
+
+INTERESTS
+Open-source development, problem solving
