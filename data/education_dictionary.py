@@ -19,6 +19,8 @@ DEGREE_DICTIONARY = {
     "Bachelor of Science": [
         "B.Sc",
         "BSc",
+        "B.S.",
+        "BS",
         "Bachelor of Science",
     ],
     "Bachelor of Arts": [
@@ -52,6 +54,8 @@ DEGREE_DICTIONARY = {
     "Master of Science": [
         "M.Sc",
         "MSc",
+        "M.S.",
+        "MS",
         "Master of Science",
     ],
     "Master of Arts": [

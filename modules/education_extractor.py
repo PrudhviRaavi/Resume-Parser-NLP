@@ -23,12 +23,15 @@ class EducationExtractionError(Exception):
 
 
 def _get_education_source_text(text: str) -> str:
-    """Return detected education section content, or full text if none found."""
+    """Return detected education section content, or full text only if no sections exist."""
     try:
         sections = detect_sections(text)
         edu_sections = extract_section_content(sections, "education")
         if edu_sections:
             return "\n\n".join(edu_sections)
+        if sections:
+            # Other sections exist, so this resume genuinely has no Education section.
+            return ""
     except Exception:
         pass
     return text
@@ -36,14 +39,14 @@ def _get_education_source_text(text: str) -> str:
 
 def _extract_field_of_study(line: str) -> str | None:
     """Extract field of study from a degree line if clearly stated."""
-    # e.g. "Bachelor of Technology in Computer Science"
+    # e.g. "Bachelor of Technology in Computer Science (Cybersecurity)"
     match = re.search(
-        r"\b(?:in|of)\s+([A-Za-z][A-Za-z\s&/,+-]{2,60})$",
+        r"\b(?:in|of)\s+([A-Za-z][A-Za-z\s&/,+()-]{2,80})$",
         line.strip(),
         re.IGNORECASE,
     )
     if match:
-        candidate = re.split(r"\s*(?:\||,|\(|\d{4})", match.group(1))[0].strip(" .,-|")
+        candidate = re.split(r"\s*(?:\||,|\d{4})", match.group(1))[0].strip(" .,-|")
         lowered = candidate.lower()
         if candidate and not any(kw in lowered for kw in INSTITUTION_KEYWORDS):
             return candidate
@@ -64,18 +67,27 @@ def extract_degrees(text):
     if not isinstance(text, str):
         raise EducationExtractionError("Input must be a string.")
 
+    from modules.skill_extractor import find_ignored_spans
+
+    ignored_spans = find_ignored_spans(text)
     degrees_found = set()
 
     for standard_name, aliases in DEGREE_DICTIONARY.items():
         for alias in aliases:
+            flags = 0 if len(alias) <= 2 else re.IGNORECASE
             pattern = re.compile(
                 r"(?<![A-Za-z0-9])"
                 + re.escape(alias)
                 + r"(?![A-Za-z0-9])",
-                re.IGNORECASE,
+                flags,
             )
 
-            if pattern.search(text):
+            for match in pattern.finditer(text):
+                if any(
+                    match.start() < end and match.end() > start
+                    for start, end in ignored_spans
+                ):
+                    continue
                 degrees_found.add(standard_name)
                 break
 

@@ -106,30 +106,76 @@ NON_PORTFOLIO_DOMAINS = (
 )
 
 
+def _extract_header_lines(text: str, max_lines: int = 12) -> list[str]:
+    """Return top header lines before the first non-personal-info section heading."""
+    try:
+        from data.section_dictionary import HEADING_TO_CATEGORY
+        from modules.nlp.section_detector import normalize_heading
+    except Exception:
+        HEADING_TO_CATEGORY = {}
+        normalize_heading = lambda s: s.strip().lower()
+
+    header_lines = []
+    for raw_ln in text.splitlines():
+        stripped = raw_ln.strip()
+        if not stripped:
+            continue
+        if re.fullmatch(r"-+\s*Page\s+\d+\s*-+", stripped, re.IGNORECASE):
+            continue
+        cat = HEADING_TO_CATEGORY.get(normalize_heading(stripped))
+        if cat and cat != "personal_info":
+            break
+        header_lines.append(stripped)
+        if len(header_lines) >= max_lines:
+            break
+    return header_lines
+
+
 def extract_portfolio(text: str) -> Optional[str]:
     """Extract a personal website or portfolio URL if present."""
     if not isinstance(text, str) or not text.strip():
         return None
 
-    # 1. Explicitly labeled portfolio / website URL.
+    header_lines = _extract_header_lines(text, max_lines=15)
+    header_text = "\n".join(header_lines)
+
+    # 1. Explicitly labeled portfolio / website URL in header (with or without scheme).
     labeled = re.search(
         r"(?:portfolio|website|personal\s+site|blog)\s*[:\-]\s*"
-        r"((?:https?://|www\.)[^\s<>\]\[(),;]+)",
-        text,
+        r"((?:https?://|www\.)[^\s<>\]\[(),;]+|[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:/[^\s<>\]\[(),;]*)?)",
+        header_text,
         re.IGNORECASE,
     )
     if labeled:
         return labeled.group(1).rstrip(".,;:")
 
-    # 2. Standalone non-social URL in the top 15 lines (header area).
-    header_text = "\n".join(text.splitlines()[:15])
+    # 2. Standalone non-social URL in the header area.
     for match in re.finditer(r"(?:https?://|www\.)[^\s<>\]\[(),;]+", header_text, re.IGNORECASE):
         url = match.group(0).rstrip(".,;:")
         lowered = url.lower()
         if not any(domain in lowered for domain in NON_PORTFOLIO_DOMAINS):
             return url
 
+    # 3. Bare portfolio hosts without scheme (e.g. user.github.io, behance.net/user).
+    bare_host = re.search(
+        r"\b(?:[a-z0-9-]+\.(?:github\.io|vercel\.app|netlify\.app|pages\.dev|webflow\.io|carrd\.co)|"
+        r"(?:behance\.net|dribbble\.com|kaggle\.com)/[A-Za-z0-9_.-]+)\b",
+        header_text,
+        re.IGNORECASE,
+    )
+    if bare_host:
+        return bare_host.group(0).rstrip(".,;:")
+
     return None
+
+
+NON_LOCATION_TERMS = {
+    "cybersecurity", "cyber security", "computer science", "artificial intelligence",
+    "machine learning", "deep learning", "data science", "information technology",
+    "software engineering", "cloud computing", "blockchain", "iot", "nlp",
+    "b.tech", "btech", "m.tech", "mtech", "b.e", "b.sc", "bsc", "m.sc", "msc",
+    "bca", "mca", "mba", "phd", "cse", "ece", "eee", "ai", "ml",
+}
 
 
 def extract_location(text: str) -> Optional[str]:
@@ -148,19 +194,34 @@ def extract_location(text: str) -> Optional[str]:
         if candidate and len(candidate) <= 80:
             return candidate
 
-    # 2. Header area (first 10 non-empty lines) using spaCy GPE/LOC entities.
-    header_lines = [line.strip() for line in text.splitlines() if line.strip()][:10]
+    # 2. Header area (stop at the first non-personal-info section heading).
+    header_lines = _extract_header_lines(text, max_lines=10)
+    if not header_lines:
+        return None
+
+    candidate_name = extract_name(text) or ""
+    name_tokens = {tok.lower() for tok in candidate_name.split() if tok}
+
     header_text = "\n".join(header_lines)
     try:
         from modules.nlp.nlp_engine import process_text
+        from modules.skill_extractor import SKILL_PATTERNS
 
         doc = process_text(header_text)
-        locations = [
-            ent.text.strip()
-            for ent in doc.ents
-            if ent.label_ in {"GPE", "LOC"}
-            and not re.search(r"https?://|www\.|@", ent.text, re.IGNORECASE)
-        ]
+        locations = []
+        for ent in doc.ents:
+            if ent.label_ not in {"GPE", "LOC"}:
+                continue
+            ent_text = ent.text.strip()
+            lowered = ent_text.lower()
+            if re.search(r"https?://|www\.|@", ent_text, re.IGNORECASE):
+                continue
+            if lowered in NON_LOCATION_TERMS or lowered in name_tokens:
+                continue
+            if any(item["pattern"].fullmatch(ent_text) for item in SKILL_PATTERNS):
+                continue
+            locations.append(ent_text)
+
         if locations:
             return ", ".join(dict.fromkeys(locations[:2]))
     except Exception:

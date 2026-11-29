@@ -19,6 +19,10 @@ ACHIEVEMENT_SECTION_HEADINGS = [
     "awards and achievements",
     "honors and awards",
     "honours and awards",
+    "leadership and achievements",
+    "leadership achievements",
+    "extracurricular achievements",
+    "honors and recognition",
 ]
 
 NON_CERTIFICATION_SECTION_HEADINGS = [

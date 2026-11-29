@@ -169,6 +169,76 @@ def test_invalid_and_empty_inputs():
     print("Invalid & empty input handling: PASSED")
 
 
+def test_real_world_pdf_edge_cases():
+    from analytics.resume_scorer import calculate_resume_score
+
+    pdf_like_resume = """
+--- Page 1 ---
+ALEX RIVERA
+alex.rivera@example.com | +91 9876543210 | alexrivera.github.io
+EDUCATION
+B.Tech. in Computer Science (Cybersecurity)
+National Institute of Technology | 2022 - 2026
+CGPA: 8.9/10
+
+EXPERIENCE
+Software Developer Intern
+BrightTech Solutions | Jun 2024 - Aug 2024
+- Built REST APIs using Python and FastAPI.
+
+PROJECTS
+Network Intrusion Detector
+- Built a real-time intrusion detection system using Python and Scikit-learn
+to classify network traffic.
+GitHub: https://github.com/alexrivera/ids-ml
+
+CERTIFICATIONS
+- AWS Cloud Practitioner | Amazon Web Services | 2025
+- Google Cybersecurity Certificate | Coursera | 2024
+
+LEADERSHIP AND ACHIEVEMENTS
+- Led a 4-member team to win first place in the national hackathon.
+- Mentored 30+ junior students in competitive programming.
+"""
+    result = parse_resume(pdf_like_resume)
+
+    # 1. Cybersecurity specialization must not be misclassified as location.
+    assert result["personal_information"]["location"] is None, (
+        f"Unexpected location: {result['personal_information']['location']}"
+    )
+    # 2. Bare github.io portfolio must be detected.
+    assert result["personal_information"]["portfolio"] == "alexrivera.github.io"
+    # 3. Education field of study preserves specialization.
+    assert len(result["education"]["entries"]) == 1
+    assert result["education"]["entries"][0]["field_of_study"] == "Computer Science (Cybersecurity)"
+    # 4. Two-line experience heading is grouped into 1 internship entry.
+    assert len(result["internships"]) == 1
+    assert result["internships"][0]["organization"] == "BrightTech Solutions"
+    # 5. Wrapped lowercase project line is not treated as a project title.
+    assert len(result["projects"]["entries"]) == 1
+    assert result["projects"]["entries"][0]["title"] == "Network Intrusion Detector"
+    # 6. Bulleted certifications and Leadership & Achievements are extracted.
+    assert len(result["certifications"]["entries"]) == 2
+    assert len(result["achievements"]["achievement_titles"]) == 2
+    assert result["score"]["category_scores"]["achievements"]["earned_score"] == 5
+
+    # 7. Scorer must not award points solely for unparsed *_sections text.
+    empty_parsed = {
+        "personal_information": {"name": "Test"},
+        "education": {"entries": [], "degrees": [], "institutions": [], "academic_years": ["2022-2026"]},
+        "work_experience": {"entries": [], "job_titles": [], "companies": [], "experience_sections": ["unparsed"]},
+        "projects": {"entries": [], "project_names": [], "project_sections": ["unparsed"]},
+        "certifications": {"entries": [], "certification_names": [], "certification_sections": ["unparsed"]},
+    }
+    score_check = calculate_resume_score(empty_parsed)
+    assert score_check["category_scores"]["education"]["earned_score"] == 0
+    assert score_check["category_scores"]["work_experience"]["earned_score"] == 0
+    assert score_check["category_scores"]["projects"]["earned_score"] == 0
+    assert score_check["category_scores"]["certifications"]["earned_score"] == 0
+
+    print("Real-world PDF edge cases: PASSED")
+
+
 if __name__ == "__main__":
     print("\n========== PHASE 6 REGRESSION TESTS ==========\n")
     test_conventional_resume()
@@ -177,4 +247,5 @@ if __name__ == "__main__":
     test_url_false_positive_filtering()
     test_character_positions_and_no_duplicates()
     test_invalid_and_empty_inputs()
+    test_real_world_pdf_edge_cases()
     print("\n========== ALL REGRESSION TESTS PASSED ==========")

@@ -33,6 +33,7 @@ SECTION_HEADINGS = {
         "executive summary",
         "about me",
         "professional profile",
+        "career snapshot",
     ],
 
     "objective": [
@@ -60,6 +61,7 @@ SECTION_HEADINGS = {
         "educational qualifications",
         "academic background",
         "academic qualifications",
+        "academic credentials",
         "academic history",
         "academics",
         "qualification",
@@ -95,6 +97,8 @@ SECTION_HEADINGS = {
         "research projects",
         "research and projects",
         "projects and research",
+        "notable builds",
+        "key builds",
     ])),
 
     "certifications": list(dict.fromkeys([

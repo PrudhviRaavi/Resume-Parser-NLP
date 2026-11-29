@@ -89,11 +89,18 @@ def extract_project_sections(text):
 
 
 def _get_project_text(text):
-    """Return detected project sections or the full text as fallback."""
+    """Return detected project sections, or full text only if no sections exist."""
     sections = extract_project_sections(text)
 
     if sections:
         return "\n\n".join(sections)
+
+    try:
+        from modules.nlp.section_detector import detect_sections
+        if detect_sections(text):
+            return ""
+    except Exception:
+        pass
 
     return text
 
@@ -184,8 +191,13 @@ def _is_project_title_candidate(line):
 
     first_word = re.match(r"[A-Za-z]+", cleaned)
 
-    if first_word and first_word.group(0).lower() in description_starters:
-        return False
+    if first_word:
+        word_text = first_word.group(0)
+        # Wrapped PDF continuation lines often start with a lowercase word.
+        if word_text[0].islower():
+            return False
+        if word_text.lower() in description_starters:
+            return False
 
     return True
 
@@ -257,9 +269,20 @@ def _extract_project_entries(text):
 
             content_lines.append(cleaned)
 
-        entry_block = "\n".join(raw_entry_lines)
+        # Exclude link-label lines from technology extraction so "GitHub:" is not
+        # reported as a project technology.
+        tech_lines = [
+            ln for ln in raw_entry_lines
+            if not re.match(
+                r"^(?:github|gitlab|bitbucket|live|live\s+demo|demo|deployment|"
+                r"deployed|website|url|link|repo|repository|source\s+code)\s*[:\-]",
+                ln.strip(),
+                re.IGNORECASE,
+            )
+        ]
+        entry_block = "\n".join(tech_lines)
         try:
-            skill_results = extract_technical_skills(entry_block)
+            skill_results = extract_technical_skills(entry_block) if entry_block.strip() else {}
             entry_technologies = sorted(
                 set(_flatten_skill_results(skill_results)),
                 key=str.lower,
@@ -372,6 +395,9 @@ def extract_project_technologies(text):
         raise ProjectExtractionError("Input text cannot be empty.")
 
     project_text = _get_project_text(text)
+
+    if not project_text.strip():
+        return []
 
     skill_results = extract_technical_skills(project_text)
     technologies = _flatten_skill_results(skill_results)

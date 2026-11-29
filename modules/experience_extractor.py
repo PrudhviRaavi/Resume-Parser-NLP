@@ -370,6 +370,32 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
         date_matches = extract_employment_dates(line)
         is_date_only = bool(date_matches) and len(DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")) == 0
 
+        # Handle 2-line headings: Role on line 1, Organization (and optional date) on line 2.
+        if (
+            current_entry is not None
+            and not is_bullet
+            and not is_date_only
+            and current_entry["organization"] is None
+            and not current_entry["responsibilities"]
+            and not current_entry["achievements"]
+            and len(line) <= 80
+            and not line.endswith((".", "!", "?", ";"))
+            and not extract_job_titles(line)
+        ):
+            cleaned_org = DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")
+            if cleaned_org:
+                current_entry["organization"] = cleaned_org
+                current_entry["raw_heading"] = (
+                    f"{current_entry['raw_heading']} | {line}".strip(" |")
+                )
+            if date_matches and current_entry["start_date"] is None:
+                date_info = date_matches[0]
+                current_entry["start_date"] = date_info["start_date"]
+                current_entry["end_date"] = date_info["end_date"]
+                current_entry["is_current"] = date_info["is_current"]
+            saw_blank = False
+            continue
+
         if not is_bullet and not is_date_only and _is_experience_heading_line(line):
             if current_entry is not None:
                 finalized = _finalize(current_entry)
@@ -470,11 +496,19 @@ def extract_work_experience(text):
         pass
 
     # Prefer experience-section content when available.
-    # Fall back to the entire text when no heading is detected.
+    # Fall back to the entire text only when no resume sections are detected at all.
+    has_any_sections = False
+    try:
+        has_any_sections = bool(detect_sections(text))
+    except Exception:
+        pass
+
     if sections:
         source_text = "\n".join(sections)
     elif detected_exp_texts:
         source_text = "\n".join(detected_exp_texts)
+    elif has_any_sections:
+        source_text = ""
     else:
         source_text = text
 

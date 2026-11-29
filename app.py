@@ -365,51 +365,106 @@ if uploaded_file is not None:
         # EDUCATION
         # ==========================================
 
-        with st.expander("🎓 Education"):
-
-            display_extracted_data(
-                analysis["education"]
-            )
+        edu = analysis["education"]
+        edu_entries = edu.get("entries", [])
+        with st.expander("🎓 Education", expanded=bool(edu_entries or edu.get("degrees"))):
+            if edu_entries:
+                for entry in edu_entries:
+                    degree = entry.get("degree") or "Degree not specified"
+                    field = f" — {entry['field_of_study']}" if entry.get("field_of_study") else ""
+                    st.markdown(f"**{degree}{field}**")
+                    meta_parts = []
+                    if entry.get("institution"):
+                        meta_parts.append(entry["institution"])
+                    if entry.get("start_year") or entry.get("end_year"):
+                        years = f"{entry.get('start_year') or ''} - {entry.get('end_year') or ''}".strip(" -")
+                        meta_parts.append(years)
+                    if entry.get("score"):
+                        meta_parts.append(f"{entry.get('score_type') or 'Score'}: {entry['score']}")
+                    if meta_parts:
+                        st.caption(" | ".join(meta_parts))
+            else:
+                display_extracted_data(edu)
 
         # ==========================================
-        # WORK EXPERIENCE
+        # WORK EXPERIENCE & INTERNSHIPS
         # ==========================================
 
-        with st.expander("💼 Work Experience"):
-
-            display_extracted_data(
-                analysis["work_experience"]
-            )
+        exp_entries = analysis.get("experience", [])
+        intern_entries = analysis.get("internships", [])
+        all_exp = exp_entries + intern_entries
+        with st.expander("💼 Work Experience & Internships", expanded=bool(all_exp)):
+            if all_exp:
+                for entry in all_exp:
+                    title = entry.get("job_title") or "Role not specified"
+                    org = f" @ {entry['organization']}" if entry.get("organization") else ""
+                    emp_type = f" ({entry['employment_type']})" if entry.get("employment_type") else ""
+                    st.markdown(f"**{title}{org}**{emp_type}")
+                    date_str = " - ".join(p for p in [entry.get("start_date"), entry.get("end_date")] if p)
+                    if date_str:
+                        st.caption(date_str)
+                    for item in entry.get("responsibilities", []) + entry.get("achievements", []):
+                        st.markdown(f"- {item}")
+                    if entry.get("technologies"):
+                        st.caption("Technologies: " + ", ".join(entry["technologies"]))
+            else:
+                display_extracted_data(analysis["work_experience"])
 
         # ==========================================
         # PROJECTS
         # ==========================================
 
-        with st.expander("🚀 Projects"):
-
-            display_extracted_data(
-                analysis["projects"]
-            )
+        proj = analysis["projects"]
+        proj_entries = proj.get("entries", [])
+        with st.expander("🚀 Projects", expanded=bool(proj_entries)):
+            if proj_entries:
+                for entry in proj_entries:
+                    st.markdown(f"**{entry.get('title', 'Untitled Project')}**")
+                    if entry.get("description"):
+                        st.write(entry["description"])
+                    if entry.get("technologies"):
+                        st.caption("Technologies: " + ", ".join(entry["technologies"]))
+                    links = [lnk for lnk in [entry.get("github_link"), entry.get("live_link")] if lnk]
+                    if links:
+                        st.caption("Links: " + " | ".join(links))
+            else:
+                display_extracted_data(proj)
 
         # ==========================================
         # CERTIFICATIONS
         # ==========================================
 
-        with st.expander("🏆 Certifications"):
-
-            display_extracted_data(
-                analysis["certifications"]
-            )
+        certs = analysis["certifications"]
+        cert_entries = certs.get("entries", [])
+        with st.expander("🏆 Certifications", expanded=bool(cert_entries)):
+            if cert_entries:
+                for entry in cert_entries:
+                    parts = [f"**{entry.get('name', 'Certification')}**"]
+                    if entry.get("issuer"):
+                        parts.append(entry["issuer"])
+                    if entry.get("issue_date"):
+                        parts.append(entry["issue_date"])
+                    st.markdown(" | ".join(parts))
+                    if entry.get("url"):
+                        st.caption(entry["url"])
+            else:
+                display_extracted_data(certs)
 
         # ==========================================
         # ACHIEVEMENTS
         # ==========================================
 
-        with st.expander("🌟 Achievements"):
-
-            display_extracted_data(
-                analysis["achievements"]
-            )
+        ach = analysis["achievements"]
+        ach_titles = ach.get("achievement_titles", [])
+        ach_descs = ach.get("achievement_descriptions", [])
+        with st.expander("🌟 Achievements", expanded=bool(ach_titles or ach_descs)):
+            if ach_titles:
+                for title in ach_titles:
+                    st.markdown(f"- {title}")
+                for desc in ach_descs:
+                    st.caption(desc)
+            else:
+                display_extracted_data(ach)
 
         # ==========================================
         # SUMMARY, PUBLICATIONS, LANGUAGES & INTERESTS

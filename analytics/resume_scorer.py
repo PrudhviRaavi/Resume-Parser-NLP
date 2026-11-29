@@ -29,8 +29,18 @@ def _validate_resume_data(resume_data):
         )
 
 
+IGNORED_SCORING_KEYS = {
+    "experience_sections",
+    "project_sections",
+    "certification_sections",
+    "achievement_sections",
+    "academic_years",
+    "education_entries",
+}
+
+
 def _is_present(value):
-    """Recursively check whether a value contains meaningful information."""
+    """Recursively check whether a value contains meaningful extracted information."""
 
     if value is None:
         return False
@@ -39,7 +49,11 @@ def _is_present(value):
         return bool(value.strip())
 
     if isinstance(value, dict):
-        return any(_is_present(item) for item in value.values())
+        return any(
+            _is_present(item)
+            for key, item in value.items()
+            if key not in IGNORED_SCORING_KEYS
+        )
 
     if isinstance(value, (list, tuple, set)):
         return any(_is_present(item) for item in value)

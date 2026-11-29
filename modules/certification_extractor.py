@@ -143,11 +143,25 @@ def extract_certification_sections(text):
 
 def extract_achievement_sections(text):
     """Extract achievement sections from resume text."""
-    return _extract_named_sections(
+    result = _extract_named_sections(
         text,
         ACHIEVEMENT_SECTION_HEADINGS,
         NON_ACHIEVEMENT_SECTION_HEADINGS,
     )
+    if result:
+        return result
+
+    try:
+        from modules.nlp.section_detector import (
+            detect_sections,
+            extract_section_content,
+        )
+        detected = detect_sections(text)
+        return [
+            s for s in extract_section_content(detected, "achievements") if s.strip()
+        ]
+    except Exception:
+        return []
 
 
 def _split_paragraphs(text):
@@ -311,7 +325,7 @@ def extract_certification_links(text):
 
 
 def extract_achievement_titles(text):
-    """Extract achievement and award titles."""
+    """Extract achievement and award titles (including bulleted sentences)."""
     _validate_text(text)
 
     sections = extract_achievement_sections(text)
@@ -329,12 +343,21 @@ def extract_achievement_titles(text):
             if not lines:
                 continue
 
-            title = _clean_entry_title(lines[0])
+            # If lines are bulleted (e.g. "- Winner of ..."), extract each bullet.
+            bullet_lines = [
+                ln for ln in lines
+                if re.match(r"^[•●▪◦‣*+\-\d.)]+\s+", ln)
+            ]
+            candidate_lines = bullet_lines if bullet_lines else [lines[0]]
 
-            if _is_valid_title(
-                title,
-                ACHIEVEMENT_TITLE_EXCLUSIONS,
-            ):
+            for raw_ln in candidate_lines:
+                title = _clean_entry_title(raw_ln)
+                if not title or len(title) > 200:
+                    continue
+                if _is_heading(title, ACHIEVEMENT_TITLE_EXCLUSIONS):
+                    continue
+                if re.match(r"^(https?://|www\.)", title, re.IGNORECASE):
+                    continue
                 if title not in titles:
                     titles.append(title)
 
@@ -403,9 +426,14 @@ def _parse_certification_entries(sections):
             if not lines:
                 continue
 
-            # If every line in the paragraph has pipe separators or is a standalone cert line,
+            # If every line in the paragraph has pipe separators, dates, or bullets,
             # treat each line as an individual certification entry.
-            if len(lines) > 1 and all("|" in ln or DATE_PATTERN.search(ln) for ln in lines):
+            if len(lines) > 1 and all(
+                "|" in ln
+                or DATE_PATTERN.search(ln)
+                or re.match(r"^[•●▪◦‣*+\-\d.)]+\s+", ln)
+                for ln in lines
+            ):
                 blocks = [[ln] for ln in lines]
             else:
                 blocks = [lines]
