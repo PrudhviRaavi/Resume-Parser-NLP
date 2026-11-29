@@ -15,7 +15,6 @@ SKILLS_DICTIONARY = {
         "Java": ["java"],
         "JavaScript": ["javascript", "js"],
         "TypeScript": ["typescript", "ts"],
-        "C++": ["c++"],
         "PHP": ["php"],
         "Ruby": ["ruby"],
         "Go": ["golang"],
@@ -119,8 +118,6 @@ SKILLS_DICTIONARY = {
         "Vercel": ["vercel"],
         "Netlify": ["netlify"],
         "Render": ["render"],
-        "Firebase": ["firebase"],
-        "Ollama": ["ollama"],
     },
 
     "Data Analysis & Visualization": {

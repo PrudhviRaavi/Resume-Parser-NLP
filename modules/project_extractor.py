@@ -70,7 +70,22 @@ def extract_project_sections(text):
     if inside_project_section and current_section:
         sections.append("\n".join(current_section).strip())
 
-    return [section for section in sections if section]
+    result = [section for section in sections if section]
+    if result:
+        return result
+
+    # Fallback to central section_detector for broader project heading aliases.
+    try:
+        from modules.nlp.section_detector import (
+            detect_sections,
+            extract_section_content,
+        )
+        detected = detect_sections(text)
+        return [
+            s for s in extract_section_content(detected, "projects") if s.strip()
+        ]
+    except Exception:
+        return []
 
 
 def _get_project_text(text):
@@ -200,6 +215,7 @@ def _extract_project_entries(text):
             continue
 
         content_lines = []
+        raw_entry_lines = [lines[start]]
 
         for line in lines[start + 1:end]:
             cleaned = line.strip()
@@ -207,7 +223,9 @@ def _extract_project_entries(text):
             if not cleaned:
                 continue
 
-            # Exclude standalone link labels and raw URLs from descriptions.
+            raw_entry_lines.append(cleaned)
+
+            # Exclude standalone link labels, labeled link lines, and raw URLs from descriptions.
             normalized = _normalize_heading(cleaned)
 
             link_labels = {
@@ -221,11 +239,68 @@ def _extract_project_entries(text):
             if re.match(r"^(https?://|www\.)", cleaned, re.IGNORECASE):
                 continue
 
+            if re.match(
+                r"^(?:github|gitlab|bitbucket|live|live\s+demo|demo|deployment|"
+                r"deployed|website|url|link|repo|repository|source\s+code)\s*[:\-]",
+                cleaned,
+                re.IGNORECASE,
+            ):
+                continue
+
+            if re.match(
+                r"^(?:technologies|tech\s+stack|tools|tools\s+used|"
+                r"technologies\s+used|stack|built\s+with)\s*[:\-]",
+                cleaned,
+                re.IGNORECASE,
+            ):
+                continue
+
             content_lines.append(cleaned)
+
+        entry_block = "\n".join(raw_entry_lines)
+        try:
+            skill_results = extract_technical_skills(entry_block)
+            entry_technologies = sorted(
+                set(_flatten_skill_results(skill_results)),
+                key=str.lower,
+            )
+        except Exception:
+            entry_technologies = []
+
+        entry_links = []
+        github_link = None
+        live_link = None
+        url_pattern = re.compile(r"(?:https?://|www\.)[^\s<>\]\[()]+", re.IGNORECASE)
+        for raw_ln in raw_entry_lines:
+            is_live_labeled = bool(
+                re.match(r"^(?:live|live\s+demo|demo|deployment|deployed|website)\s*[:\-]", raw_ln, re.IGNORECASE)
+            )
+            for match in url_pattern.finditer(raw_ln):
+                url = match.group(0).rstrip(".,;:")
+                lowered_url = url.lower()
+                if any(k in lowered_url for k in ("github.com", "gitlab.com", "bitbucket.org")):
+                    link_type = "Source Code"
+                    if github_link is None:
+                        github_link = url
+                elif is_live_labeled or any(
+                    k in lowered_url
+                    for k in ("vercel.app", "netlify.app", "pages.dev", "herokuapp.com", "onrender.com", "streamlit.app")
+                ):
+                    link_type = "Live Demo"
+                    if live_link is None:
+                        live_link = url
+                else:
+                    link_type = "Project Link"
+                if all(item["url"] != url for item in entry_links):
+                    entry_links.append({"url": url, "type": link_type})
 
         entries.append({
             "title": title,
             "description": " ".join(content_lines).strip(),
+            "technologies": entry_technologies,
+            "github_link": github_link,
+            "live_link": live_link,
+            "links": entry_links,
         })
 
     return entries
@@ -339,7 +414,14 @@ def extract_project_links(text):
 
         elif any(
             keyword in lowered_url
-            for keyword in ["vercel.app", "netlify.app", "pages.dev"]
+            for keyword in [
+                "vercel.app",
+                "netlify.app",
+                "pages.dev",
+                "herokuapp.com",
+                "onrender.com",
+                "streamlit.app",
+            ]
         ):
             link_type = "Live Demo"
 
@@ -362,10 +444,14 @@ def extract_project_information(text):
     if not text.strip():
         raise ProjectExtractionError("Input text cannot be empty.")
 
+    project_text = _get_project_text(text)
+    entries = _extract_project_entries(project_text)
+
     return {
         "project_names": extract_project_names(text),
         "project_descriptions": extract_project_descriptions(text),
         "technologies": extract_project_technologies(text),
         "project_links": extract_project_links(text),
         "project_sections": extract_project_sections(text),
+        "entries": entries,
     }

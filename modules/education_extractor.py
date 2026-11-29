@@ -12,10 +12,50 @@ from data.education_dictionary import (
     DEGREE_DICTIONARY,
     INSTITUTION_KEYWORDS,
 )
+from modules.nlp.section_detector import (
+    detect_sections,
+    extract_section_content,
+)
 
 
 class EducationExtractionError(Exception):
     """Raised when education information extraction fails."""
+
+
+def _get_education_source_text(text: str) -> str:
+    """Return detected education section content, or full text if none found."""
+    try:
+        sections = detect_sections(text)
+        edu_sections = extract_section_content(sections, "education")
+        if edu_sections:
+            return "\n\n".join(edu_sections)
+    except Exception:
+        pass
+    return text
+
+
+def _extract_field_of_study(line: str) -> str | None:
+    """Extract field of study from a degree line if clearly stated."""
+    # e.g. "Bachelor of Technology in Computer Science"
+    match = re.search(
+        r"\b(?:in|of)\s+([A-Za-z][A-Za-z\s&/,+-]{2,60})$",
+        line.strip(),
+        re.IGNORECASE,
+    )
+    if match:
+        candidate = re.split(r"\s*(?:\||,|\(|\d{4})", match.group(1))[0].strip(" .,-|")
+        lowered = candidate.lower()
+        if candidate and not any(kw in lowered for kw in INSTITUTION_KEYWORDS):
+            return candidate
+
+    # e.g. "B.Tech (Computer Science)"
+    paren = re.search(r"\(([A-Za-z][A-Za-z\s&/,+-]{2,50})\)", line)
+    if paren:
+        candidate = paren.group(1).strip()
+        if candidate and not any(kw in candidate.lower() for kw in INSTITUTION_KEYWORDS):
+            return candidate
+
+    return None
 
 
 def extract_degrees(text):
@@ -88,47 +128,7 @@ def extract_academic_years(text):
     if not isinstance(text, str):
         raise EducationExtractionError("Input must be a string.")
 
-    lines = text.splitlines()
-
-    education_lines = []
-    inside_education = False
-    education_heading_found = False
-
-    stop_headings = {
-        "experience",
-        "work experience",
-        "professional experience",
-        "internships",
-        "projects",
-        "skills",
-        "skills summary",
-        "technical skills",
-        "certifications",
-        "achievements",
-        "leadership and achievements",
-        "awards",
-    }
-
-    for line in lines:
-        cleaned_line = line.strip()
-        normalized_line = cleaned_line.lower().strip(" :#")
-
-        if normalized_line == "education":
-            inside_education = True
-            education_heading_found = True
-            continue
-
-        if inside_education and normalized_line in stop_headings:
-            break
-
-        if inside_education:
-            education_lines.append(cleaned_line)
-
-    # Preserve compatibility with resumes that have no Education heading.
-    if not education_heading_found:
-        education_text = text
-    else:
-        education_text = "\n".join(education_lines)
+    education_text = _get_education_source_text(text)
 
     year_pattern = re.compile(
         r"(?<!\d)"
@@ -263,14 +263,16 @@ def extract_education_information(text):
     if not text.strip():
         raise EducationExtractionError("Resume text cannot be empty.")
 
-    degrees = extract_degrees(text)
-    institutions = extract_institutions(text)
+    source_text = _get_education_source_text(text)
+
+    degrees = extract_degrees(source_text)
+    institutions = extract_institutions(source_text)
     years = extract_academic_years(text)
-    scores = extract_academic_scores(text)
+    scores = extract_academic_scores(source_text)
 
     education_entries = []
 
-    for line in text.splitlines():
+    for line in source_text.splitlines():
         cleaned_line = re.sub(r"\s+", " ", line).strip()
 
         if not cleaned_line:
@@ -303,10 +305,86 @@ def extract_education_information(text):
         if has_institution or has_degree or has_year or has_score:
             education_entries.append(cleaned_line)
 
+    # Build structured education entry objects grouped by degree/blank lines.
+    structured_entries = []
+    current_lines: list[str] = []
+
+    def _finalize_edu_entry(entry_lines: list[str]):
+        if not entry_lines:
+            return None
+        block = "\n".join(entry_lines)
+        entry_degrees = extract_degrees(block)
+        entry_insts = extract_institutions(block)
+        entry_years = extract_academic_years(block)
+        entry_scores = extract_academic_scores(block)
+
+        field_of_study = None
+        for ln in entry_lines:
+            if extract_degrees(ln):
+                field_of_study = _extract_field_of_study(ln)
+                if field_of_study:
+                    break
+
+        institution_name = None
+        if entry_insts:
+            # Strip trailing "| 2022 - 2026" or dates from institution line
+            institution_name = re.split(
+                r"\s*\|\s*(?:19|20)\d{2}|\s*\|\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)",
+                entry_insts[0],
+                maxsplit=1,
+                flags=re.IGNORECASE,
+            )[0].strip(" |,-")
+
+        start_year = None
+        end_year = None
+        if entry_years:
+            parts = entry_years[0].split("-")
+            start_year = parts[0]
+            end_year = parts[1] if len(parts) > 1 else None
+
+        score_info = entry_scores[0] if entry_scores else None
+
+        return {
+            "degree": entry_degrees[0] if entry_degrees else None,
+            "field_of_study": field_of_study,
+            "institution": institution_name,
+            "start_year": start_year,
+            "end_year": end_year,
+            "graduation_year": end_year or start_year,
+            "score": score_info["value"] if score_info else None,
+            "score_type": score_info["type"] if score_info else None,
+            "details": entry_lines,
+        }
+
+    for raw_line in source_text.splitlines():
+        cleaned = re.sub(r"\s+", " ", raw_line).strip()
+        if not cleaned:
+            if current_lines:
+                entry = _finalize_edu_entry(current_lines)
+                if entry and any([entry["degree"], entry["institution"], entry["score"], entry["start_year"]]):
+                    structured_entries.append(entry)
+                current_lines = []
+            continue
+
+        # Start a new entry if a new degree appears and current_lines already has a degree
+        if current_lines and extract_degrees(cleaned) and extract_degrees("\n".join(current_lines)):
+            entry = _finalize_edu_entry(current_lines)
+            if entry and any([entry["degree"], entry["institution"], entry["score"], entry["start_year"]]):
+                structured_entries.append(entry)
+            current_lines = [cleaned]
+        else:
+            current_lines.append(cleaned)
+
+    if current_lines:
+        entry = _finalize_edu_entry(current_lines)
+        if entry and any([entry["degree"], entry["institution"], entry["score"], entry["start_year"]]):
+            structured_entries.append(entry)
+
     return {
         "degrees": degrees,
         "institutions": institutions,
         "academic_years": years,
         "academic_scores": scores,
         "education_entries": list(dict.fromkeys(education_entries)),
+        "entries": structured_entries,
     }

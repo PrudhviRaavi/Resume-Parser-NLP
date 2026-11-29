@@ -2,15 +2,10 @@
 import streamlit as st
 
 from modules.document_reader import DocumentReadError, extract_text
-from modules.personal_info_extractor import extract_personal_information
-from modules.skill_extractor import extract_technical_skills
-from modules.education_extractor import extract_education_information
-from modules.experience_extractor import extract_work_experience
-from modules.project_extractor import extract_project_information
-from modules.certification_extractor import extract_certification_information
+from modules.resume_parser import ResumeParsingError, parse_resume
 
+from analytics.keyword_matcher import KeywordMatchingError, match_job_description
 from analytics.resume_scorer import (
-    calculate_resume_score,
     get_resume_score_feedback,
 )
 
@@ -119,76 +114,10 @@ uploaded_file = st.file_uploader(
 
 def analyze_resume(resume_text):
     """
-    Run all existing resume extraction modules
+    Run the hybrid NLP resume parsing pipeline
     and calculate the resume completeness score.
     """
-
-    personal_info = extract_personal_information(resume_text)
-
-    skills = extract_technical_skills(resume_text)
-
-    education = extract_education_information(resume_text)
-
-    experience = extract_work_experience(resume_text)
-
-    projects = extract_project_information(resume_text)
-
-    certifications = extract_certification_information(resume_text)
-
-    # Separate certifications from achievements.
-    certification_data = {
-        "certification_names": certifications.get(
-            "certification_names", []
-        ),
-        "issuing_organizations": certifications.get(
-            "issuing_organizations", []
-        ),
-        "certification_dates": certifications.get(
-            "certification_dates", []
-        ),
-        "certification_links": certifications.get(
-            "certification_links", []
-        ),
-        "certification_sections": certifications.get(
-            "certification_sections", []
-        ),
-    }
-
-    achievement_data = {
-        "achievement_titles": certifications.get(
-            "achievement_titles", []
-        ),
-        "achievement_descriptions": certifications.get(
-            "achievement_descriptions", []
-        ),
-        "achievement_sections": certifications.get(
-            "achievement_sections", []
-        ),
-    }
-
-    # Prepare the exact structure expected by resume_scorer.
-    resume_data = {
-        "personal_information": personal_info,
-        "technical_skills": skills,
-        "education": education,
-        "work_experience": experience,
-        "projects": projects,
-        "certifications": certification_data,
-        "achievements": achievement_data,
-    }
-
-    score_result = calculate_resume_score(resume_data)
-
-    return {
-        "personal_information": personal_info,
-        "technical_skills": skills,
-        "education": education,
-        "work_experience": experience,
-        "projects": projects,
-        "certifications": certification_data,
-        "achievements": achievement_data,
-        "score": score_result,
-    }
+    return parse_resume(resume_text)
 
 
 # ==================================================
@@ -482,10 +411,104 @@ if uploaded_file is not None:
                 analysis["achievements"]
             )
 
+        # ==========================================
+        # SUMMARY, PUBLICATIONS, LANGUAGES & INTERESTS
+        # ==========================================
+
+        if analysis.get("professional_summary"):
+            with st.expander("📝 Professional Summary"):
+                st.write(analysis["professional_summary"])
+
+        if (
+            analysis.get("publications")
+            or analysis.get("languages")
+            or analysis.get("interests")
+        ):
+            with st.expander("📚 Additional Sections (Publications, Languages, Interests)"):
+                if analysis.get("publications"):
+                    st.markdown("**Publications**")
+                    for pub in analysis["publications"]:
+                        st.markdown(f"- {pub}")
+                if analysis.get("languages"):
+                    st.markdown("**Languages**")
+                    st.write(" · ".join(analysis["languages"]))
+                if analysis.get("interests"):
+                    st.markdown("**Interests**")
+                    st.write(" · ".join(analysis["interests"]))
+
+        # ==========================================
+        # CONTEXTUAL NLP ANALYSIS
+        # ==========================================
+
+        with st.expander("🧠 Contextual NLP Analysis & Evidence"):
+            sections = analysis.get("sections", [])
+            sentences = analysis.get("contextual_analysis", {}).get("sentences", [])
+            entities = analysis.get("named_entities", [])
+            relationships = analysis.get("relationships", [])
+
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Detected Sections", len(sections))
+            c2.metric("Analyzed Sentences", len(sentences))
+            c3.metric("Named Entities", len(entities))
+            c4.metric("Action-Skill Links", len(relationships))
+
+            if relationships:
+                st.markdown("**Evidence-Based Action-Skill Relationships**")
+                st.json(relationships)
+
+            if sentences:
+                st.markdown("**Sentence Classifications (Preview)**")
+                st.json([
+                    {
+                        "section": s.get("section"),
+                        "classification": s.get("classification"),
+                        "text": s.get("text"),
+                        "skills": s.get("skills", []),
+                        "organizations": s.get("organizations", []),
+                    }
+                    for s in sentences
+                ])
+
+            if entities:
+                st.markdown("**Interpreted Named Entities**")
+                st.json(entities)
+
+        # ==========================================
+        # JOB DESCRIPTION KEYWORD MATCHER
+        # ==========================================
+
+        st.divider()
+        st.header("Job Description Keyword Match")
+        job_description = st.text_area(
+            "Paste a target job description to compare technical skills",
+            height=140,
+            placeholder="e.g., Looking for a Python developer with FastAPI, React, Docker, and PostgreSQL...",
+        )
+        if job_description.strip():
+            try:
+                match_result = match_job_description(resume_text, job_description)
+                m1, m2, m3 = st.columns(3)
+                m1.metric("Match Score", f"{match_result['match_percentage']}%")
+                m2.metric("Matched Skills", match_result["matched_count"])
+                m3.metric("Missing Skills", match_result["missing_count"])
+                st.info(match_result["feedback"])
+                if match_result["matched_skills"]:
+                    st.markdown("**Matched:** " + " · ".join(match_result["matched_skills"]))
+                if match_result["missing_skills"]:
+                    st.markdown("**Missing:** " + " · ".join(match_result["missing_skills"]))
+            except KeywordMatchingError as km_error:
+                st.warning(str(km_error))
+
     except DocumentReadError as error:
 
         st.error(
             f"Document processing error: {error}"
+        )
+
+    except ResumeParsingError as error:
+
+        st.error(
+            f"Resume parsing error: {error}"
         )
 
     except Exception as error:

@@ -60,6 +60,21 @@ def _build_skill_patterns():
 
 SKILL_PATTERNS = _build_skill_patterns()
 
+# Pattern to identify URLs and email addresses so words inside them
+# (e.g. github.com/user/react-app) do not produce false-positive skills.
+URL_OR_EMAIL_PATTERN = re.compile(
+    r"(?:https?://\S+|www\.\S+|"
+    r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|"
+    r"\b(?:github\.com|gitlab\.com|linkedin\.com|bitbucket\.org|"
+    r"vercel\.app|netlify\.app|herokuapp\.com|onrender\.com)/\S+)",
+    re.IGNORECASE,
+)
+
+
+def find_ignored_spans(text: str):
+    """Return character spans of URLs and email addresses in text."""
+    return [match.span() for match in URL_OR_EMAIL_PATTERN.finditer(text)]
+
 
 def extract_technical_skills(text):
     """
@@ -80,10 +95,18 @@ def extract_technical_skills(text):
 
     extracted = defaultdict(set)
     matches = []
+    ignored_spans = find_ignored_spans(text)
 
-    # Find all dictionary matches.
+    # Find all dictionary matches outside URLs and email addresses.
     for item in SKILL_PATTERNS:
         for match in item["pattern"].finditer(text):
+            inside_ignored = any(
+                match.start() < span_end and match.end() > span_start
+                for span_start, span_end in ignored_spans
+            )
+            if inside_ignored:
+                continue
+
             matches.append({
                 "start": match.start(),
                 "end": match.end(),

@@ -16,6 +16,17 @@ from data.experience_dictionary import (
     ORGANIZATION_KEYWORDS,
     CURRENT_EMPLOYMENT_TERMS,
 )
+from modules.nlp.section_detector import (
+    detect_sections,
+    extract_section_content,
+)
+from modules.nlp.context_analyzer import (
+    ACHIEVEMENT_PATTERN,
+    _is_experience_heading_line,
+    _extract_org_from_experience_heading,
+    _is_bullet_line,
+)
+from modules.skill_extractor import extract_technical_skills
 
 
 class ExperienceExtractionError(Exception):
@@ -279,12 +290,161 @@ def calculate_experience_duration(start_date, end_date):
     }
 
 
+def _infer_employment_type(section_category: str, heading: str) -> str:
+    """Infer employment type from section category and heading text."""
+    lowered = heading.lower()
+    if section_category == "internships" or "intern" in lowered:
+        return "Internship"
+    if "contract" in lowered or "contractor" in lowered:
+        return "Contract"
+    if "part-time" in lowered or "part time" in lowered:
+        return "Part-time"
+    if "freelance" in lowered:
+        return "Freelance"
+    return "Full-time"
+
+
+def _extract_title_from_heading(heading: str) -> str | None:
+    """Extract standardized or raw job title from an experience heading line."""
+    titles = extract_job_titles(heading)
+    if titles:
+        return titles[0]
+
+    # Strip trailing date range and split on common separators.
+    cleaned = DATE_RANGE_REGEX.sub("", heading).strip(" |,-–—")
+    parts = [p.strip() for p in re.split(r"\s*(?:\||—|–|@|\bat\b)\s*", cleaned, flags=re.IGNORECASE) if p.strip()]
+    if parts:
+        return parts[0]
+    return None
+
+
+def _parse_experience_section_entries(section_text: str, section_category: str) -> list[dict]:
+    """Parse an experience or internship section into distinct structured entries."""
+    entries = []
+    current_entry = None
+    saw_blank = False
+
+    def _finalize(entry):
+        if not entry:
+            return None
+        combined_text = "\n".join(
+            [entry["raw_heading"]]
+            + entry["responsibilities"]
+            + entry["achievements"]
+        )
+        try:
+            tech_dict = extract_technical_skills(combined_text)
+            technologies = sorted(
+                {skill for skills in tech_dict.values() for skill in skills},
+                key=str.lower,
+            )
+        except Exception:
+            technologies = []
+
+        duration = (
+            calculate_experience_duration(entry["start_date"], entry["end_date"])
+            if entry["start_date"] and entry["end_date"]
+            else None
+        )
+
+        return {
+            "job_title": entry["job_title"],
+            "organization": entry["organization"],
+            "employment_type": entry["employment_type"],
+            "start_date": entry["start_date"],
+            "end_date": entry["end_date"],
+            "is_current": entry["is_current"],
+            "duration": duration,
+            "responsibilities": entry["responsibilities"],
+            "achievements": entry["achievements"],
+            "technologies": technologies,
+        }
+
+    for raw_line in section_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            saw_blank = True
+            continue
+
+        is_bullet = _is_bullet_line(line)
+        date_matches = extract_employment_dates(line)
+        is_date_only = bool(date_matches) and len(DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")) == 0
+
+        if not is_bullet and not is_date_only and _is_experience_heading_line(line):
+            if current_entry is not None:
+                finalized = _finalize(current_entry)
+                if finalized:
+                    entries.append(finalized)
+
+            date_info = date_matches[0] if date_matches else None
+            org = _extract_org_from_experience_heading(line, [])
+            current_entry = {
+                "raw_heading": line,
+                "job_title": _extract_title_from_heading(line),
+                "organization": org,
+                "employment_type": _infer_employment_type(section_category, line),
+                "start_date": date_info["start_date"] if date_info else None,
+                "end_date": date_info["end_date"] if date_info else None,
+                "is_current": date_info["is_current"] if date_info else False,
+                "responsibilities": [],
+                "achievements": [],
+            }
+            saw_blank = False
+            continue
+
+        # Handle date line immediately following a heading.
+        if current_entry is not None and is_date_only and current_entry["start_date"] is None:
+            date_info = date_matches[0]
+            current_entry["start_date"] = date_info["start_date"]
+            current_entry["end_date"] = date_info["end_date"]
+            current_entry["is_current"] = date_info["is_current"]
+            saw_blank = False
+            continue
+
+        # Handle bullet or description line.
+        if current_entry is None:
+            # Start an implicit entry if bullets appear without a clear heading.
+            current_entry = {
+                "raw_heading": "",
+                "job_title": _extract_title_from_heading(line) if not is_bullet else None,
+                "organization": None,
+                "employment_type": "Internship" if section_category == "internships" else "Full-time",
+                "start_date": date_matches[0]["start_date"] if date_matches else None,
+                "end_date": date_matches[0]["end_date"] if date_matches else None,
+                "is_current": date_matches[0]["is_current"] if date_matches else False,
+                "responsibilities": [],
+                "achievements": [],
+            }
+            if is_bullet:
+                cleaned_bullet = re.sub(r"^[•●▪◦‣*+\-]\s*", "", line).strip()
+                if ACHIEVEMENT_PATTERN.search(cleaned_bullet):
+                    current_entry["achievements"].append(cleaned_bullet)
+                else:
+                    current_entry["responsibilities"].append(cleaned_bullet)
+        else:
+            cleaned_bullet = re.sub(r"^[•●▪◦‣*+\-]\s*", "", line).strip()
+            if cleaned_bullet:
+                if ACHIEVEMENT_PATTERN.search(cleaned_bullet):
+                    current_entry["achievements"].append(cleaned_bullet)
+                else:
+                    current_entry["responsibilities"].append(cleaned_bullet)
+
+        saw_blank = False
+
+    if current_entry is not None:
+        finalized = _finalize(current_entry)
+        if finalized:
+            entries.append(finalized)
+
+    return entries
+
+
 def extract_work_experience(text):
     """
     Extract a combined work experience summary.
 
     Returns job titles, companies, employment date ranges,
-    experience sections, and individual durations.
+    experience sections, and structured experience entries.
     """
 
     if not isinstance(text, str):
@@ -295,9 +455,28 @@ def extract_work_experience(text):
 
     sections = extract_experience_sections(text)
 
+    # Also use section_detector for broader heading coverage and internships.
+    structured_entries = []
+    detected_exp_texts = []
+    try:
+        detected = detect_sections(text)
+        for cat in ("experience", "internships"):
+            for content in extract_section_content(detected, cat):
+                detected_exp_texts.append(content)
+                structured_entries.extend(
+                    _parse_experience_section_entries(content, cat)
+                )
+    except Exception:
+        pass
+
     # Prefer experience-section content when available.
     # Fall back to the entire text when no heading is detected.
-    source_text = "\n".join(sections) if sections else text
+    if sections:
+        source_text = "\n".join(sections)
+    elif detected_exp_texts:
+        source_text = "\n".join(detected_exp_texts)
+    else:
+        source_text = text
 
     job_titles = extract_job_titles(source_text)
     companies = extract_companies(source_text)
@@ -313,5 +492,6 @@ def extract_work_experience(text):
         "job_titles": job_titles,
         "companies": companies,
         "employment_dates": date_ranges,
-        "experience_sections": sections,
+        "experience_sections": sections if sections else detected_exp_texts,
+        "entries": structured_entries,
     }
