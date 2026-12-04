@@ -18,6 +18,8 @@ from pathlib import Path
 
 import pymupdf
 from docx import Document
+from docx.table import Table
+from docx.text.paragraph import Paragraph
 
 
 class DocumentReadError(Exception):
@@ -107,36 +109,101 @@ def extract_pdf_text(file_bytes: bytes) -> str:
         ) from error
 
 
+def _extract_cell_lines(cell, seen_tcs: set) -> list[str]:
+    """Extract paragraphs and nested tables from a DOCX table cell in order."""
+    tc = cell._tc
+    if tc in seen_tcs:
+        return []
+    seen_tcs.add(tc)
+
+    lines: list[str] = []
+    for child in cell._tc:
+        tag = child.tag
+        if tag.endswith("}p"):
+            text = Paragraph(child, cell).text.strip()
+            if text:
+                lines.append(text)
+        elif tag.endswith("}tbl"):
+            lines.extend(_extract_table_lines(Table(child, cell)))
+    return lines
+
+
+def _extract_table_lines(table: Table) -> list[str]:
+    """
+    Extract text from a DOCX table while preserving column reading order
+    for multi-line / layout tables and row joining for compact data tables.
+    """
+    rows = table.rows
+    if not rows:
+        return []
+
+    max_cols = max((len(row.cells) for row in rows), default=0)
+    if max_cols == 0:
+        return []
+
+    # Inspect cells to determine if this is a multi-line layout table.
+    is_layout_table = len(rows) == 1 and max_cols >= 2
+    if not is_layout_table:
+        for row in rows:
+            for cell in row.cells:
+                non_empty_paras = [p.text.strip() for p in cell.paragraphs if p.text.strip()]
+                if len(non_empty_paras) > 1 or cell.tables or any("\n" in p for p in non_empty_paras):
+                    is_layout_table = True
+                    break
+            if is_layout_table:
+                break
+
+    seen_tcs: set = set()
+    extracted: list[str] = []
+
+    if is_layout_table:
+        # Read column-by-column so multi-column resume layouts keep sections intact.
+        for col_idx in range(max_cols):
+            col_lines: list[str] = []
+            for row in rows:
+                if col_idx < len(row.cells):
+                    col_lines.extend(_extract_cell_lines(row.cells[col_idx], seen_tcs))
+            if col_lines:
+                extracted.extend(col_lines)
+                extracted.append("")
+        while extracted and extracted[-1] == "":
+            extracted.pop()
+        return extracted
+
+    # Compact single-line data table: preserve row-wise " | " formatting.
+    for row in rows:
+        row_parts: list[str] = []
+        for cell in row.cells:
+            cell_lines = _extract_cell_lines(cell, seen_tcs)
+            if cell_lines:
+                row_parts.append(" ".join(cell_lines))
+        if row_parts:
+            extracted.append(" | ".join(row_parts))
+
+    return extracted
+
+
 def extract_docx_text(file_bytes: bytes) -> str:
     """
-    Extract paragraphs and table content from a DOCX document.
+    Extract paragraphs and table content from a DOCX document
+    in body order, handling multi-column layout tables and nested tables.
     """
 
     try:
         document = Document(BytesIO(file_bytes))
 
-        extracted_content = []
+        extracted_content: list[str] = []
 
-        # Extract paragraphs.
-        for paragraph in document.paragraphs:
-            text = paragraph.text.strip()
-
-            if text:
-                extracted_content.append(text)
-
-        # Extract tables.
-        for table in document.tables:
-            for row in table.rows:
-                row_content = [
-                    cell.text.strip()
-                    for cell in row.cells
-                    if cell.text.strip()
-                ]
-
-                if row_content:
-                    extracted_content.append(
-                        " | ".join(row_content)
-                    )
+        for child in document.element.body:
+            tag = child.tag
+            if tag.endswith("}p"):
+                text = Paragraph(child, document).text.strip()
+                if text:
+                    extracted_content.append(text)
+            elif tag.endswith("}tbl"):
+                table_lines = _extract_table_lines(Table(child, document))
+                if table_lines:
+                    extracted_content.extend(table_lines)
 
         extracted_text = "\n".join(extracted_content).strip()
 
