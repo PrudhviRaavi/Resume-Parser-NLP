@@ -213,6 +213,67 @@ def test_invalid_input():
     print("Invalid input validation: PASSED")
 
 
+def test_promotions_international_dates_and_seniority_titles():
+    # 1. Three promotions under one shared company heading + seniority titles
+    promo_resume = """
+    WORK EXPERIENCE
+    TechNova Systems
+    Senior Software Engineer
+    March 2023 - Present
+    - Led API migration to FastAPI.
+
+    Software Engineer
+    June 2021 - February 2023
+    - Built async task queues.
+
+    Associate Software Engineer
+    July 2019 - May 2021
+    - Built admin dashboards.
+    """
+    res = extract_work_experience(promo_resume)
+    entries = res["entries"]
+    assert len(entries) == 3, f"Expected 3 entries, got {len(entries)}: {entries}"
+    assert [e["job_title"] for e in entries] == [
+        "Senior Software Engineer",
+        "Software Engineer",
+        "Associate Software Engineer",
+    ]
+    assert all(e["organization"] == "TechNova Systems" for e in entries)
+    assert entries[0]["is_current"] is True
+
+    # 2. Multiple employers with repeated role titles + YYYY/MM dates + Intern title preservation
+    multi_resume = """
+    WORK EXPERIENCE
+    Lead Software Engineer | Alpha Corp
+    2022/09 - Present
+    - Architected distributed services.
+
+    Junior Software Developer | Beta Systems
+    2020/03 - 2022/08
+    - Maintained REST APIs.
+
+    INTERNSHIP EXPERIENCE
+    Software Developer Intern | Gamma Labs
+    2019/06 - 2019/09
+    - Built test automation.
+    """
+    res2 = extract_work_experience(multi_resume)
+    e2 = res2["entries"]
+    assert len(e2) == 3
+    assert e2[0]["job_title"] == "Lead Software Engineer"
+    assert e2[0]["organization"] == "Alpha Corp"
+    assert e2[0]["start_date"] == "2022/09"
+    assert e2[0]["is_current"] is True
+    assert e2[1]["job_title"] == "Junior Software Developer"
+    assert e2[1]["organization"] == "Beta Systems"
+    assert e2[1]["duration"]["total_months"] == 29
+    assert e2[2]["job_title"] == "Software Developer Intern"
+    assert e2[2]["employment_type"] == "Internship"
+    assert e2[2]["duration"]["total_months"] == 3
+
+    print("Promotions, YYYY/MM dates, and seniority titles: PASSED")
+
+
 if __name__ == "__main__":
     test_job_title_extraction()
     test_case_insensitive_job_titles()
@@ -226,5 +287,6 @@ if __name__ == "__main__":
     test_combined_experience_extraction()
     test_empty_input()
     test_invalid_input()
+    test_promotions_international_dates_and_seniority_titles()
 
     print("\nAll experience extractor tests completed!")

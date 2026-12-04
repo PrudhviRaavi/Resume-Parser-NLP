@@ -43,8 +43,9 @@ DATE_PATTERN = (
     rf"(?:"
     rf"(?:{MONTH_PATTERN})\.?\s+(?:19|20)\d{{2}}|"
     rf"(?:19|20)\d{{2}}\s+(?:{MONTH_PATTERN})\.?|"
-    rf"(?:19|20)\d{{2}}|"
-    rf"\d{{1,2}}/\d{{4}}"
+    rf"(?:19|20)\d{{2}}/(?:0?[1-9]|1[0-2])|"
+    rf"\d{{1,2}}/\d{{4}}|"
+    rf"(?:19|20)\d{{2}}"
     rf")"
 )
 
@@ -216,6 +217,17 @@ def _parse_date(value):
         today = date.today()
         return today.year, today.month
 
+    year_numeric_month = re.fullmatch(r"((?:19|20)\d{2})/(\d{1,2})", value)
+
+    if year_numeric_month:
+        year = int(year_numeric_month.group(1))
+        month = int(year_numeric_month.group(2))
+
+        if 1 <= month <= 12:
+            return year, month
+
+        return None
+
     numeric_month = re.fullmatch(r"(\d{1,2})/(\d{4})", value)
 
     if numeric_month:
@@ -305,27 +317,51 @@ def _infer_employment_type(section_category: str, heading: str) -> str:
 
 
 def _extract_title_from_heading(heading: str) -> str | None:
-    """Extract standardized or raw job title from an experience heading line."""
-    titles = extract_job_titles(heading)
-    if titles:
-        return titles[0]
-
-    # Strip trailing date range and split on common separators.
+    """Extract job title from an experience heading while preserving seniority prefixes."""
     cleaned = DATE_RANGE_REGEX.sub("", heading).strip(" |,-–—")
-    parts = [p.strip() for p in re.split(r"\s*(?:\||—|–|@|\bat\b)\s*", cleaned, flags=re.IGNORECASE) if p.strip()]
+    parts = [
+        p.strip(" ,-|–—")
+        for p in re.split(r"\s*(?:\||—|–|@|\bat\b)\s*", cleaned, flags=re.IGNORECASE)
+        if p.strip(" ,-|–—")
+    ]
+    for part in parts:
+        if extract_job_titles(part):
+            return part
+
     if parts:
         return parts[0]
-    return None
+
+    titles = extract_job_titles(heading)
+    return titles[0] if titles else None
+
+
+def _is_org_only_heading(line: str) -> bool:
+    """Return True if a heading line looks like an organization name without a role."""
+    cleaned = DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")
+    if not cleaned or extract_job_titles(cleaned):
+        return False
+    if re.search(r"\s(?:\||@|—|–|at)\s", cleaned, re.IGNORECASE):
+        return False
+    return True
 
 
 def _parse_experience_section_entries(section_text: str, section_category: str) -> list[dict]:
     """Parse an experience or internship section into distinct structured entries."""
     entries = []
     current_entry = None
-    saw_blank = False
+    shared_organization: str | None = None
 
     def _finalize(entry):
         if not entry:
+            return None
+        # Skip phantom entries that have neither dates nor bullets nor organization.
+        if (
+            entry["organization"] is None
+            and entry["start_date"] is None
+            and not entry["responsibilities"]
+            and not entry["achievements"]
+            and _is_org_only_heading(entry["raw_heading"])
+        ):
             return None
         combined_text = "\n".join(
             [entry["raw_heading"]]
@@ -363,12 +399,36 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
     for raw_line in section_text.splitlines():
         line = raw_line.strip()
         if not line:
-            saw_blank = True
             continue
 
         is_bullet = _is_bullet_line(line)
         date_matches = extract_employment_dates(line)
         is_date_only = bool(date_matches) and len(DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")) == 0
+
+        # Handle shared-company promotion header:
+        # Line 1 was org-only (e.g. "TechNova Systems"), Line 2 is a role title.
+        if (
+            current_entry is not None
+            and not is_bullet
+            and not is_date_only
+            and current_entry["organization"] is None
+            and current_entry["start_date"] is None
+            and not current_entry["responsibilities"]
+            and not current_entry["achievements"]
+            and _is_org_only_heading(current_entry["raw_heading"])
+            and extract_job_titles(line)
+        ):
+            shared_organization = DATE_RANGE_REGEX.sub("", current_entry["raw_heading"]).strip(" |,-–—")
+            date_info = date_matches[0] if date_matches else None
+            current_entry["raw_heading"] = f"{shared_organization} | {line}"
+            current_entry["job_title"] = _extract_title_from_heading(line)
+            current_entry["organization"] = shared_organization
+            current_entry["employment_type"] = _infer_employment_type(section_category, line)
+            if date_info:
+                current_entry["start_date"] = date_info["start_date"]
+                current_entry["end_date"] = date_info["end_date"]
+                current_entry["is_current"] = date_info["is_current"]
+            continue
 
         # Handle 2-line headings: Role on line 1, Organization (and optional date) on line 2.
         if (
@@ -385,6 +445,7 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
             cleaned_org = DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")
             if cleaned_org:
                 current_entry["organization"] = cleaned_org
+                shared_organization = cleaned_org
                 current_entry["raw_heading"] = (
                     f"{current_entry['raw_heading']} | {line}".strip(" |")
                 )
@@ -393,7 +454,6 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
                 current_entry["start_date"] = date_info["start_date"]
                 current_entry["end_date"] = date_info["end_date"]
                 current_entry["is_current"] = date_info["is_current"]
-            saw_blank = False
             continue
 
         if not is_bullet and not is_date_only and _is_experience_heading_line(line):
@@ -404,6 +464,13 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
 
             date_info = date_matches[0] if date_matches else None
             org = _extract_org_from_experience_heading(line, [])
+            if org:
+                shared_organization = org
+            elif shared_organization and extract_job_titles(line) and _is_org_only_heading(line) is False:
+                # Role-only heading following a shared company header inherits shared_organization.
+                if not re.search(r"\s(?:\||@|—|–|at)\s", line, re.IGNORECASE):
+                    org = shared_organization
+
             current_entry = {
                 "raw_heading": line,
                 "job_title": _extract_title_from_heading(line),
@@ -415,7 +482,6 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
                 "responsibilities": [],
                 "achievements": [],
             }
-            saw_blank = False
             continue
 
         # Handle date line immediately following a heading.
