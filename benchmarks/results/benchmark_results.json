@@ -1,0 +1,4753 @@
+{
+  "total_documents": 21,
+  "format_counts": {
+    "txt": 10,
+    "pdf": 5,
+    "docx": 6
+  },
+  "aggregate_by_format": {
+    "txt": {
+      "document_count": 10,
+      "avg_runtime_ms": 790.18,
+      "personal_info_accuracy": 0.9571,
+      "technical_skills": {
+        "tp": 88,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.9462,
+        "recall": 0.9888,
+        "f1": 0.967
+      },
+      "education": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "experience": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "internships": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "projects": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "certifications": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "achievements": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sections": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9804,
+        "f1": 0.9901
+      },
+      "total_avoid_skill_violations": 0
+    },
+    "pdf": {
+      "document_count": 5,
+      "avg_runtime_ms": 806.8,
+      "personal_info_accuracy": 0.9428,
+      "technical_skills": {
+        "tp": 48,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.9057,
+        "recall": 1.0,
+        "f1": 0.9505
+      },
+      "education": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "experience": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "internships": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "projects": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "certifications": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333
+      },
+      "achievements": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sections": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "total_avoid_skill_violations": 0
+    },
+    "docx": {
+      "document_count": 6,
+      "avg_runtime_ms": 891.5,
+      "personal_info_accuracy": 0.9524,
+      "technical_skills": {
+        "tp": 56,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.918,
+        "recall": 0.9825,
+        "f1": 0.9492
+      },
+      "education": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "experience": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "internships": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "projects": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "certifications": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "achievements": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sections": {
+        "tp": 33,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9706,
+        "f1": 0.9851
+      },
+      "total_avoid_skill_violations": 0
+    }
+  },
+  "overall_aggregate": {
+    "document_count": 21,
+    "avg_runtime_ms": 823.09,
+    "personal_info_accuracy": 0.9524,
+    "technical_skills": {
+      "tp": 192,
+      "fp": 15,
+      "fn": 2,
+      "precision": 0.9275,
+      "recall": 0.9897,
+      "f1": 0.9576
+    },
+    "education": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "experience": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "internships": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "projects": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "certifications": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.84,
+      "f1": 0.913
+    },
+    "achievements": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sections": {
+      "tp": 110,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.9821,
+      "f1": 0.991
+    },
+    "total_avoid_skill_violations": 0
+  },
+  "per_document": [
+    {
+      "benchmark_id": "BM-01",
+      "profile_type": "standard_fresher",
+      "source_label": "benchmarks\\resumes\\01_fresher_standard.txt",
+      "format": "txt",
+      "runtime_ms": 644.69,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "AARAV MEHTA",
+            "actual": "AARAV MEHTA"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "aarav.mehta@example.in",
+            "actual": "aarav.mehta@example.in"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91-9811223344",
+            "actual": "+91-9811223344"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Bengaluru, India",
+            "actual": "Bengaluru, India"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/aaravmehta",
+            "actual": "linkedin.com/in/aaravmehta"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/aaravmehta",
+            "actual": "github.com/aaravmehta"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "aaravmehta.github.io",
+            "actual": "aaravmehta.github.io"
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "true_positives": [
+          "Docker",
+          "FastAPI",
+          "Git",
+          "JWT",
+          "Java",
+          "JavaScript",
+          "MySQL",
+          "Node.js",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL"
+        ],
+        "false_positives": [
+          "AWS"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Computer Science",
+            "actual": "Technology in Computer Science",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "technologies_metrics": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "internships",
+          "projects",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Computer Science",
+          "actual": "Technology in Computer Science",
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "AWS"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-01",
+      "profile_type": "standard_fresher",
+      "source_label": "benchmarks\\documents\\pdf\\01_fresher_standard.pdf",
+      "format": "pdf",
+      "runtime_ms": 855.55,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "AARAV MEHTA",
+            "actual": "AARAV MEHTA"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "aarav.mehta@example.in",
+            "actual": "aarav.mehta@example.in"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91-9811223344",
+            "actual": "+91-9811223344"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Bengaluru, India",
+            "actual": "Bengaluru, India"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/aaravmehta",
+            "actual": "linkedin.com/in/aaravmehta"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/aaravmehta",
+            "actual": "github.com/aaravmehta"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "aaravmehta.github.io",
+            "actual": "aaravmehta.github.io"
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "true_positives": [
+          "Docker",
+          "FastAPI",
+          "Git",
+          "JWT",
+          "Java",
+          "JavaScript",
+          "MySQL",
+          "Node.js",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL"
+        ],
+        "false_positives": [
+          "AWS"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Computer Science",
+            "actual": "Technology in Computer Science",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "technologies_metrics": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "internships",
+          "projects",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Computer Science",
+          "actual": "Technology in Computer Science",
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "AWS"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-01",
+      "profile_type": "standard_fresher",
+      "source_label": "benchmarks\\documents\\docx\\01_fresher_standard.docx",
+      "format": "docx",
+      "runtime_ms": 575.55,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "AARAV MEHTA",
+            "actual": "AARAV MEHTA"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "aarav.mehta@example.in",
+            "actual": "aarav.mehta@example.in"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91-9811223344",
+            "actual": "+91-9811223344"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Bengaluru, India",
+            "actual": "Bengaluru, India"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/aaravmehta",
+            "actual": "linkedin.com/in/aaravmehta"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/aaravmehta",
+            "actual": "github.com/aaravmehta"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "aaravmehta.github.io",
+            "actual": "aaravmehta.github.io"
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "true_positives": [
+          "Docker",
+          "FastAPI",
+          "Git",
+          "JWT",
+          "Java",
+          "JavaScript",
+          "MySQL",
+          "Node.js",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL"
+        ],
+        "false_positives": [
+          "AWS"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Computer Science",
+            "actual": "Technology in Computer Science",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "technologies_metrics": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "internships",
+          "projects",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Computer Science",
+          "actual": "Technology in Computer Science",
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "AWS"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-02",
+      "profile_type": "experienced_multi_role",
+      "source_label": "benchmarks\\resumes\\02_experienced_multi_role.txt",
+      "format": "txt",
+      "runtime_ms": 1189.98,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "ELENA ROSTOVA",
+            "actual": "ELENA ROSTOVA"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "elena.rostova@techmail.io",
+            "actual": "elena.rostova@techmail.io"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 (415) 555-0192",
+            "actual": "+1 (415) 555-0192"
+          },
+          "location": {
+            "status": "mismatch",
+            "expected": "San Francisco, CA",
+            "actual": "San Francisco"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "https://linkedin.com/in/elenarostova",
+            "actual": "https://linkedin.com/in/elenarostova"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "https://github.com/erostova",
+            "actual": "https://github.com/erostova"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "https://elenarostova.dev",
+            "actual": "https://elenarostova.dev"
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "location",
+            "expected": "San Francisco, CA",
+            "actual": "San Francisco",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "Django",
+          "Docker",
+          "Go",
+          "Kubernetes",
+          "MySQL",
+          "PostgreSQL",
+          "Python",
+          "REST API"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "location",
+          "expected": "San Francisco, CA",
+          "actual": "San Francisco",
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-02",
+      "profile_type": "experienced_multi_role",
+      "source_label": "benchmarks\\documents\\pdf\\02_experienced_multi_role.pdf",
+      "format": "pdf",
+      "runtime_ms": 1184.02,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "ELENA ROSTOVA",
+            "actual": "ELENA ROSTOVA"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "elena.rostova@techmail.io",
+            "actual": "elena.rostova@techmail.io"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 (415) 555-0192",
+            "actual": "+1 (415) 555-0192"
+          },
+          "location": {
+            "status": "mismatch",
+            "expected": "San Francisco, CA",
+            "actual": "San Francisco"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "https://linkedin.com/in/elenarostova",
+            "actual": "https://linkedin.com/in/elenarostova"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "https://github.com/erostova",
+            "actual": "https://github.com/erostova"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "https://elenarostova.dev",
+            "actual": "https://elenarostova.dev"
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "location",
+            "expected": "San Francisco, CA",
+            "actual": "San Francisco",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "Django",
+          "Docker",
+          "Go",
+          "Kubernetes",
+          "MySQL",
+          "PostgreSQL",
+          "Python",
+          "REST API"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "location",
+          "expected": "San Francisco, CA",
+          "actual": "San Francisco",
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-02",
+      "profile_type": "experienced_multi_role",
+      "source_label": "benchmarks\\documents\\docx\\02_experienced_multi_role.docx",
+      "format": "docx",
+      "runtime_ms": 1877.22,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "ELENA ROSTOVA",
+            "actual": "ELENA ROSTOVA"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "elena.rostova@techmail.io",
+            "actual": "elena.rostova@techmail.io"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 (415) 555-0192",
+            "actual": "+1 (415) 555-0192"
+          },
+          "location": {
+            "status": "mismatch",
+            "expected": "San Francisco, CA",
+            "actual": "San Francisco"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "https://linkedin.com/in/elenarostova",
+            "actual": "https://linkedin.com/in/elenarostova"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "https://github.com/erostova",
+            "actual": "https://github.com/erostova"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "https://elenarostova.dev",
+            "actual": "https://elenarostova.dev"
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "location",
+            "expected": "San Francisco, CA",
+            "actual": "San Francisco",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "Django",
+          "Docker",
+          "Go",
+          "Kubernetes",
+          "MySQL",
+          "PostgreSQL",
+          "Python",
+          "REST API"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "location",
+          "expected": "San Francisco, CA",
+          "actual": "San Francisco",
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-03",
+      "profile_type": "same_company_promotions",
+      "source_label": "benchmarks\\resumes\\03_same_company_promotions.txt",
+      "format": "txt",
+      "runtime_ms": 1230.78,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "MARCUS VANCE",
+            "actual": "MARCUS VANCE"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "marcus.vance@example.com",
+            "actual": "marcus.vance@example.com"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 206 555 0147",
+            "actual": "+1 206 555 0147"
+          },
+          "location": {
+            "status": "mismatch",
+            "expected": "Seattle, WA",
+            "actual": "Seattle"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/marcusvance",
+            "actual": "linkedin.com/in/marcusvance"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/mvance",
+            "actual": "github.com/mvance"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "location",
+            "expected": "Seattle, WA",
+            "actual": "Seattle",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "Celery",
+          "Docker",
+          "FastAPI",
+          "PostgreSQL",
+          "Python",
+          "React",
+          "Redis",
+          "TypeScript"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Software Engineering",
+            "actual": "Science in Software Engineering",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "location",
+          "expected": "Seattle, WA",
+          "actual": "Seattle",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Software Engineering",
+          "actual": "Science in Software Engineering",
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-04",
+      "profile_type": "unusual_headings",
+      "source_label": "benchmarks\\resumes\\04_unusual_headings.txt",
+      "format": "txt",
+      "runtime_ms": 748.76,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "KIRAN KUMAR",
+            "actual": "KIRAN KUMAR"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "kiran.kumar@mail.example",
+            "actual": "kiran.kumar@mail.example"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91 9988776655",
+            "actual": "+91 9988776655"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Bengaluru, India",
+            "actual": "Bengaluru, India"
+          },
+          "linkedin": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "github": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "kiran-dev.netlify.app",
+            "actual": "kiran-dev.netlify.app"
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "true_positives": [
+          "AWS",
+          "Artificial Intelligence",
+          "Docker",
+          "Next.js",
+          "Node.js",
+          "Redis",
+          "TypeScript",
+          "WebSocket"
+        ],
+        "false_positives": [],
+        "false_negatives": [
+          "Data Science"
+        ],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "technologies_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "experience",
+          "projects",
+          "summary"
+        ],
+        "missed_expected": [
+          "skills"
+        ],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "section": "technical_skills",
+          "field": "false_negatives",
+          "expected": [
+            "Data Science"
+          ],
+          "actual": [],
+          "type": "missed"
+        },
+        {
+          "section": "sections",
+          "field": "missed_expected",
+          "expected": [
+            "skills"
+          ],
+          "actual": [],
+          "type": "missed"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-04",
+      "profile_type": "unusual_headings",
+      "source_label": "benchmarks\\documents\\docx\\04_unusual_headings.docx",
+      "format": "docx",
+      "runtime_ms": 650.4,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "KIRAN KUMAR",
+            "actual": "KIRAN KUMAR"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "kiran.kumar@mail.example",
+            "actual": "kiran.kumar@mail.example"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91 9988776655",
+            "actual": "+91 9988776655"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Bengaluru, India",
+            "actual": "Bengaluru, India"
+          },
+          "linkedin": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "github": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "kiran-dev.netlify.app",
+            "actual": "kiran-dev.netlify.app"
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "true_positives": [
+          "AWS",
+          "Artificial Intelligence",
+          "Docker",
+          "Next.js",
+          "Node.js",
+          "Redis",
+          "TypeScript",
+          "WebSocket"
+        ],
+        "false_positives": [],
+        "false_negatives": [
+          "Data Science"
+        ],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "technologies_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "experience",
+          "projects",
+          "summary"
+        ],
+        "missed_expected": [
+          "skills"
+        ],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "section": "technical_skills",
+          "field": "false_negatives",
+          "expected": [
+            "Data Science"
+          ],
+          "actual": [],
+          "type": "missed"
+        },
+        {
+          "section": "sections",
+          "field": "missed_expected",
+          "expected": [
+            "skills"
+          ],
+          "actual": [],
+          "type": "missed"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-05",
+      "profile_type": "international_eu_uk",
+      "source_label": "benchmarks\\resumes\\05_international_eu_uk.txt",
+      "format": "txt",
+      "runtime_ms": 949.89,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "mismatch",
+            "expected": "\u00c9lodie Laurent",
+            "actual": "PROFESSIONAL SUMMARY"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "elodie.laurent@euro-mail.eu",
+            "actual": "elodie.laurent@euro-mail.eu"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+44 20 7946 0199",
+            "actual": "+44 20 7946 0199"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Zurich, Switzerland",
+            "actual": "Zurich, Switzerland"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/elodielaurent",
+            "actual": "linkedin.com/in/elodielaurent"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/elaurent",
+            "actual": "github.com/elaurent"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "name",
+            "expected": "\u00c9lodie Laurent",
+            "actual": "PROFESSIONAL SUMMARY",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "true_positives": [
+          "Docker",
+          "Git",
+          "NLTK",
+          "Natural Language Processing",
+          "PyTorch",
+          "Python",
+          "Scikit-learn",
+          "spaCy"
+        ],
+        "false_positives": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 0.5,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "institution",
+            "expected": "ETH Z\u00fcrich",
+            "actual": null,
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "languages",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "name",
+          "expected": "\u00c9lodie Laurent",
+          "actual": "PROFESSIONAL SUMMARY",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "institution",
+          "expected": "ETH Z\u00fcrich",
+          "actual": null,
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "Artificial Intelligence",
+            "Machine Learning"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-05",
+      "profile_type": "international_eu_uk",
+      "source_label": "benchmarks\\documents\\pdf\\05_international_eu_uk.pdf",
+      "format": "pdf",
+      "runtime_ms": 897.47,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "mismatch",
+            "expected": "\u00c9lodie Laurent",
+            "actual": "Alpine AI Labs"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "elodie.laurent@euro-mail.eu",
+            "actual": "elodie.laurent@euro-mail.eu"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+44 20 7946 0199",
+            "actual": "+44 20 7946 0199"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Zurich, Switzerland",
+            "actual": "Zurich, Switzerland"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/elodielaurent",
+            "actual": "linkedin.com/in/elodielaurent"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/elaurent",
+            "actual": "github.com/elaurent"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "name",
+            "expected": "\u00c9lodie Laurent",
+            "actual": "Alpine AI Labs",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "true_positives": [
+          "Docker",
+          "Git",
+          "NLTK",
+          "Natural Language Processing",
+          "PyTorch",
+          "Python",
+          "Scikit-learn",
+          "spaCy"
+        ],
+        "false_positives": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 0.5,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "institution",
+            "expected": "ETH Z\u00fcrich",
+            "actual": null,
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "languages",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "name",
+          "expected": "\u00c9lodie Laurent",
+          "actual": "Alpine AI Labs",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "institution",
+          "expected": "ETH Z\u00fcrich",
+          "actual": null,
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "Artificial Intelligence",
+            "Machine Learning"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-05",
+      "profile_type": "international_eu_uk",
+      "source_label": "benchmarks\\documents\\docx\\05_international_eu_uk.docx",
+      "format": "docx",
+      "runtime_ms": 913.56,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "mismatch",
+            "expected": "\u00c9lodie Laurent",
+            "actual": "PROFESSIONAL SUMMARY"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "elodie.laurent@euro-mail.eu",
+            "actual": "elodie.laurent@euro-mail.eu"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+44 20 7946 0199",
+            "actual": "+44 20 7946 0199"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Zurich, Switzerland",
+            "actual": "Zurich, Switzerland"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/elodielaurent",
+            "actual": "linkedin.com/in/elodielaurent"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/elaurent",
+            "actual": "github.com/elaurent"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 0.8571,
+        "mismatches": [
+          {
+            "section": "personal_information",
+            "field": "name",
+            "expected": "\u00c9lodie Laurent",
+            "actual": "PROFESSIONAL SUMMARY",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "true_positives": [
+          "Docker",
+          "Git",
+          "NLTK",
+          "Natural Language Processing",
+          "PyTorch",
+          "Python",
+          "Scikit-learn",
+          "spaCy"
+        ],
+        "false_positives": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 0.5,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "institution",
+            "expected": "ETH Z\u00fcrich",
+            "actual": null,
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "languages",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "section": "personal_information",
+          "field": "name",
+          "expected": "\u00c9lodie Laurent",
+          "actual": "PROFESSIONAL SUMMARY",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "institution",
+          "expected": "ETH Z\u00fcrich",
+          "actual": null,
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "Artificial Intelligence",
+            "Machine Learning"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-06",
+      "profile_type": "incomplete_missing_sections",
+      "source_label": "benchmarks\\resumes\\06_incomplete_missing_sections.txt",
+      "format": "txt",
+      "runtime_ms": 247.48,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "SAMIRA PATEL",
+            "actual": "SAMIRA PATEL"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "samira.patel@outlook.com",
+            "actual": "samira.patel@outlook.com"
+          },
+          "phone": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "location": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "linkedin": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "github": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "Data Analysis",
+          "Microsoft Excel",
+          "SQL",
+          "Tableau"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "degree": null,
+          "field_of_study": null,
+          "institution": null,
+          "graduation_year": null,
+          "score": null
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "benchmark_id": "BM-07",
+      "profile_type": "cybersecurity_specialist",
+      "source_label": "benchmarks\\resumes\\07_cybersecurity_specialist.txt",
+      "format": "txt",
+      "runtime_ms": 583.29,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "VIKRAM RAO",
+            "actual": "VIKRAM RAO"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "vikram.rao@secmail.org",
+            "actual": "vikram.rao@secmail.org"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91 9845012345",
+            "actual": "+91 9845012345"
+          },
+          "location": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/vikramrao",
+            "actual": "linkedin.com/in/vikramrao"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/vrao-sec",
+            "actual": "github.com/vrao-sec"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "AWS",
+          "Docker",
+          "Git",
+          "Linux",
+          "Pandas",
+          "Python",
+          "SQL",
+          "Scikit-learn"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 0.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "institution",
+            "expected": "Amrita Vishwa Vidyapeetham",
+            "actual": null,
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "technologies_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "certifications",
+          "education",
+          "experience",
+          "internships",
+          "projects",
+          "skills"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "institution",
+          "expected": "Amrita Vishwa Vidyapeetham",
+          "actual": null,
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-07",
+      "profile_type": "cybersecurity_specialist",
+      "source_label": "benchmarks\\documents\\pdf\\07_cybersecurity_specialist.pdf",
+      "format": "pdf",
+      "runtime_ms": 473.91,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "VIKRAM RAO",
+            "actual": "VIKRAM RAO"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "vikram.rao@secmail.org",
+            "actual": "vikram.rao@secmail.org"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91 9845012345",
+            "actual": "+91 9845012345"
+          },
+          "location": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/vikramrao",
+            "actual": "linkedin.com/in/vikramrao"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/vrao-sec",
+            "actual": "github.com/vrao-sec"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "AWS",
+          "Docker",
+          "Git",
+          "Linux",
+          "Pandas",
+          "Python",
+          "SQL",
+          "Scikit-learn"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 0.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "institution",
+            "expected": "Amrita Vishwa Vidyapeetham",
+            "actual": null,
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "technologies_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "certifications",
+          "education",
+          "experience",
+          "internships",
+          "projects",
+          "skills"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "institution",
+          "expected": "Amrita Vishwa Vidyapeetham",
+          "actual": null,
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-07",
+      "profile_type": "cybersecurity_specialist",
+      "source_label": "benchmarks\\documents\\docx\\07_cybersecurity_specialist.docx",
+      "format": "docx",
+      "runtime_ms": 472.94,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "VIKRAM RAO",
+            "actual": "VIKRAM RAO"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "vikram.rao@secmail.org",
+            "actual": "vikram.rao@secmail.org"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+91 9845012345",
+            "actual": "+91 9845012345"
+          },
+          "location": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/vikramrao",
+            "actual": "linkedin.com/in/vikramrao"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/vrao-sec",
+            "actual": "github.com/vrao-sec"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "AWS",
+          "Docker",
+          "Git",
+          "Linux",
+          "Pandas",
+          "Python",
+          "SQL",
+          "Scikit-learn"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 0.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "institution",
+            "expected": "Amrita Vishwa Vidyapeetham",
+            "actual": null,
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "technologies_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "certifications",
+          "education",
+          "experience",
+          "internships",
+          "projects",
+          "skills"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "institution",
+          "expected": "Amrita Vishwa Vidyapeetham",
+          "actual": null,
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-08",
+      "profile_type": "data_science_analyst",
+      "source_label": "benchmarks\\resumes\\08_data_science_analyst.txt",
+      "format": "txt",
+      "runtime_ms": 685.76,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "ANANYA IYER",
+            "actual": "ANANYA IYER"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "ananya.iyer@datascience.io",
+            "actual": "ananya.iyer@datascience.io"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 617 555 0183",
+            "actual": "+1 617 555 0183"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Boston, MA",
+            "actual": "Boston, MA"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/ananyaiyer",
+            "actual": "linkedin.com/in/ananyaiyer"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/ananyaiyer",
+            "actual": "github.com/ananyaiyer"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "Exploratory Data Analysis",
+          "Matplotlib",
+          "NumPy",
+          "Pandas",
+          "Plotly",
+          "PostgreSQL",
+          "Power BI",
+          "Python",
+          "SQL",
+          "Scikit-learn",
+          "Tableau"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 1.0
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Data Science",
+            "actual": "Science in Data Science",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "technologies_metrics": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "issuer_accuracy": null,
+        "date_accuracy": null,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "education",
+          "experience",
+          "projects",
+          "publications",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Data Science",
+          "actual": "Science in Data Science",
+          "type": "mismatch"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-09",
+      "profile_type": "devops_cloud_engineer",
+      "source_label": "benchmarks\\resumes\\09_devops_cloud_engineer.txt",
+      "format": "txt",
+      "runtime_ms": 886.62,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "NOAH BENNETT",
+            "actual": "NOAH BENNETT"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "noah.bennett@cloudops.dev",
+            "actual": "noah.bennett@cloudops.dev"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+44 7700 900123",
+            "actual": "+44 7700 900123"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Manchester, UK",
+            "actual": "Manchester, UK"
+          },
+          "linkedin": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/noahbennett",
+            "actual": "github.com/noahbennett"
+          },
+          "portfolio": {
+            "status": "matched",
+            "expected": "noahbennett.pages.dev",
+            "actual": "noahbennett.pages.dev"
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": [
+          "AWS",
+          "CI/CD",
+          "Docker",
+          "GitLab",
+          "Go",
+          "Kubernetes",
+          "Linux",
+          "PostgreSQL",
+          "Python"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 1,
+        "pred_count": 1,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 1.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": null
+        },
+        "mismatches": []
+      },
+      "experience": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "job_title": 1.0,
+          "organization": 1.0,
+          "start_date": 1.0,
+          "end_date": 1.0,
+          "is_current": 1.0
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "technologies_metrics": null,
+        "link_accuracy": null,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "certifications",
+          "education",
+          "experience",
+          "skills",
+          "summary"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "benchmark_id": "BM-10",
+      "profile_type": "dense_projects_certs_awards",
+      "source_label": "benchmarks\\resumes\\10_dense_projects_certs_awards.txt",
+      "format": "txt",
+      "runtime_ms": 734.53,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "DAVID CHEN",
+            "actual": "DAVID CHEN"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "david.chen@proton.me",
+            "actual": "david.chen@proton.me"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 312 555 0166",
+            "actual": "+1 312 555 0166"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Chicago, IL",
+            "actual": "Chicago, IL"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/davidchen",
+            "actual": "linkedin.com/in/davidchen"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/davidchen",
+            "actual": "github.com/davidchen"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 11,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "true_positives": [
+          "AWS",
+          "Artificial Intelligence",
+          "Docker",
+          "DynamoDB",
+          "FastAPI",
+          "Hugging Face",
+          "Natural Language Processing",
+          "PostgreSQL",
+          "Python",
+          "React",
+          "TypeScript"
+        ],
+        "false_positives": [
+          "GitHub",
+          "Kubernetes"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 0.5
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Computer Science",
+            "actual": "Technology in Computer Science",
+            "type": "mismatch"
+          },
+          {
+            "section": "education",
+            "field": "score",
+            "expected": "94%",
+            "actual": "94",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "technologies_metrics": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": []
+      },
+      "achievements": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "projects",
+          "skills"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Computer Science",
+          "actual": "Technology in Computer Science",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "score",
+          "expected": "94%",
+          "actual": "94",
+          "type": "mismatch"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "GitHub",
+            "Kubernetes"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-10",
+      "profile_type": "dense_projects_certs_awards",
+      "source_label": "benchmarks\\documents\\pdf\\10_dense_projects_certs_awards.pdf",
+      "format": "pdf",
+      "runtime_ms": 623.07,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "DAVID CHEN",
+            "actual": "DAVID CHEN"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "david.chen@proton.me",
+            "actual": "david.chen@proton.me"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 312 555 0166",
+            "actual": "+1 312 555 0166"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Chicago, IL",
+            "actual": "Chicago, IL"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/davidchen",
+            "actual": "linkedin.com/in/davidchen"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/davidchen",
+            "actual": "github.com/davidchen"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 11,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "true_positives": [
+          "AWS",
+          "Artificial Intelligence",
+          "Docker",
+          "DynamoDB",
+          "FastAPI",
+          "Hugging Face",
+          "Natural Language Processing",
+          "PostgreSQL",
+          "Python",
+          "React",
+          "TypeScript"
+        ],
+        "false_positives": [
+          "GitHub",
+          "Kubernetes"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 0.5
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Computer Science",
+            "actual": "Technology in Computer Science",
+            "type": "mismatch"
+          },
+          {
+            "section": "education",
+            "field": "score",
+            "expected": "94%",
+            "actual": "94",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "technologies_metrics": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "gt_count": 3,
+        "pred_count": 1,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": [
+          {
+            "section": "certifications",
+            "field": "entry",
+            "expected": "Google Data Analytics Professional Certificate",
+            "actual": null,
+            "type": "missed"
+          },
+          {
+            "section": "certifications",
+            "field": "entry",
+            "expected": "AWS Cloud Practitioner",
+            "actual": null,
+            "type": "missed"
+          }
+        ]
+      },
+      "achievements": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "projects",
+          "skills"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 5,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Computer Science",
+          "actual": "Technology in Computer Science",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "score",
+          "expected": "94%",
+          "actual": "94",
+          "type": "mismatch"
+        },
+        {
+          "section": "certifications",
+          "field": "entry",
+          "expected": "Google Data Analytics Professional Certificate",
+          "actual": null,
+          "type": "missed"
+        },
+        {
+          "section": "certifications",
+          "field": "entry",
+          "expected": "AWS Cloud Practitioner",
+          "actual": null,
+          "type": "missed"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "GitHub",
+            "Kubernetes"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    },
+    {
+      "benchmark_id": "BM-10",
+      "profile_type": "dense_projects_certs_awards",
+      "source_label": "benchmarks\\documents\\docx\\10_dense_projects_certs_awards.docx",
+      "format": "docx",
+      "runtime_ms": 859.33,
+      "personal_information": {
+        "fields": {
+          "name": {
+            "status": "matched",
+            "expected": "DAVID CHEN",
+            "actual": "DAVID CHEN"
+          },
+          "email": {
+            "status": "matched",
+            "expected": "david.chen@proton.me",
+            "actual": "david.chen@proton.me"
+          },
+          "phone": {
+            "status": "matched",
+            "expected": "+1 312 555 0166",
+            "actual": "+1 312 555 0166"
+          },
+          "location": {
+            "status": "matched",
+            "expected": "Chicago, IL",
+            "actual": "Chicago, IL"
+          },
+          "linkedin": {
+            "status": "matched",
+            "expected": "linkedin.com/in/davidchen",
+            "actual": "linkedin.com/in/davidchen"
+          },
+          "github": {
+            "status": "matched",
+            "expected": "github.com/davidchen",
+            "actual": "github.com/davidchen"
+          },
+          "portfolio": {
+            "status": "absent_correct",
+            "expected": null,
+            "actual": null
+          }
+        },
+        "accuracy": 1.0,
+        "mismatches": []
+      },
+      "technical_skills": {
+        "tp": 11,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8462,
+        "recall": 1.0,
+        "f1": 0.9167,
+        "true_positives": [
+          "AWS",
+          "Artificial Intelligence",
+          "Docker",
+          "DynamoDB",
+          "FastAPI",
+          "Hugging Face",
+          "Natural Language Processing",
+          "PostgreSQL",
+          "Python",
+          "React",
+          "TypeScript"
+        ],
+        "false_positives": [
+          "GitHub",
+          "Kubernetes"
+        ],
+        "false_negatives": [],
+        "avoid_list_violations": []
+      },
+      "education": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 2,
+        "pred_count": 2,
+        "field_accuracy": {
+          "degree": 1.0,
+          "field_of_study": 0.0,
+          "institution": 1.0,
+          "graduation_year": 1.0,
+          "score": 0.5
+        },
+        "mismatches": [
+          {
+            "section": "education",
+            "field": "field_of_study",
+            "expected": "Computer Science",
+            "actual": "Technology in Computer Science",
+            "type": "mismatch"
+          },
+          {
+            "section": "education",
+            "field": "score",
+            "expected": "94%",
+            "actual": "94",
+            "type": "mismatch"
+          }
+        ]
+      },
+      "experience": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "internships": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 0,
+        "pred_count": 0,
+        "field_accuracy": {
+          "job_title": null,
+          "organization": null,
+          "start_date": null,
+          "end_date": null,
+          "is_current": null
+        },
+        "mismatches": []
+      },
+      "projects": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "technologies_metrics": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "link_accuracy": 1.0,
+        "mismatches": []
+      },
+      "certifications": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "gt_count": 3,
+        "pred_count": 1,
+        "issuer_accuracy": 1.0,
+        "date_accuracy": 1.0,
+        "mismatches": [
+          {
+            "section": "certifications",
+            "field": "entry",
+            "expected": "Google Data Analytics Professional Certificate",
+            "actual": null,
+            "type": "missed"
+          },
+          {
+            "section": "certifications",
+            "field": "entry",
+            "expected": "AWS Cloud Practitioner",
+            "actual": null,
+            "type": "missed"
+          }
+        ]
+      },
+      "achievements": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "gt_count": 3,
+        "pred_count": 3,
+        "mismatches": []
+      },
+      "sections": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correctly_detected": [
+          "achievements",
+          "certifications",
+          "education",
+          "projects",
+          "skills"
+        ],
+        "missed_expected": [],
+        "incorrectly_detected_absent": []
+      },
+      "mismatch_count": 5,
+      "mismatches": [
+        {
+          "section": "education",
+          "field": "field_of_study",
+          "expected": "Computer Science",
+          "actual": "Technology in Computer Science",
+          "type": "mismatch"
+        },
+        {
+          "section": "education",
+          "field": "score",
+          "expected": "94%",
+          "actual": "94",
+          "type": "mismatch"
+        },
+        {
+          "section": "certifications",
+          "field": "entry",
+          "expected": "Google Data Analytics Professional Certificate",
+          "actual": null,
+          "type": "missed"
+        },
+        {
+          "section": "certifications",
+          "field": "entry",
+          "expected": "AWS Cloud Practitioner",
+          "actual": null,
+          "type": "missed"
+        },
+        {
+          "section": "technical_skills",
+          "field": "false_positives",
+          "expected": [],
+          "actual": [
+            "GitHub",
+            "Kubernetes"
+          ],
+          "type": "false_positive"
+        }
+      ]
+    }
+  ]
+}
