@@ -115,6 +115,47 @@ def test_skill_statistics():
     print("Skill statistics: PASSED")
 
 
+def test_context_aware_ambiguous_and_metadata_filtering():
+    # Ordinary prose and metadata should NOT produce false-positive skills
+    prose_and_meta = """
+    PROFESSIONAL SUMMARY
+    I always express clear architectural trade-offs and go to great lengths.
+    Our internal docs render clear runbooks for on-call teams.
+
+    PROJECTS
+    Portfolio App
+    GitHub: https://github.com/user/portfolio
+    Live: https://user-site.netlify.app
+
+    CERTIFICATIONS
+    - Cloud Fundamentals | Amazon Web Services | 2024
+    """
+    skills_fp = extract_technical_skills(prose_and_meta)
+    flat_fp = {s for lst in skills_fp.values() for s in lst}
+    assert "Express.js" not in flat_fp
+    assert "Go" not in flat_fp
+    assert "Render" not in flat_fp
+    assert "GitHub" not in flat_fp
+    assert "Netlify" not in flat_fp
+    assert "AWS" not in flat_fp
+
+    # Legitimate technical usages MUST still be extracted
+    legit_text = """
+    TECHNICAL SKILLS
+    Programming Languages: Go, Python
+    Frameworks: Express
+    Tools: Git, GitHub, Render, AWS
+
+    WORK EXPERIENCE
+    - Built backend APIs with Express and deployed on Render.
+    - Containerized Python and Go microservices using Docker.
+    """
+    skills_tp = extract_technical_skills(legit_text)
+    flat_tp = {s for lst in skills_tp.values() for s in lst}
+    assert {"Go", "Python", "Express.js", "Git", "GitHub", "Render", "AWS", "Docker"}.issubset(flat_tp)
+    print("Context-aware ambiguous & metadata filtering: PASSED")
+
+
 if __name__ == "__main__":
     test_basic_extraction()
     test_case_insensitive_matching()
@@ -124,5 +165,6 @@ if __name__ == "__main__":
     test_empty_input()
     test_invalid_input()
     test_skill_statistics()
+    test_context_aware_ambiguous_and_metadata_filtering()
 
     print("\nAll skill extractor tests completed!")

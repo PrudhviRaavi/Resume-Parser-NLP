@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional
 
 from modules.nlp.nlp_engine import process_text
 from modules.nlp.section_detector import detect_sections
-from modules.skill_extractor import SKILL_PATTERNS
+from modules.skill_extractor import SKILL_PATTERNS, find_skill_matches
 
 
 class ContextAnalysisError(Exception):
@@ -62,77 +62,12 @@ COMMON_LOCATION_NAMES = {
 
 def _find_skill_matches(text: str) -> List[Dict[str, Any]]:
     """
-    Find technical skills using the existing skill patterns.
+    Find technical skills using the shared context-aware skill matcher.
 
     Returns standardized skill names, categories, matched text,
     and original character positions.
     """
-    matches = []
-    # Identify URLs and email addresses so words inside links are not treated as skills.
-    url_pattern = re.compile(
-        r"(?:https?://\S+|www\.\S+|"
-        r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|"
-        r"\b(?:github\.com|gitlab\.com|linkedin\.com|bitbucket\.org|"
-        r"vercel\.app|netlify\.app|herokuapp\.com|onrender\.com)/\S+)",
-        re.IGNORECASE,
-    )
-
-    url_spans = [
-        match.span()
-        for match in url_pattern.finditer(text)
-    ]
-
-    for item in SKILL_PATTERNS:
-        for match in item["pattern"].finditer(text):
-            # Ignore skill matches occurring inside URLs or emails.
-            inside_url = any(
-                match.start() < url_end
-                and match.end() > url_start
-                for url_start, url_end in url_spans
-            )
-
-            if inside_url:
-                continue
-
-            matches.append({
-                "skill": item["skill"],
-                "category": item["category"],
-                "matched_text": match.group(),
-                "start_char": match.start(),
-                "end_char": match.end(),
-            })
-
-    # Remove exact duplicate matches caused by repeated aliases.
-    unique_matches = {}
-
-    for match in matches:
-        key = (
-            match["start_char"],
-            match["end_char"],
-            match["skill"],
-            match["category"],
-        )
-        unique_matches[key] = match
-
-    matches = list(unique_matches.values())
-
-    # Prefer longer matches when multiple skills overlap.
-    matches.sort(
-        key=lambda item: (
-            item["start_char"],
-            -(item["end_char"] - item["start_char"]),
-        )
-    )
-
-    accepted = []
-    last_end = -1
-
-    for match in matches:
-        if match["start_char"] >= last_end:
-            accepted.append(match)
-            last_end = match["end_char"]
-
-    return accepted
+    return find_skill_matches(text)
 
 
 def _get_section_for_position(
