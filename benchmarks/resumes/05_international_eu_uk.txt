@@ -1,0 +1,29 @@
+Élodie Laurent
+elodie.laurent@euro-mail.eu | +44 20 7946 0199
+Location: Zurich, Switzerland
+linkedin.com/in/elodielaurent | github.com/elaurent
+
+PROFESSIONAL SUMMARY
+Software engineer specializing in natural language processing and multilingual search systems.
+
+WORK EXPERIENCE
+Machine Learning Engineer | Alpine AI Labs
+2022/09 - Present
+- Developed document classification pipelines using Python, PyTorch, and spaCy.
+
+Research Intern | Université Paris-Saclay
+2021/06 - 2021/09
+- Evaluated transformer models for French-English information retrieval.
+
+EDUCATION
+M.Sc. in Computer Science
+ETH Zürich | 2020 - 2022
+
+B.A. (Hons) in Mathematics and Computer Science
+University of Oxford | 2017 - 2020
+
+TECHNICAL SKILLS
+Python, PyTorch, spaCy, NLTK, Scikit-learn, Docker, Git
+
+LANGUAGES
+French, English, German

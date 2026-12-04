@@ -1,0 +1,48 @@
+DAVID CHEN
+david.chen@proton.me | +1 312 555 0166
+Location: Chicago, IL
+linkedin.com/in/davidchen | github.com/davidchen
+
+EDUCATION
+Bachelor of Technology in Computer Science
+Illinois Institute of Technology | 2020 - 2024
+GPA: 3.85/4.0
+
+Higher Secondary Certificate
+Oakridge Preparatory School | 2018 - 2020
+Percentage: 94%
+
+TECHNICAL SKILLS
+Python, TypeScript, React, FastAPI, AWS, DynamoDB, Docker, Hugging Face, PostgreSQL
+
+PROJECTS
+1. Cloud Cost Optimizer
+   - Engineered a serverless cost analyzer for AWS Lambda and DynamoDB
+   that reduced idle compute spend by 25%.
+   Technologies: Python, AWS, DynamoDB
+   Live Demo: https://cost-opt.vercel.app
+   GitHub: https://github.com/davidchen/cost-opt
+
+2. AI Document Summarizer
+   - Developed an NLP summarization pipeline using Hugging Face and FastAPI.
+   Technologies: Python, FastAPI, Hugging Face
+
+3. Team Sprint Board
+   - Built a collaborative Kanban board with React and PostgreSQL.
+   Technologies: React, TypeScript, PostgreSQL
+   Live Demo: https://sprint-board.netlify.app
+
+CERTIFICATIONS
+Certified Kubernetes Administrator
+Issued by: Cloud Native Computing Foundation
+Date: March 2024
+Expires: March 2027
+URL: https://training.linuxfoundation.org/cert/cka-123
+
+- Google Data Analytics Professional Certificate | Coursera | 2023
+- AWS Cloud Practitioner | Amazon Web Services | 2022
+
+LEADERSHIP AND ACHIEVEMENTS
+- Winner of the Midwest Cloud Hackathon 2024 among 120 teams.
+- Published an open-source CLI tool with 1,500+ GitHub stars.
+- Mentored 25 first-year students in weekly Python workshops.

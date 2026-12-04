@@ -1,0 +1,66 @@
+{
+  "benchmark_id": "BM-09",
+  "source_file": "benchmarks/resumes/09_devops_cloud_engineer.txt",
+  "profile_type": "devops_cloud_engineer",
+  "personal_information": {
+    "name": "NOAH BENNETT",
+    "email": "noah.bennett@cloudops.dev",
+    "phone": "+44 7700 900123",
+    "linkedin": null,
+    "github": "github.com/noahbennett",
+    "portfolio": "noahbennett.pages.dev",
+    "location": "Manchester, UK"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science",
+      "field_of_study": "Computer Science",
+      "institution": "University of Manchester",
+      "start_year": "2016",
+      "end_year": "2020",
+      "score": null,
+      "score_type": null
+    }
+  ],
+  "experience": [
+    {
+      "job_title": "DevOps Engineer",
+      "organization": "SkyScale Cloud Ltd.",
+      "start_date": "Aug 2022",
+      "end_date": "Present",
+      "is_current": true
+    },
+    {
+      "job_title": "Cloud Engineer",
+      "organization": "NorthBridge Tech",
+      "start_date": "May 2020",
+      "end_date": "Jul 2022",
+      "is_current": false
+    }
+  ],
+  "internships": [],
+  "projects": [],
+  "technical_skills": [
+    "AWS", "CI/CD", "Docker", "GitLab", "Go", "Kubernetes", "Linux", "PostgreSQL", "Python"
+  ],
+  "false_positive_skills_to_avoid": ["Render"],
+  "certifications": [
+    {
+      "name": "AWS Solutions Architect Associate",
+      "issuer": "Amazon Web Services",
+      "issue_date": "2023",
+      "expiry_date": null,
+      "url": null
+    },
+    {
+      "name": "Certified Kubernetes Administrator",
+      "issuer": "Cloud Native Computing Foundation",
+      "issue_date": "2024",
+      "expiry_date": null,
+      "url": null
+    }
+  ],
+  "achievements": [],
+  "expected_sections": ["summary", "experience", "education", "skills", "certifications"],
+  "absent_sections": ["internships", "projects", "achievements"]
+}

@@ -1,0 +1,64 @@
+{
+  "benchmark_id": "BM-04",
+  "source_file": "benchmarks/resumes/04_unusual_headings.txt",
+  "profile_type": "unusual_headings",
+  "personal_information": {
+    "name": "KIRAN KUMAR",
+    "email": "kiran.kumar@mail.example",
+    "phone": "+91 9988776655",
+    "linkedin": null,
+    "github": null,
+    "portfolio": "kiran-dev.netlify.app",
+    "location": "Bengaluru, India"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "field_of_study": "Artificial Intelligence & Data Science",
+      "institution": "Vellore Institute of Technology",
+      "start_year": "2020",
+      "end_year": "2024",
+      "score": "9.1/10",
+      "score_type": "CGPA"
+    }
+  ],
+  "experience": [
+    {
+      "job_title": "Full Stack Developer",
+      "organization": "Zoho Corp",
+      "start_date": "May 2024",
+      "end_date": "Present",
+      "is_current": true
+    }
+  ],
+  "internships": [],
+  "projects": [
+    {
+      "title": "Realtime Chat Engine",
+      "technologies": ["Node.js", "Redis", "WebSocket"],
+      "github_link": null,
+      "live_link": "https://chat-engine.vercel.app"
+    }
+  ],
+  "technical_skills": [
+    "Artificial Intelligence", "AWS", "Data Science", "Docker",
+    "Next.js", "Node.js", "Redis", "TypeScript", "WebSocket"
+  ],
+  "false_positive_skills_to_avoid": [],
+  "certifications": [
+    {
+      "name": "AWS Developer Associate",
+      "issuer": "Amazon Web Services",
+      "issue_date": "2024",
+      "expiry_date": null,
+      "url": null
+    }
+  ],
+  "achievements": [
+    "Winner of Campus Innovation Challenge 2023."
+  ],
+  "expected_sections": [
+    "summary", "skills", "education", "experience", "projects", "certifications", "achievements"
+  ],
+  "absent_sections": ["internships", "publications", "languages", "interests"]
+}

@@ -1,0 +1,29 @@
+MARCUS VANCE
+marcus.vance@example.com | +1 206 555 0147 | Seattle, WA
+linkedin.com/in/marcusvance | github.com/mvance
+
+PROFESSIONAL SUMMARY
+Backend and platform engineer with progressive leadership experience at TechNova Systems.
+
+WORK EXPERIENCE
+TechNova Systems
+Senior Software Engineer
+March 2023 - Present
+- Led migration of core billing services to FastAPI and PostgreSQL.
+- Mentored 4 junior engineers across code reviews and architecture design.
+
+Software Engineer
+June 2021 - February 2023
+- Implemented asynchronous task queues using Python, Celery, and Redis.
+
+Associate Software Engineer
+July 2019 - May 2021
+- Built internal admin dashboards using React and TypeScript.
+
+EDUCATION
+Bachelor of Science in Software Engineering
+University of Washington | 2015 - 2019
+GPA: 3.7/4.0
+
+TECHNICAL SKILLS
+Python, TypeScript, React, FastAPI, Celery, Redis, PostgreSQL, Docker

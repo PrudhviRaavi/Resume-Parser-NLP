@@ -1,0 +1,41 @@
+AARAV MEHTA
+aarav.mehta@example.in | +91-9811223344 | Bengaluru, India
+linkedin.com/in/aaravmehta | github.com/aaravmehta | aaravmehta.github.io
+
+PROFESSIONAL SUMMARY
+Computer science undergraduate with internship experience building full-stack web applications and REST APIs.
+
+EDUCATION
+Bachelor of Technology in Computer Science
+National Institute of Technology Karnataka | 2021 - 2025
+CGPA: 8.8/10
+
+INTERNSHIP EXPERIENCE
+Software Developer Intern | BrightWave Technologies
+May 2024 - July 2024
+- Built backend microservices using Python and FastAPI.
+- Reduced database query latency by 30% using PostgreSQL indexing.
+
+TECHNICAL SKILLS
+Programming Languages: Python, Java, JavaScript, SQL
+Frameworks: React, FastAPI, Node.js
+Databases: PostgreSQL, MySQL
+Tools: Git, Docker
+
+PROJECTS
+1. Smart Campus Navigator
+   - Built an indoor campus navigation web application using React and FastAPI
+   to help new students locate lecture halls and labs.
+   Technologies: React, FastAPI, PostgreSQL
+   GitHub: https://github.com/aaravmehta/campus-navigator
+
+2. Expense Split Tracker
+   - Developed a group expense splitting application with JWT authentication.
+   Technologies: Node.js, MySQL, JWT
+
+CERTIFICATIONS
+- AWS Cloud Practitioner | Amazon Web Services | 2024
+- Python Programming Certificate | Coursera | 2023
+
+ACHIEVEMENTS
+- Finalist in Smart India Hackathon 2024 among 200+ regional teams.

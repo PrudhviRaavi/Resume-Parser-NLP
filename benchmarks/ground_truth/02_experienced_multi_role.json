@@ -1,0 +1,67 @@
+{
+  "benchmark_id": "BM-02",
+  "source_file": "benchmarks/resumes/02_experienced_multi_role.txt",
+  "profile_type": "experienced_multi_role",
+  "personal_information": {
+    "name": "ELENA ROSTOVA",
+    "email": "elena.rostova@techmail.io",
+    "phone": "+1 (415) 555-0192",
+    "linkedin": "https://linkedin.com/in/elenarostova",
+    "github": "https://github.com/erostova",
+    "portfolio": "https://elenarostova.dev",
+    "location": "San Francisco, CA"
+  },
+  "education": [
+    {
+      "degree": "Master of Science",
+      "field_of_study": "Computer Science",
+      "institution": "Stanford University",
+      "start_year": "2016",
+      "end_year": "2018",
+      "score": null,
+      "score_type": null
+    },
+    {
+      "degree": "Bachelor of Science",
+      "field_of_study": "Computer Engineering",
+      "institution": "University of California, Berkeley",
+      "start_year": "2012",
+      "end_year": "2016",
+      "score": null,
+      "score_type": null
+    }
+  ],
+  "experience": [
+    {
+      "job_title": "Senior Software Engineer",
+      "organization": "Stripe",
+      "start_date": "Jan 2023",
+      "end_date": "Present",
+      "is_current": true
+    },
+    {
+      "job_title": "Software Engineer",
+      "organization": "Datadog",
+      "start_date": "03/2020",
+      "end_date": "12/2022",
+      "is_current": false
+    },
+    {
+      "job_title": "Junior Software Developer",
+      "organization": "Acme Web Systems",
+      "start_date": "Jul 2018",
+      "end_date": "Feb 2020",
+      "is_current": false
+    }
+  ],
+  "internships": [],
+  "projects": [],
+  "technical_skills": [
+    "Django", "Docker", "Go", "Kubernetes", "MySQL", "PostgreSQL", "Python", "REST API"
+  ],
+  "false_positive_skills_to_avoid": ["Express.js"],
+  "certifications": [],
+  "achievements": [],
+  "expected_sections": ["summary", "experience", "education", "skills"],
+  "absent_sections": ["internships", "projects", "certifications", "achievements"]
+}

@@ -1,0 +1,29 @@
+KIRAN KUMAR
+kiran.kumar@mail.example | +91 9988776655 | Bengaluru, India
+kiran-dev.netlify.app
+
+CAREER SNAPSHOT
+Full-stack developer focused on real-time web applications and cloud deployments.
+
+CORE STACK
+TypeScript, Next.js, Node.js, Redis, AWS, Docker
+
+ACADEMIC CREDENTIALS
+B.Tech in Artificial Intelligence & Data Science
+Vellore Institute of Technology | 2020 - 2024 | CGPA: 9.1/10
+
+WORK HISTORY
+Full Stack Developer @ Zoho Corp
+May 2024 - Present
+* Built customer analytics dashboards using TypeScript and Next.js.
+
+NOTABLE BUILDS
+Realtime Chat Engine
+* Implemented WebSocket messaging with Node.js and Redis.
+Live: https://chat-engine.vercel.app
+
+CREDENTIALS
+AWS Developer Associate | Amazon Web Services | 2024
+
+HONORS AND RECOGNITION
+* Winner of Campus Innovation Challenge 2023.

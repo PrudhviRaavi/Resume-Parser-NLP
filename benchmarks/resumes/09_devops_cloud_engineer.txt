@@ -1,0 +1,27 @@
+NOAH BENNETT
+noah.bennett@cloudops.dev | +44 7700 900123 | Manchester, UK
+github.com/noahbennett | noahbennett.pages.dev
+
+PROFESSIONAL SUMMARY
+DevOps engineer automating CI/CD pipelines and Kubernetes clusters. Our internal docs render clear runbooks for on-call teams.
+
+WORK EXPERIENCE
+DevOps Engineer | SkyScale Cloud Ltd.
+Aug 2022 - Present
+- Managed Kubernetes workloads on AWS and automated CI/CD pipelines with GitLab.
+- Containerized Python and Go microservices using Docker.
+
+Cloud Engineer | NorthBridge Tech
+May 2020 - Jul 2022
+- Administered Linux servers and PostgreSQL backups across staging environments.
+
+EDUCATION
+B.Sc. in Computer Science
+University of Manchester | 2016 - 2020
+
+TECHNICAL SKILLS
+Docker, Kubernetes, AWS, GitLab, Linux, CI/CD, Python, Go, PostgreSQL
+
+CERTIFICATIONS
+- AWS Solutions Architect Associate | Amazon Web Services | 2023
+- Certified Kubernetes Administrator | Cloud Native Computing Foundation | 2024

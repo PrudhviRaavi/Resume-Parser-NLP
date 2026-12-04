@@ -1,0 +1,29 @@
+ANANYA IYER
+ananya.iyer@datascience.io | +1 617 555 0183 | Boston, MA
+linkedin.com/in/ananyaiyer | github.com/ananyaiyer
+
+PROFESSIONAL SUMMARY
+Data scientist with expertise in exploratory data analysis, predictive modeling, and interactive dashboards.
+
+EDUCATION
+Master of Science in Data Science
+Northeastern University | 2022 - 2024
+GPA: 3.9/4.0
+
+WORK EXPERIENCE
+Data Analyst | FinMetrics Corp
+June 2024 - Present
+- Built executive churn dashboards in Tableau and Power BI backed by PostgreSQL.
+- Automated weekly ETL validation with Python and Pandas.
+
+TECHNICAL SKILLS
+Python, SQL, Pandas, NumPy, Scikit-learn, Matplotlib, Plotly, Tableau, Power BI, PostgreSQL, Exploratory Data Analysis
+
+PROJECTS
+Customer Churn Predictor
+- Performed exploratory data analysis and trained gradient boosted models
+to identify at-risk subscription accounts.
+Technologies: Python, Pandas, Scikit-learn, Plotly
+
+PUBLICATIONS
+Comparative study of gradient boosting methods for subscription retention.

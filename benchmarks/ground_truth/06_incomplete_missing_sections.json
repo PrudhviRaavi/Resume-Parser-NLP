@@ -1,0 +1,26 @@
+{
+  "benchmark_id": "BM-06",
+  "source_file": "benchmarks/resumes/06_incomplete_missing_sections.txt",
+  "profile_type": "incomplete_missing_sections",
+  "personal_information": {
+    "name": "SAMIRA PATEL",
+    "email": "samira.patel@outlook.com",
+    "phone": null,
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "location": null
+  },
+  "education": [],
+  "experience": [],
+  "internships": [],
+  "projects": [],
+  "technical_skills": [
+    "Data Analysis", "Microsoft Excel", "SQL", "Tableau"
+  ],
+  "false_positive_skills_to_avoid": [],
+  "certifications": [],
+  "achievements": [],
+  "expected_sections": ["summary", "skills"],
+  "absent_sections": ["education", "experience", "internships", "projects", "certifications", "achievements"]
+}

@@ -1,0 +1,32 @@
+VIKRAM RAO
+vikram.rao@secmail.org | +91 9845012345
+linkedin.com/in/vikramrao | github.com/vrao-sec
+
+EDUCATION
+B.Tech. in Computer Science (Cybersecurity)
+Amrita Vishwa Vidyapeetham | 2020 - 2024
+CGPA: 8.9/10
+
+WORK EXPERIENCE
+Cybersecurity Analyst | SentinelShield Solutions
+July 2024 - Present
+- Monitored SIEM alerts and automated log triage scripts in Python.
+- Conducted vulnerability assessments on Linux web servers.
+
+INTERNSHIP EXPERIENCE
+Security Intern | CyberGuard Labs
+Jan 2024 - May 2024
+- Built a network packet anomaly detector using Python and Scikit-learn.
+
+TECHNICAL SKILLS
+Python, Linux, Docker, Git, Scikit-learn, SQL
+
+PROJECTS
+Network Intrusion Detector
+- Trained a random forest classifier on flow logs to flag suspicious traffic.
+Technologies: Python, Scikit-learn, Pandas
+GitHub: https://github.com/vrao-sec/intrusion-detector
+
+CERTIFICATIONS
+- CompTIA Security+ | CompTIA | 2024
+- AWS Cloud Practitioner | Amazon Web Services | 2023

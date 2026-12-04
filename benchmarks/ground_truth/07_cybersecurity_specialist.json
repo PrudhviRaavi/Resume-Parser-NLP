@@ -1,0 +1,76 @@
+{
+  "benchmark_id": "BM-07",
+  "source_file": "benchmarks/resumes/07_cybersecurity_specialist.txt",
+  "profile_type": "cybersecurity_specialist",
+  "personal_information": {
+    "name": "VIKRAM RAO",
+    "email": "vikram.rao@secmail.org",
+    "phone": "+91 9845012345",
+    "linkedin": "linkedin.com/in/vikramrao",
+    "github": "github.com/vrao-sec",
+    "portfolio": null,
+    "location": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "field_of_study": "Computer Science (Cybersecurity)",
+      "institution": "Amrita Vishwa Vidyapeetham",
+      "start_year": "2020",
+      "end_year": "2024",
+      "score": "8.9/10",
+      "score_type": "CGPA"
+    }
+  ],
+  "experience": [
+    {
+      "job_title": "Cybersecurity Analyst",
+      "organization": "SentinelShield Solutions",
+      "start_date": "July 2024",
+      "end_date": "Present",
+      "is_current": true
+    }
+  ],
+  "internships": [
+    {
+      "job_title": "Security Intern",
+      "organization": "CyberGuard Labs",
+      "start_date": "Jan 2024",
+      "end_date": "May 2024",
+      "is_current": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "Network Intrusion Detector",
+      "technologies": ["Pandas", "Python", "Scikit-learn"],
+      "github_link": "https://github.com/vrao-sec/intrusion-detector",
+      "live_link": null
+    }
+  ],
+  "technical_skills": [
+    "AWS", "Docker", "Git", "Linux", "Pandas", "Python", "Scikit-learn", "SQL"
+  ],
+  "false_positive_skills_to_avoid": [],
+  "certifications": [
+    {
+      "name": "CompTIA Security+",
+      "issuer": "CompTIA",
+      "issue_date": "2024",
+      "expiry_date": null,
+      "url": null
+    },
+    {
+      "name": "AWS Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "issue_date": "2023",
+      "expiry_date": null,
+      "url": null
+    }
+  ],
+  "achievements": [],
+  "expected_sections": [
+    "education", "experience", "internships", "skills", "projects", "certifications"
+  ],
+  "absent_sections": ["summary", "achievements", "publications"]
+}

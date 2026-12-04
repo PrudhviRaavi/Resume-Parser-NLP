@@ -1,0 +1,77 @@
+{
+  "benchmark_id": "BM-01",
+  "source_file": "benchmarks/resumes/01_fresher_standard.txt",
+  "profile_type": "standard_fresher",
+  "personal_information": {
+    "name": "AARAV MEHTA",
+    "email": "aarav.mehta@example.in",
+    "phone": "+91-9811223344",
+    "linkedin": "linkedin.com/in/aaravmehta",
+    "github": "github.com/aaravmehta",
+    "portfolio": "aaravmehta.github.io",
+    "location": "Bengaluru, India"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "field_of_study": "Computer Science",
+      "institution": "National Institute of Technology Karnataka",
+      "start_year": "2021",
+      "end_year": "2025",
+      "score": "8.8/10",
+      "score_type": "CGPA"
+    }
+  ],
+  "experience": [],
+  "internships": [
+    {
+      "job_title": "Software Developer Intern",
+      "organization": "BrightWave Technologies",
+      "start_date": "May 2024",
+      "end_date": "July 2024",
+      "is_current": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "Smart Campus Navigator",
+      "technologies": ["FastAPI", "PostgreSQL", "React"],
+      "github_link": "https://github.com/aaravmehta/campus-navigator",
+      "live_link": null
+    },
+    {
+      "title": "Expense Split Tracker",
+      "technologies": ["JWT", "MySQL", "Node.js"],
+      "github_link": null,
+      "live_link": null
+    }
+  ],
+  "technical_skills": [
+    "Docker", "FastAPI", "Git", "Java", "JavaScript", "JWT",
+    "MySQL", "Node.js", "PostgreSQL", "Python", "React", "REST API", "SQL"
+  ],
+  "false_positive_skills_to_avoid": [],
+  "certifications": [
+    {
+      "name": "AWS Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "issue_date": "2024",
+      "expiry_date": null,
+      "url": null
+    },
+    {
+      "name": "Python Programming Certificate",
+      "issuer": "Coursera",
+      "issue_date": "2023",
+      "expiry_date": null,
+      "url": null
+    }
+  ],
+  "achievements": [
+    "Finalist in Smart India Hackathon 2024 among 200+ regional teams."
+  ],
+  "expected_sections": [
+    "summary", "education", "internships", "skills", "projects", "certifications", "achievements"
+  ],
+  "absent_sections": ["experience", "publications", "languages", "interests"]
+}

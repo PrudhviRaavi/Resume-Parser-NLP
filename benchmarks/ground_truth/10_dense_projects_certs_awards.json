@@ -1,0 +1,93 @@
+{
+  "benchmark_id": "BM-10",
+  "source_file": "benchmarks/resumes/10_dense_projects_certs_awards.txt",
+  "profile_type": "dense_projects_certs_awards",
+  "personal_information": {
+    "name": "DAVID CHEN",
+    "email": "david.chen@proton.me",
+    "phone": "+1 312 555 0166",
+    "linkedin": "linkedin.com/in/davidchen",
+    "github": "github.com/davidchen",
+    "portfolio": null,
+    "location": "Chicago, IL"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "field_of_study": "Computer Science",
+      "institution": "Illinois Institute of Technology",
+      "start_year": "2020",
+      "end_year": "2024",
+      "score": "3.85/4.0",
+      "score_type": "GPA"
+    },
+    {
+      "degree": "Higher Secondary Certificate",
+      "field_of_study": null,
+      "institution": "Oakridge Preparatory School",
+      "start_year": "2018",
+      "end_year": "2020",
+      "score": "94%",
+      "score_type": "Percentage"
+    }
+  ],
+  "experience": [],
+  "internships": [],
+  "projects": [
+    {
+      "title": "Cloud Cost Optimizer",
+      "technologies": ["AWS", "DynamoDB", "Python"],
+      "github_link": "https://github.com/davidchen/cost-opt",
+      "live_link": "https://cost-opt.vercel.app"
+    },
+    {
+      "title": "AI Document Summarizer",
+      "technologies": ["Artificial Intelligence", "FastAPI", "Hugging Face", "Natural Language Processing", "Python"],
+      "github_link": null,
+      "live_link": null
+    },
+    {
+      "title": "Team Sprint Board",
+      "technologies": ["PostgreSQL", "React", "TypeScript"],
+      "github_link": null,
+      "live_link": "https://sprint-board.netlify.app"
+    }
+  ],
+  "technical_skills": [
+    "Artificial Intelligence", "AWS", "Docker", "DynamoDB", "FastAPI",
+    "Hugging Face", "Natural Language Processing", "PostgreSQL", "Python", "React", "TypeScript"
+  ],
+  "false_positive_skills_to_avoid": [],
+  "certifications": [
+    {
+      "name": "Certified Kubernetes Administrator",
+      "issuer": "Cloud Native Computing Foundation",
+      "issue_date": "March 2024",
+      "expiry_date": "March 2027",
+      "url": "https://training.linuxfoundation.org/cert/cka-123"
+    },
+    {
+      "name": "Google Data Analytics Professional Certificate",
+      "issuer": "Coursera",
+      "issue_date": "2023",
+      "expiry_date": null,
+      "url": null
+    },
+    {
+      "name": "AWS Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "issue_date": "2022",
+      "expiry_date": null,
+      "url": null
+    }
+  ],
+  "achievements": [
+    "Winner of the Midwest Cloud Hackathon 2024 among 120 teams.",
+    "Published an open-source CLI tool with 1,500+ GitHub stars.",
+    "Mentored 25 first-year students in weekly Python workshops."
+  ],
+  "expected_sections": [
+    "education", "skills", "projects", "certifications", "achievements"
+  ],
+  "absent_sections": ["summary", "experience", "internships"]
+}
