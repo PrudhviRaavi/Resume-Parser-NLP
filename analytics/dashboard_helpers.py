@@ -10,11 +10,19 @@ from typing import Any, Dict, Optional
 import plotly.express as px
 import plotly.graph_objects as go
 
+from analytics.explainable_job_matcher import (
+    ExplainableJobMatchError,
+    explain_job_match,
+)
 from analytics.extraction_validator import (
     ExtractionValidationError,
     validate_extraction,
 )
 from analytics.job_matcher import JobMatchError, analyze_job_match
+from analytics.resume_intelligence_report import (
+    IntelligenceReportError,
+    generate_intelligence_report,
+)
 from analytics.resume_suggestions import (
     ResumeSuggestionError,
     generate_resume_suggestions,
@@ -68,11 +76,17 @@ def run_resume_analytics(resume_text: str) -> Dict[str, Any]:
             "warnings": [],
         }
 
+    try:
+        intelligence_report = generate_intelligence_report(parsed)
+    except IntelligenceReportError:
+        intelligence_report = None
+
     return {
         "parsed": parsed,
         "validation": validation,
         "skill_analysis": skill_analysis,
         "suggestions": suggestions,
+        "intelligence_report": intelligence_report,
     }
 
 
@@ -80,16 +94,28 @@ def run_jd_analytics(
     parsed_resume: Dict[str, Any],
     job_description: str,
 ) -> Dict[str, Any]:
-    """Run Phase 7.3 job matching and JD-aware Phase 7.4 suggestions."""
+    """Run Phase 7.3 job matching, JD-aware Phase 7.4 suggestions, and Phase 9 intelligence."""
     job_match = analyze_job_match(parsed_resume, job_description)
     try:
         suggestions = generate_resume_suggestions(parsed_resume, job_match=job_match)
     except ResumeSuggestionError:
         suggestions = None
 
+    try:
+        explainable_job_match = explain_job_match(parsed_resume, job_description)
+    except ExplainableJobMatchError:
+        explainable_job_match = None
+
+    try:
+        intelligence_report = generate_intelligence_report(parsed_resume, job_description=job_description)
+    except IntelligenceReportError:
+        intelligence_report = None
+
     return {
         "job_match": job_match,
         "suggestions": suggestions,
+        "explainable_job_match": explainable_job_match,
+        "intelligence_report": intelligence_report,
     }
 
 
