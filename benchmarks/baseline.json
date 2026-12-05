@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "baseline_phase": "Phase 8.4.4",
+  "commit_reference": "938ee4f",
+  "total_documents": 21,
+  "format_counts": {
+    "txt": 10,
+    "pdf": 5,
+    "docx": 6
+  },
+  "aggregate_by_format": {
+    "txt": {
+      "document_count": 10,
+      "avg_runtime_ms": 1262.13,
+      "personal_info_accuracy": 0.9714,
+      "technical_skills": {
+        "tp": 88,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.9462,
+        "recall": 0.9888,
+        "f1": 0.967
+      },
+      "education": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "experience": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "internships": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "projects": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "certifications": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "achievements": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sections": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9804,
+        "f1": 0.9901
+      },
+      "total_avoid_skill_violations": 0
+    },
+    "pdf": {
+      "document_count": 5,
+      "avg_runtime_ms": 809.06,
+      "personal_info_accuracy": 0.9714,
+      "technical_skills": {
+        "tp": 48,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.9057,
+        "recall": 1.0,
+        "f1": 0.9505
+      },
+      "education": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "experience": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "internships": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "projects": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "certifications": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333
+      },
+      "achievements": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sections": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "total_avoid_skill_violations": 0
+    },
+    "docx": {
+      "document_count": 6,
+      "avg_runtime_ms": 765.62,
+      "personal_info_accuracy": 0.9762,
+      "technical_skills": {
+        "tp": 56,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.918,
+        "recall": 0.9825,
+        "f1": 0.9492
+      },
+      "education": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "experience": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "internships": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "projects": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "certifications": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "achievements": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sections": {
+        "tp": 33,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9706,
+        "f1": 0.9851
+      },
+      "total_avoid_skill_violations": 0
+    }
+  }
+}
