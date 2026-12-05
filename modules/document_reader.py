@@ -58,6 +58,60 @@ def validate_file(file_name: str, file_bytes: bytes) -> str:
     return extension
 
 
+def _extract_pdf_page_layout_text(page) -> str:
+    """
+    Extract text from a PDF page using block coordinates to detect
+    two-column / multi-column layouts while preserving single-column output.
+    """
+    blocks = page.get_text("blocks")
+    text_blocks = [
+        b for b in blocks
+        if len(b) >= 7 and b[6] == 0 and str(b[4]).strip()
+    ]
+    if len(text_blocks) < 4:
+        return page.get_text("text")
+
+    page_w = float(page.rect.width or 612.0)
+    mid_x = page_w * 0.5
+
+    # Identify full-width banners (e.g., top name/header spanning across columns)
+    banners = []
+    left_col = []
+    right_col = []
+    ambiguous = []
+
+    for b in text_blocks:
+        x0, y0, x1, y1, txt = float(b[0]), float(b[1]), float(b[2]), float(b[3]), str(b[4]).strip()
+        width_ratio = (x1 - x0) / page_w if page_w > 0 else 1.0
+        if width_ratio >= 0.58 and x0 < mid_x and x1 > mid_x:
+            banners.append((y0, x0, txt))
+        elif x1 <= mid_x + page_w * 0.04:
+            left_col.append((y0, x0, txt))
+        elif x0 >= mid_x - page_w * 0.04:
+            right_col.append((y0, x0, txt))
+        else:
+            ambiguous.append((y0, x0, txt))
+
+    # Only switch to column-ordered extraction when there is clear two-column separation
+    if len(left_col) >= 2 and len(right_col) >= 2 and len(ambiguous) <= 1:
+        banners.sort(key=lambda t: (t[0], t[1]))
+        left_col.sort(key=lambda t: (t[0], t[1]))
+        right_col.sort(key=lambda t: (t[0], t[1]))
+        top_y = min(b[0] for b in left_col + right_col)
+        top_banners = [t[2] for t in banners if t[0] <= top_y]
+        bottom_banners = [t[2] for t in banners if t[0] > top_y]
+        ordered_parts = (
+            top_banners
+            + [t[2] for t in left_col]
+            + [t[2] for t in right_col]
+            + [t[2] for t in sorted(ambiguous, key=lambda t: (t[0], t[1]))]
+            + bottom_banners
+        )
+        return "\n".join(ordered_parts)
+
+    return page.get_text("text")
+
+
 def extract_pdf_text(file_bytes: bytes) -> str:
     """
     Extract text from all pages of a PDF document.
@@ -82,7 +136,7 @@ def extract_pdf_text(file_bytes: bytes) -> str:
             extracted_pages = []
 
             for page_number, page in enumerate(pdf, start=1):
-                page_text = page.get_text("text")
+                page_text = _extract_pdf_page_layout_text(page)
 
                 if page_text.strip():
                     extracted_pages.append(
@@ -183,16 +237,45 @@ def _extract_table_lines(table: Table) -> list[str]:
     return extracted
 
 
+def _extract_textbox_lines(element, parent) -> list[str]:
+    """Extract text from any DOCX floating text boxes (w:txbxContent) inside an XML element."""
+    txbx_ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}txbxContent"
+    p_ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p"
+    lines: list[str] = []
+    for txbx in element.iter(txbx_ns):
+        for p_el in txbx.findall(p_ns):
+            txt = Paragraph(p_el, parent).text.strip()
+            if txt:
+                lines.append(txt)
+    return lines
+
+
 def extract_docx_text(file_bytes: bytes) -> str:
     """
-    Extract paragraphs and table content from a DOCX document
-    in body order, handling multi-column layout tables and nested tables.
+    Extract headers, paragraphs, text boxes, table content, and footers from a
+    DOCX document in reading order, handling multi-column layout tables and
+    nested tables.
     """
 
     try:
         document = Document(BytesIO(file_bytes))
 
-        extracted_content: list[str] = []
+        header_lines: list[str] = []
+        footer_lines: list[str] = []
+        seen_hf: set[str] = set()
+        for sec in document.sections:
+            for p in sec.header.paragraphs:
+                txt = p.text.strip()
+                if txt and txt not in seen_hf:
+                    seen_hf.add(txt)
+                    header_lines.append(txt)
+            for p in sec.footer.paragraphs:
+                txt = p.text.strip()
+                if txt and txt not in seen_hf:
+                    seen_hf.add(txt)
+                    footer_lines.append(txt)
+
+        extracted_content: list[str] = list(header_lines)
 
         for child in document.element.body:
             tag = child.tag
@@ -200,10 +283,17 @@ def extract_docx_text(file_bytes: bytes) -> str:
                 text = Paragraph(child, document).text.strip()
                 if text:
                     extracted_content.append(text)
+                for tb_line in _extract_textbox_lines(child, document):
+                    if tb_line and tb_line != text:
+                        extracted_content.append(tb_line)
             elif tag.endswith("}tbl"):
                 table_lines = _extract_table_lines(Table(child, document))
                 if table_lines:
                     extracted_content.extend(table_lines)
+
+        for fl in footer_lines:
+            if fl not in extracted_content:
+                extracted_content.append(fl)
 
         extracted_text = "\n".join(extracted_content).strip()
 
