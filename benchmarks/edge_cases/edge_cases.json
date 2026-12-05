@@ -1,0 +1,23 @@
+{
+  "dataset_name": "Resume-Parser-NLP Edge Case Suite (Phase 8.7)",
+  "cases": [
+    {"id": "EC-01", "category": "empty_resume", "text": "", "expect_error": true},
+    {"id": "EC-02", "category": "extremely_short_resume", "text": "John Doe\njohn@example.com", "expected_name": "John Doe", "expected_email": "john@example.com"},
+    {"id": "EC-04", "category": "repeated_section_headings", "text": "EXPERIENCE\nBackend Engineer | Alpha\n2022 - 2023\n- Built APIs with Python.\n\nEXPERIENCE\nFrontend Engineer | Beta\n2023 - Present\n- Built UI with React.", "min_experience": 2},
+    {"id": "EC-05", "category": "missing_section_headings", "text": "Maya Lin\nmaya.lin@example.com\nExperienced software engineer skilled in Python, Docker, and PostgreSQL."},
+    {"id": "EC-06", "category": "unusual_section_ordering", "text": "PRIYA NAIR\npriya@example.in\n\nACHIEVEMENTS\n- Won National Coding Finals 2024.\n\nEDUCATION\nB.Tech in Computer Science\nNIT Trichy | 2020 - 2024\n\nTECHNICAL SKILLS\nPython, FastAPI", "expected_degrees": ["Bachelor of Technology"], "min_achievements": 1},
+    {"id": "EC-07", "category": "multiple_emails_phones", "text": "Alex Ray\nalex.primary@example.com | alex.alt@example.org\n+91-9811223344 | +1 415 555 0199", "expected_email": "alex.primary@example.com", "expected_phone": "+91-9811223344"},
+    {"id": "EC-08", "category": "unicode_accented_name", "text": "José María García\njose.garcia@example.es\nTECHNICAL SKILLS\nPython, SQL", "expected_name": "José María García"},
+    {"id": "EC-09", "category": "international_phone", "text": "Liam O'Connor\nliam@example.co.uk | +44 20 7946 0199", "expected_phone": "+44 20 7946 0199"},
+    {"id": "EC-10", "category": "varied_date_formats", "text": "WORK EXPERIENCE\nEngineer | Acme\n2022/09 - Present\n- Built services.\n\nIntern | Beta\n01/2021 - 06/2021\n- Tested APIs.", "min_experience": 2},
+    {"id": "EC-11", "category": "overlapping_dates", "text": "WORK EXPERIENCE\nConsultant | Firm A\nJan 2022 - Present\n- Advised clients.\n\nEngineer | Firm B\nJun 2023 - Present\n- Built tools.", "min_experience": 2},
+    {"id": "EC-12", "category": "multiple_roles_one_org", "text": "WORK EXPERIENCE\nApex Labs\nSenior Engineer\n2023 - Present\n- Led backend.\n\nSoftware Engineer\n2021 - 2023\n- Built APIs.", "min_experience": 2, "expected_org": "Apex Labs"},
+    {"id": "EC-13", "category": "unusual_bullet_symbols", "text": "WORK EXPERIENCE\nDeveloper | CloudInc\n2022 - 2024\n▪ Developed microservices in Go.\n‣ Automated Docker builds.\n◦ Optimized SQL queries.", "min_experience": 1},
+    {"id": "EC-14", "category": "excessive_whitespace", "text": "\n\n\n   NINA   SHAH   \n\n\n   nina@example.com   \n\n\n   TECHNICAL SKILLS   \n   Python,   React   \n\n\n", "expected_email": "nina@example.com", "expected_skills": ["Python", "React"]},
+    {"id": "EC-15", "category": "urls_mixed_with_text", "text": "Devika Rao\ndevika@example.com\nCheck https://github.com/devika/react-docker-aws-python for samples.\nTECHNICAL SKILLS\nPython", "expected_skills": ["Python"], "forbidden_skills": ["React", "Docker", "AWS"]},
+    {"id": "EC-16", "category": "duplicate_skills", "text": "TECHNICAL SKILLS\nPython, python, PYTHON, React, react.js, ReactJS", "expected_skills": ["Python", "React"]},
+    {"id": "EC-17", "category": "ambiguous_prose_skills", "text": "PROFESSIONAL SUMMARY\nWe always express clear ideas, render helpful docs, and go to great lengths.\nTECHNICAL SKILLS\nSQL", "expected_skills": ["SQL"], "forbidden_skills": ["Express.js", "Render", "Go"]},
+    {"id": "EC-18", "category": "missing_education_details", "text": "Tariq Ali\ntariq@example.com\nTECHNICAL SKILLS\nPython, Linux", "expected_edu_count": 0},
+    {"id": "EC-19", "category": "multiple_degrees_institutions", "text": "EDUCATION\nM.Sc. in Data Science\nETH Zürich | 2022 - 2024\n\nB.Tech in Computer Science\nIIT Madras | 2018 - 2022", "expected_edu_count": 2}
+  ]
+}

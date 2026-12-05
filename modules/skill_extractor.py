@@ -156,8 +156,11 @@ def _is_ambiguous_match_valid(text: str, start: int, end: int) -> bool:
     before = text[max(line_start, start - 30):start]
     after = text[end:min(line_end, end + 30)]
 
-    # 2. Punctuation list context (comma, slash, pipe)
-    if re.search(r"[,/|&]\s*$", before) or re.match(r"^\s*[,/|&]", after):
+    # 2. Punctuation list context (comma, slash, pipe) without trailing prose object
+    if re.match(r"^\s*[,/|&]", after) or (
+        re.search(r"[,/|&]\s*$", before)
+        and re.match(r"^\s*(?:$|[,/|&.;]|\band\b|\bor\b)", after, re.IGNORECASE)
+    ):
         return True
 
     # 3. Technical preposition + technical noun or non-verb POS

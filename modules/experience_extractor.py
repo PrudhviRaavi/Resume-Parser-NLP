@@ -22,6 +22,7 @@ from modules.nlp.section_detector import (
 )
 from modules.nlp.context_analyzer import (
     ACHIEVEMENT_PATTERN,
+    ROLE_HINT_REGEX,
     _is_experience_heading_line,
     _extract_org_from_experience_heading,
     _is_bullet_line,
@@ -335,10 +336,15 @@ def _extract_title_from_heading(heading: str) -> str | None:
     return titles[0] if titles else None
 
 
+def _has_role_hint(line: str) -> bool:
+    """Return True if line contains a dictionary job title or general role noun."""
+    return bool(extract_job_titles(line) or ROLE_HINT_REGEX.search(line))
+
+
 def _is_org_only_heading(line: str) -> bool:
     """Return True if a heading line looks like an organization name without a role."""
     cleaned = DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")
-    if not cleaned or extract_job_titles(cleaned):
+    if not cleaned or _has_role_hint(cleaned):
         return False
     if re.search(r"\s(?:\||@|—|–|at)\s", cleaned, re.IGNORECASE):
         return False
@@ -416,7 +422,7 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
             and not current_entry["responsibilities"]
             and not current_entry["achievements"]
             and _is_org_only_heading(current_entry["raw_heading"])
-            and extract_job_titles(line)
+            and _has_role_hint(line)
         ):
             shared_organization = DATE_RANGE_REGEX.sub("", current_entry["raw_heading"]).strip(" |,-–—")
             date_info = date_matches[0] if date_matches else None
@@ -440,7 +446,7 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
             and not current_entry["achievements"]
             and len(line) <= 80
             and not line.endswith((".", "!", "?", ";"))
-            and not extract_job_titles(line)
+            and not _has_role_hint(line)
         ):
             cleaned_org = DATE_RANGE_REGEX.sub("", line).strip(" |,-–—")
             if cleaned_org:
@@ -466,7 +472,7 @@ def _parse_experience_section_entries(section_text: str, section_category: str) 
             org = _extract_org_from_experience_heading(line, [])
             if org:
                 shared_organization = org
-            elif shared_organization and extract_job_titles(line) and _is_org_only_heading(line) is False:
+            elif shared_organization and _has_role_hint(line) and _is_org_only_heading(line) is False:
                 # Role-only heading following a shared company header inherits shared_organization.
                 if not re.search(r"\s(?:\||@|—|–|at)\s", line, re.IGNORECASE):
                     org = shared_organization

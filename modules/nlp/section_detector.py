@@ -161,10 +161,6 @@ def detect_sections(text: str) -> List[Dict[str, Any]]:
         raise SectionDetectionError("Resume text cannot be empty.")
 
     try:
-        # Run the shared NLP pipeline to validate/process the input.
-        # The line-based detector retains exact source positions.
-        doc = process_text(text)
-
         lines = _get_line_records(text)
         detected_headings = []
 

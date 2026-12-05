@@ -1,0 +1,218 @@
+{
+  "total_comparisons": 11,
+  "avg_overall_parity": 0.9865,
+  "summary_by_pair": {
+    "txt_vs_pdf": {
+      "count": 5,
+      "avg_overall_parity": 0.9852,
+      "avg_skills_parity": 1.0,
+      "avg_sections_parity": 1.0,
+      "avg_certifications_parity": 0.8667
+    },
+    "txt_vs_docx": {
+      "count": 6,
+      "avg_overall_parity": 0.9877,
+      "avg_skills_parity": 1.0,
+      "avg_sections_parity": 1.0,
+      "avg_certifications_parity": 0.8889
+    }
+  },
+  "comparisons": [
+    {
+      "pair": "txt_vs_pdf",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "01_fresher_standard"
+    },
+    {
+      "pair": "txt_vs_docx",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "01_fresher_standard"
+    },
+    {
+      "pair": "txt_vs_pdf",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "02_experienced_multi_role"
+    },
+    {
+      "pair": "txt_vs_docx",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "02_experienced_multi_role"
+    },
+    {
+      "pair": "txt_vs_docx",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "04_unusual_headings"
+    },
+    {
+      "pair": "txt_vs_pdf",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "05_international_eu_uk"
+    },
+    {
+      "pair": "txt_vs_docx",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "05_international_eu_uk"
+    },
+    {
+      "pair": "txt_vs_pdf",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "07_cybersecurity_specialist"
+    },
+    {
+      "pair": "txt_vs_docx",
+      "overall_parity": 1.0,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 1.0,
+      "achievements_parity": 1.0,
+      "difference_count": 0,
+      "differences": [],
+      "stem": "07_cybersecurity_specialist"
+    },
+    {
+      "pair": "txt_vs_pdf",
+      "overall_parity": 0.9259,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 0.3333,
+      "achievements_parity": 1.0,
+      "difference_count": 1,
+      "differences": [
+        {
+          "category": "certifications",
+          "field": "names",
+          "only_in_txt": [
+            "aws cloud practitioner",
+            "google data analytics professional certificate"
+          ],
+          "only_in_pdf": []
+        }
+      ],
+      "stem": "10_dense_projects_certs_awards"
+    },
+    {
+      "pair": "txt_vs_docx",
+      "overall_parity": 0.9259,
+      "personal_info_parity": 1.0,
+      "skills_parity": 1.0,
+      "sections_parity": 1.0,
+      "education_parity": 1.0,
+      "experience_parity": 1.0,
+      "internships_parity": 1.0,
+      "projects_parity": 1.0,
+      "certifications_parity": 0.3333,
+      "achievements_parity": 1.0,
+      "difference_count": 1,
+      "differences": [
+        {
+          "category": "certifications",
+          "field": "names",
+          "only_in_txt": [
+            "aws cloud practitioner",
+            "google data analytics professional certificate"
+          ],
+          "only_in_docx": []
+        }
+      ],
+      "stem": "10_dense_projects_certs_awards"
+    }
+  ]
+}

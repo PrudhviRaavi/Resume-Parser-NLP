@@ -44,3 +44,19 @@ Run dataset integrity validation (without running benchmark scoring):
 ```bash
 python test_benchmark_dataset.py
 ```
+
+## Regression Gate (Phase 8.5)
+
+Run the full benchmark and compare against the frozen Phase 8.4.4 baseline (`benchmarks/baseline.json`):
+
+```bash
+python benchmarks/regression_gate.py
+```
+
+Compare existing `benchmarks/results/benchmark_results.json` without re-running extraction:
+
+```bash
+python benchmarks/regression_gate.py --compare-only
+```
+
+Outputs are written to `benchmarks/results/regression_report.json` and `benchmarks/results/regression_report.md`. Exits `0` on `PASS` and non-zero on `FAIL`.

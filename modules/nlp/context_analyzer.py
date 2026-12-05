@@ -370,10 +370,14 @@ def _classify_sentence(
     }
 
 
-def _extract_sentence_actions(sentence: str) -> List[str]:
+def _extract_sentence_actions(sentence_or_doc: Any) -> List[str]:
     """Identify action words in a sentence using spaCy lemmas."""
 
-    doc = process_text(sentence)
+    doc = (
+        process_text(sentence_or_doc)
+        if isinstance(sentence_or_doc, str)
+        else sentence_or_doc
+    )
 
     actions = []
 
@@ -670,7 +674,7 @@ def analyze_context(
                     ]
 
                     actions = _extract_sentence_actions(
-                        sentence_text
+                        sentence
                     )
 
                     organizations = list(dict.fromkeys(

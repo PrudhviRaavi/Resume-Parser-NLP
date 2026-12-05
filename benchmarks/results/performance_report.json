@@ -1,0 +1,100 @@
+{
+  "runs_per_document": 3,
+  "document_count": 21,
+  "spacy_model_init_ms": 563.33,
+  "stages": {
+    "document_read": {
+      "count": 33,
+      "mean_ms": 9.79,
+      "median_ms": 11.81,
+      "min_ms": 2.26,
+      "max_ms": 34.87
+    },
+    "section_detector": {
+      "count": 63,
+      "mean_ms": 0.4,
+      "median_ms": 0.33,
+      "min_ms": 0.08,
+      "max_ms": 1.33
+    },
+    "context_analyzer": {
+      "count": 63,
+      "mean_ms": 149.72,
+      "median_ms": 138.97,
+      "min_ms": 24.37,
+      "max_ms": 394.56
+    },
+    "personal_info": {
+      "count": 63,
+      "mean_ms": 6.13,
+      "median_ms": 7.07,
+      "min_ms": 0.42,
+      "max_ms": 17.33
+    },
+    "technical_skills": {
+      "count": 63,
+      "mean_ms": 6.37,
+      "median_ms": 4.66,
+      "min_ms": 0.85,
+      "max_ms": 22.06
+    },
+    "education": {
+      "count": 63,
+      "mean_ms": 2.89,
+      "median_ms": 2.77,
+      "min_ms": 0.39,
+      "max_ms": 7.65
+    },
+    "experience": {
+      "count": 63,
+      "mean_ms": 3.95,
+      "median_ms": 3.13,
+      "min_ms": 0.38,
+      "max_ms": 11.63
+    },
+    "projects": {
+      "count": 63,
+      "mean_ms": 10.84,
+      "median_ms": 7.96,
+      "min_ms": 1.83,
+      "max_ms": 27.6
+    },
+    "certifications": {
+      "count": 63,
+      "mean_ms": 9.11,
+      "median_ms": 8.62,
+      "min_ms": 2.18,
+      "max_ms": 19.28
+    },
+    "full_parse_resume": {
+      "count": 63,
+      "mean_ms": 197.86,
+      "median_ms": 191.04,
+      "min_ms": 40.48,
+      "max_ms": 749.77
+    }
+  },
+  "formats": {
+    "txt": {
+      "count": 30,
+      "mean_ms": 209.6,
+      "median_ms": 192.14,
+      "min_ms": 40.48,
+      "max_ms": 749.77
+    },
+    "pdf": {
+      "count": 15,
+      "mean_ms": 199.43,
+      "median_ms": 205.85,
+      "min_ms": 114.82,
+      "max_ms": 286.13
+    },
+    "docx": {
+      "count": 18,
+      "mean_ms": 194.94,
+      "median_ms": 188.08,
+      "min_ms": 119.82,
+      "max_ms": 283.26
+    }
+  }
+}
