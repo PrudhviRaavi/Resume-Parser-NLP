@@ -102,6 +102,14 @@ INSTITUTION_KEYWORDS = [
     "institute",
     "school",
     "academy",
+    "polytechnic",
+    "vidyapeetham",
+    "vidyapeeth",
+    "vishwavidyalaya",
+    "universität",
+    "université",
+    "universite",
+    "hochschule",
 ]
 
 SCORE_LABELS = [

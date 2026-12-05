@@ -39,20 +39,43 @@ def _get_education_source_text(text: str) -> str:
 
 def _extract_field_of_study(line: str) -> str | None:
     """Extract field of study from a degree line if clearly stated."""
-    # e.g. "Bachelor of Technology in Computer Science (Cybersecurity)"
-    match = re.search(
-        r"\b(?:in|of)\s+([A-Za-z][A-Za-z\s&/,+()-]{2,80})$",
-        line.strip(),
+    stripped = line.strip()
+
+    # Prefer explicit "in <Specialization>" so "Bachelor of Technology in Computer Science"
+    # extracts "Computer Science" rather than "Technology in Computer Science".
+    in_match = re.search(
+        r"\bin\s+([^\W\d_][^\n|]{1,80})$",
+        stripped,
         re.IGNORECASE,
     )
-    if match:
-        candidate = re.split(r"\s*(?:\||,|\d{4})", match.group(1))[0].strip(" .,-|")
+    if in_match:
+        candidate = re.split(r"\s*(?:\||,|\d{4})", in_match.group(1))[0].strip(" .,-|")
         lowered = candidate.lower()
         if candidate and not any(kw in lowered for kw in INSTITUTION_KEYWORDS):
             return candidate
 
+    # Fallback to "of <Field>" only when not part of a generic degree title word.
+    degree_title_words = {
+        "technology", "science", "engineering", "arts", "commerce",
+        "computer applications", "business administration", "philosophy",
+    }
+    of_match = re.search(
+        r"\bof\s+([^\W\d_][^\n|]{1,80})$",
+        stripped,
+        re.IGNORECASE,
+    )
+    if of_match:
+        candidate = re.split(r"\s*(?:\||,|\d{4})", of_match.group(1))[0].strip(" .,-|")
+        lowered = candidate.lower()
+        if (
+            candidate
+            and lowered not in degree_title_words
+            and not any(kw in lowered for kw in INSTITUTION_KEYWORDS)
+        ):
+            return candidate
+
     # e.g. "B.Tech (Computer Science)"
-    paren = re.search(r"\(([A-Za-z][A-Za-z\s&/,+-]{2,50})\)", line)
+    paren = re.search(r"\(([^\W\d_][^()]{1,50})\)", stripped)
     if paren:
         candidate = paren.group(1).strip()
         if candidate and not any(kw in candidate.lower() for kw in INSTITUTION_KEYWORDS):
@@ -346,6 +369,28 @@ def extract_education_information(text):
                 maxsplit=1,
                 flags=re.IGNORECASE,
             )[0].strip(" |,-")
+        elif entry_degrees:
+            # Context-based fallback: inside a degree entry, a non-degree, non-score,
+            # non-bullet line paired with academic years (e.g. "ETH Zürich | 2020 - 2022")
+            # is likely the institution name.
+            for ln in entry_lines:
+                if extract_degrees(ln) or extract_academic_scores(ln):
+                    continue
+                if re.match(r"^[•●▪◦‣*\-]", ln):
+                    continue
+                cleaned_cand = re.split(
+                    r"\s*\|\s*(?:19|20)\d{2}|\s*\|\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)",
+                    ln,
+                    maxsplit=1,
+                    flags=re.IGNORECASE,
+                )[0].strip(" |,-")
+                if (
+                    cleaned_cand
+                    and not re.fullmatch(r"[\d\s\-–—]+", cleaned_cand)
+                    and 1 <= len(cleaned_cand.split()) <= 8
+                ):
+                    institution_name = cleaned_cand
+                    break
 
         start_year = None
         end_year = None

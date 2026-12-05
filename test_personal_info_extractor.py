@@ -160,6 +160,28 @@ except ValueError:
     print("Empty input validation: PASSED")
 
 
+# =========================================================
+# TEST 9: UNICODE & INTERNATIONAL NAMES + FALSE POSITIVES
+# =========================================================
+
+print("\n========== TEST 9: UNICODE & INTERNATIONAL NAMES ==========")
+
+for accented_name in ("Élodie Laurent", "François Müller", "José María García", "Łukasz Kowalski"):
+    sample = f"{accented_name}\ncontact@example.eu\nPROFESSIONAL SUMMARY\nSoftware Engineer."
+    assert extract_name(sample) == accented_name
+
+# Headings, organizations, and job titles must NOT be extracted as names
+non_name_resume = """
+PROFESSIONAL SUMMARY
+TechNova Systems
+Senior Software Engineer
+contact@example.com
+"""
+assert extract_name(non_name_resume) is None
+
+print("Unicode names & false-positive rejection: PASSED")
+
+
 print("\n==========================================")
 print("ALL PERSONAL INFORMATION TESTS COMPLETED!")
 print("==========================================")

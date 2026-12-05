@@ -8,8 +8,8 @@
   "aggregate_by_format": {
     "txt": {
       "document_count": 10,
-      "avg_runtime_ms": 790.18,
-      "personal_info_accuracy": 0.9571,
+      "avg_runtime_ms": 1262.13,
+      "personal_info_accuracy": 0.9714,
       "technical_skills": {
         "tp": 88,
         "fp": 5,
@@ -78,8 +78,8 @@
     },
     "pdf": {
       "document_count": 5,
-      "avg_runtime_ms": 806.8,
-      "personal_info_accuracy": 0.9428,
+      "avg_runtime_ms": 809.06,
+      "personal_info_accuracy": 0.9714,
       "technical_skills": {
         "tp": 48,
         "fp": 5,
@@ -148,8 +148,8 @@
     },
     "docx": {
       "document_count": 6,
-      "avg_runtime_ms": 891.5,
-      "personal_info_accuracy": 0.9524,
+      "avg_runtime_ms": 765.62,
+      "personal_info_accuracy": 0.9762,
       "technical_skills": {
         "tp": 56,
         "fp": 5,
@@ -219,8 +219,8 @@
   },
   "overall_aggregate": {
     "document_count": 21,
-    "avg_runtime_ms": 823.09,
-    "personal_info_accuracy": 0.9524,
+    "avg_runtime_ms": 1012.4,
+    "personal_info_accuracy": 0.9728,
     "technical_skills": {
       "tp": 192,
       "fp": 15,
@@ -293,7 +293,7 @@
       "profile_type": "standard_fresher",
       "source_label": "benchmarks\\resumes\\01_fresher_standard.txt",
       "format": "txt",
-      "runtime_ms": 644.69,
+      "runtime_ms": 699.28,
       "personal_information": {
         "fields": {
           "name": {
@@ -374,20 +374,12 @@
         "pred_count": 1,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Computer Science",
-            "actual": "Technology in Computer Science",
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 0,
@@ -488,15 +480,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 2,
+      "mismatch_count": 1,
       "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Computer Science",
-          "actual": "Technology in Computer Science",
-          "type": "mismatch"
-        },
         {
           "section": "technical_skills",
           "field": "false_positives",
@@ -513,7 +498,7 @@
       "profile_type": "standard_fresher",
       "source_label": "benchmarks\\documents\\pdf\\01_fresher_standard.pdf",
       "format": "pdf",
-      "runtime_ms": 855.55,
+      "runtime_ms": 656.37,
       "personal_information": {
         "fields": {
           "name": {
@@ -594,20 +579,12 @@
         "pred_count": 1,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Computer Science",
-            "actual": "Technology in Computer Science",
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 0,
@@ -708,15 +685,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 2,
+      "mismatch_count": 1,
       "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Computer Science",
-          "actual": "Technology in Computer Science",
-          "type": "mismatch"
-        },
         {
           "section": "technical_skills",
           "field": "false_positives",
@@ -733,7 +703,7 @@
       "profile_type": "standard_fresher",
       "source_label": "benchmarks\\documents\\docx\\01_fresher_standard.docx",
       "format": "docx",
-      "runtime_ms": 575.55,
+      "runtime_ms": 675.49,
       "personal_information": {
         "fields": {
           "name": {
@@ -814,20 +784,12 @@
         "pred_count": 1,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Computer Science",
-            "actual": "Technology in Computer Science",
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 0,
@@ -928,15 +890,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 2,
+      "mismatch_count": 1,
       "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Computer Science",
-          "actual": "Technology in Computer Science",
-          "type": "mismatch"
-        },
         {
           "section": "technical_skills",
           "field": "false_positives",
@@ -953,7 +908,7 @@
       "profile_type": "experienced_multi_role",
       "source_label": "benchmarks\\resumes\\02_experienced_multi_role.txt",
       "format": "txt",
-      "runtime_ms": 1189.98,
+      "runtime_ms": 1156.35,
       "personal_information": {
         "fields": {
           "name": {
@@ -1147,7 +1102,7 @@
       "profile_type": "experienced_multi_role",
       "source_label": "benchmarks\\documents\\pdf\\02_experienced_multi_role.pdf",
       "format": "pdf",
-      "runtime_ms": 1184.02,
+      "runtime_ms": 1093.19,
       "personal_information": {
         "fields": {
           "name": {
@@ -1341,7 +1296,7 @@
       "profile_type": "experienced_multi_role",
       "source_label": "benchmarks\\documents\\docx\\02_experienced_multi_role.docx",
       "format": "docx",
-      "runtime_ms": 1877.22,
+      "runtime_ms": 1289.09,
       "personal_information": {
         "fields": {
           "name": {
@@ -1535,7 +1490,7 @@
       "profile_type": "same_company_promotions",
       "source_label": "benchmarks\\resumes\\03_same_company_promotions.txt",
       "format": "txt",
-      "runtime_ms": 1230.78,
+      "runtime_ms": 929.67,
       "personal_information": {
         "fields": {
           "name": {
@@ -1617,20 +1572,12 @@
         "pred_count": 1,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Software Engineering",
-            "actual": "Science in Software Engineering",
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 3,
@@ -1721,20 +1668,13 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 2,
+      "mismatch_count": 1,
       "mismatches": [
         {
           "section": "personal_information",
           "field": "location",
           "expected": "Seattle, WA",
           "actual": "Seattle",
-          "type": "mismatch"
-        },
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Software Engineering",
-          "actual": "Science in Software Engineering",
           "type": "mismatch"
         }
       ]
@@ -1744,7 +1684,7 @@
       "profile_type": "unusual_headings",
       "source_label": "benchmarks\\resumes\\04_unusual_headings.txt",
       "format": "txt",
-      "runtime_ms": 748.76,
+      "runtime_ms": 567.34,
       "personal_information": {
         "fields": {
           "name": {
@@ -1954,7 +1894,7 @@
       "profile_type": "unusual_headings",
       "source_label": "benchmarks\\documents\\docx\\04_unusual_headings.docx",
       "format": "docx",
-      "runtime_ms": 650.4,
+      "runtime_ms": 589.39,
       "personal_information": {
         "fields": {
           "name": {
@@ -2164,13 +2104,13 @@
       "profile_type": "international_eu_uk",
       "source_label": "benchmarks\\resumes\\05_international_eu_uk.txt",
       "format": "txt",
-      "runtime_ms": 949.89,
+      "runtime_ms": 1040.93,
       "personal_information": {
         "fields": {
           "name": {
-            "status": "mismatch",
+            "status": "matched",
             "expected": "\u00c9lodie Laurent",
-            "actual": "PROFESSIONAL SUMMARY"
+            "actual": "\u00c9lodie Laurent"
           },
           "email": {
             "status": "matched",
@@ -2203,16 +2143,8 @@
             "actual": null
           }
         },
-        "accuracy": 0.8571,
-        "mismatches": [
-          {
-            "section": "personal_information",
-            "field": "name",
-            "expected": "\u00c9lodie Laurent",
-            "actual": "PROFESSIONAL SUMMARY",
-            "type": "mismatch"
-          }
-        ]
+        "accuracy": 1.0,
+        "mismatches": []
       },
       "technical_skills": {
         "tp": 8,
@@ -2250,19 +2182,11 @@
         "field_accuracy": {
           "degree": 1.0,
           "field_of_study": 1.0,
-          "institution": 0.5,
+          "institution": 1.0,
           "graduation_year": 1.0,
           "score": null
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "institution",
-            "expected": "ETH Z\u00fcrich",
-            "actual": null,
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -2354,22 +2278,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 3,
+      "mismatch_count": 1,
       "mismatches": [
-        {
-          "section": "personal_information",
-          "field": "name",
-          "expected": "\u00c9lodie Laurent",
-          "actual": "PROFESSIONAL SUMMARY",
-          "type": "mismatch"
-        },
-        {
-          "section": "education",
-          "field": "institution",
-          "expected": "ETH Z\u00fcrich",
-          "actual": null,
-          "type": "mismatch"
-        },
         {
           "section": "technical_skills",
           "field": "false_positives",
@@ -2387,13 +2297,13 @@
       "profile_type": "international_eu_uk",
       "source_label": "benchmarks\\documents\\pdf\\05_international_eu_uk.pdf",
       "format": "pdf",
-      "runtime_ms": 897.47,
+      "runtime_ms": 968.57,
       "personal_information": {
         "fields": {
           "name": {
-            "status": "mismatch",
+            "status": "matched",
             "expected": "\u00c9lodie Laurent",
-            "actual": "Alpine AI Labs"
+            "actual": "\u00c9lodie Laurent"
           },
           "email": {
             "status": "matched",
@@ -2426,16 +2336,8 @@
             "actual": null
           }
         },
-        "accuracy": 0.8571,
-        "mismatches": [
-          {
-            "section": "personal_information",
-            "field": "name",
-            "expected": "\u00c9lodie Laurent",
-            "actual": "Alpine AI Labs",
-            "type": "mismatch"
-          }
-        ]
+        "accuracy": 1.0,
+        "mismatches": []
       },
       "technical_skills": {
         "tp": 8,
@@ -2473,19 +2375,11 @@
         "field_accuracy": {
           "degree": 1.0,
           "field_of_study": 1.0,
-          "institution": 0.5,
+          "institution": 1.0,
           "graduation_year": 1.0,
           "score": null
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "institution",
-            "expected": "ETH Z\u00fcrich",
-            "actual": null,
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -2577,22 +2471,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 3,
+      "mismatch_count": 1,
       "mismatches": [
-        {
-          "section": "personal_information",
-          "field": "name",
-          "expected": "\u00c9lodie Laurent",
-          "actual": "Alpine AI Labs",
-          "type": "mismatch"
-        },
-        {
-          "section": "education",
-          "field": "institution",
-          "expected": "ETH Z\u00fcrich",
-          "actual": null,
-          "type": "mismatch"
-        },
         {
           "section": "technical_skills",
           "field": "false_positives",
@@ -2610,13 +2490,13 @@
       "profile_type": "international_eu_uk",
       "source_label": "benchmarks\\documents\\docx\\05_international_eu_uk.docx",
       "format": "docx",
-      "runtime_ms": 913.56,
+      "runtime_ms": 804.87,
       "personal_information": {
         "fields": {
           "name": {
-            "status": "mismatch",
+            "status": "matched",
             "expected": "\u00c9lodie Laurent",
-            "actual": "PROFESSIONAL SUMMARY"
+            "actual": "\u00c9lodie Laurent"
           },
           "email": {
             "status": "matched",
@@ -2649,16 +2529,8 @@
             "actual": null
           }
         },
-        "accuracy": 0.8571,
-        "mismatches": [
-          {
-            "section": "personal_information",
-            "field": "name",
-            "expected": "\u00c9lodie Laurent",
-            "actual": "PROFESSIONAL SUMMARY",
-            "type": "mismatch"
-          }
-        ]
+        "accuracy": 1.0,
+        "mismatches": []
       },
       "technical_skills": {
         "tp": 8,
@@ -2696,19 +2568,11 @@
         "field_accuracy": {
           "degree": 1.0,
           "field_of_study": 1.0,
-          "institution": 0.5,
+          "institution": 1.0,
           "graduation_year": 1.0,
           "score": null
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "institution",
-            "expected": "ETH Z\u00fcrich",
-            "actual": null,
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -2800,22 +2664,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 3,
+      "mismatch_count": 1,
       "mismatches": [
-        {
-          "section": "personal_information",
-          "field": "name",
-          "expected": "\u00c9lodie Laurent",
-          "actual": "PROFESSIONAL SUMMARY",
-          "type": "mismatch"
-        },
-        {
-          "section": "education",
-          "field": "institution",
-          "expected": "ETH Z\u00fcrich",
-          "actual": null,
-          "type": "mismatch"
-        },
         {
           "section": "technical_skills",
           "field": "false_positives",
@@ -2833,7 +2683,7 @@
       "profile_type": "incomplete_missing_sections",
       "source_label": "benchmarks\\resumes\\06_incomplete_missing_sections.txt",
       "format": "txt",
-      "runtime_ms": 247.48,
+      "runtime_ms": 255.12,
       "personal_information": {
         "fields": {
           "name": {
@@ -3005,7 +2855,7 @@
       "profile_type": "cybersecurity_specialist",
       "source_label": "benchmarks\\resumes\\07_cybersecurity_specialist.txt",
       "format": "txt",
-      "runtime_ms": 583.29,
+      "runtime_ms": 509.73,
       "personal_information": {
         "fields": {
           "name": {
@@ -3080,19 +2930,11 @@
         "field_accuracy": {
           "degree": 1.0,
           "field_of_study": 1.0,
-          "institution": 0.0,
+          "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "institution",
-            "expected": "Amrita Vishwa Vidyapeetham",
-            "actual": null,
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -3192,23 +3034,15 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 1,
-      "mismatches": [
-        {
-          "section": "education",
-          "field": "institution",
-          "expected": "Amrita Vishwa Vidyapeetham",
-          "actual": null,
-          "type": "mismatch"
-        }
-      ]
+      "mismatch_count": 0,
+      "mismatches": []
     },
     {
       "benchmark_id": "BM-07",
       "profile_type": "cybersecurity_specialist",
       "source_label": "benchmarks\\documents\\pdf\\07_cybersecurity_specialist.pdf",
       "format": "pdf",
-      "runtime_ms": 473.91,
+      "runtime_ms": 587.67,
       "personal_information": {
         "fields": {
           "name": {
@@ -3283,19 +3117,11 @@
         "field_accuracy": {
           "degree": 1.0,
           "field_of_study": 1.0,
-          "institution": 0.0,
+          "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "institution",
-            "expected": "Amrita Vishwa Vidyapeetham",
-            "actual": null,
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -3395,23 +3221,15 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 1,
-      "mismatches": [
-        {
-          "section": "education",
-          "field": "institution",
-          "expected": "Amrita Vishwa Vidyapeetham",
-          "actual": null,
-          "type": "mismatch"
-        }
-      ]
+      "mismatch_count": 0,
+      "mismatches": []
     },
     {
       "benchmark_id": "BM-07",
       "profile_type": "cybersecurity_specialist",
       "source_label": "benchmarks\\documents\\docx\\07_cybersecurity_specialist.docx",
       "format": "docx",
-      "runtime_ms": 472.94,
+      "runtime_ms": 553.26,
       "personal_information": {
         "fields": {
           "name": {
@@ -3486,19 +3304,11 @@
         "field_accuracy": {
           "degree": 1.0,
           "field_of_study": 1.0,
-          "institution": 0.0,
+          "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "institution",
-            "expected": "Amrita Vishwa Vidyapeetham",
-            "actual": null,
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -3598,23 +3408,15 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 1,
-      "mismatches": [
-        {
-          "section": "education",
-          "field": "institution",
-          "expected": "Amrita Vishwa Vidyapeetham",
-          "actual": null,
-          "type": "mismatch"
-        }
-      ]
+      "mismatch_count": 0,
+      "mismatches": []
     },
     {
       "benchmark_id": "BM-08",
       "profile_type": "data_science_analyst",
       "source_label": "benchmarks\\resumes\\08_data_science_analyst.txt",
       "format": "txt",
-      "runtime_ms": 685.76,
+      "runtime_ms": 3202.66,
       "personal_information": {
         "fields": {
           "name": {
@@ -3691,20 +3493,12 @@
         "pred_count": 1,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 1.0
         },
-        "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Data Science",
-            "actual": "Science in Data Science",
-            "type": "mismatch"
-          }
-        ]
+        "mismatches": []
       },
       "experience": {
         "tp": 1,
@@ -3804,23 +3598,15 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 1,
-      "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Data Science",
-          "actual": "Science in Data Science",
-          "type": "mismatch"
-        }
-      ]
+      "mismatch_count": 0,
+      "mismatches": []
     },
     {
       "benchmark_id": "BM-09",
       "profile_type": "devops_cloud_engineer",
       "source_label": "benchmarks\\resumes\\09_devops_cloud_engineer.txt",
       "format": "txt",
-      "runtime_ms": 886.62,
+      "runtime_ms": 3081.31,
       "personal_information": {
         "fields": {
           "name": {
@@ -4000,7 +3786,7 @@
       "profile_type": "dense_projects_certs_awards",
       "source_label": "benchmarks\\resumes\\10_dense_projects_certs_awards.txt",
       "format": "txt",
-      "runtime_ms": 734.53,
+      "runtime_ms": 1178.95,
       "personal_information": {
         "fields": {
           "name": {
@@ -4080,19 +3866,12 @@
         "pred_count": 2,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 0.5
         },
         "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Computer Science",
-            "actual": "Technology in Computer Science",
-            "type": "mismatch"
-          },
           {
             "section": "education",
             "field": "score",
@@ -4199,15 +3978,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 3,
+      "mismatch_count": 2,
       "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Computer Science",
-          "actual": "Technology in Computer Science",
-          "type": "mismatch"
-        },
         {
           "section": "education",
           "field": "score",
@@ -4232,7 +4004,7 @@
       "profile_type": "dense_projects_certs_awards",
       "source_label": "benchmarks\\documents\\pdf\\10_dense_projects_certs_awards.pdf",
       "format": "pdf",
-      "runtime_ms": 623.07,
+      "runtime_ms": 739.51,
       "personal_information": {
         "fields": {
           "name": {
@@ -4312,19 +4084,12 @@
         "pred_count": 2,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 0.5
         },
         "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Computer Science",
-            "actual": "Technology in Computer Science",
-            "type": "mismatch"
-          },
           {
             "section": "education",
             "field": "score",
@@ -4446,15 +4211,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 5,
+      "mismatch_count": 4,
       "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Computer Science",
-          "actual": "Technology in Computer Science",
-          "type": "mismatch"
-        },
         {
           "section": "education",
           "field": "score",
@@ -4493,7 +4251,7 @@
       "profile_type": "dense_projects_certs_awards",
       "source_label": "benchmarks\\documents\\docx\\10_dense_projects_certs_awards.docx",
       "format": "docx",
-      "runtime_ms": 859.33,
+      "runtime_ms": 681.65,
       "personal_information": {
         "fields": {
           "name": {
@@ -4573,19 +4331,12 @@
         "pred_count": 2,
         "field_accuracy": {
           "degree": 1.0,
-          "field_of_study": 0.0,
+          "field_of_study": 1.0,
           "institution": 1.0,
           "graduation_year": 1.0,
           "score": 0.5
         },
         "mismatches": [
-          {
-            "section": "education",
-            "field": "field_of_study",
-            "expected": "Computer Science",
-            "actual": "Technology in Computer Science",
-            "type": "mismatch"
-          },
           {
             "section": "education",
             "field": "score",
@@ -4707,15 +4458,8 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 5,
+      "mismatch_count": 4,
       "mismatches": [
-        {
-          "section": "education",
-          "field": "field_of_study",
-          "expected": "Computer Science",
-          "actual": "Technology in Computer Science",
-          "type": "mismatch"
-        },
         {
           "section": "education",
           "field": "score",

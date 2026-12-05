@@ -234,13 +234,49 @@ def extract_location(text: str) -> Optional[str]:
 # 6. NAME EXTRACTION
 # =========================================================
 
+def _is_unicode_name_word(word: str) -> bool:
+    """Return True if word is a valid name token (supports accented Unicode letters)."""
+    if not word or not word[0].isalpha():
+        return False
+    return all(ch.isalpha() or ch in "'.-" for ch in word)
+
+
+def _is_disallowed_name_candidate(candidate: str) -> bool:
+    """Reject section headings, job titles, and organization names from name extraction."""
+    lowered = candidate.strip().lower()
+    if not lowered:
+        return True
+    try:
+        from data.section_dictionary import HEADING_TO_CATEGORY
+        from modules.nlp.section_detector import normalize_heading
+        if normalize_heading(candidate) in HEADING_TO_CATEGORY:
+            return True
+    except Exception:
+        pass
+    try:
+        from data.experience_dictionary import JOB_TITLE_DICTIONARY, ORGANIZATION_KEYWORDS
+        if any(
+            re.search(rf"(?<![A-Za-z0-9]){re.escape(alias)}(?![A-Za-z0-9])", lowered)
+            for aliases in JOB_TITLE_DICTIONARY.values()
+            for alias in aliases
+        ):
+            return True
+        if any(
+            re.search(rf"\b{re.escape(kw)}\b", lowered)
+            for kw in ORGANIZATION_KEYWORDS
+        ):
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def extract_name(text: str) -> Optional[str]:
     """
     Extract a likely candidate name from the beginning
-    of a resume.
+    of a resume, supporting accented and international names.
 
-    Uses spaCy PERSON entities from the first section
-    as a fallback.
+    Uses spaCy PERSON entities from the header as a fallback.
     """
 
     if not text or not text.strip():
@@ -249,7 +285,7 @@ def extract_name(text: str) -> Optional[str]:
     lines = [
         line.strip()
         for line in text.splitlines()
-        if line.strip()
+        if line.strip() and not re.fullmatch(r"-+\s*Page\s+\d+\s*-+", line.strip(), re.IGNORECASE)
     ]
 
     heading_exclusions = {
@@ -277,28 +313,34 @@ def extract_name(text: str) -> Optional[str]:
         ):
             continue
 
-        # Skip obvious section headings.
-        if candidate_segment.upper() in heading_exclusions:
+        # Skip obvious section headings, job titles, and organizations.
+        if candidate_segment.upper() in heading_exclusions or _is_disallowed_name_candidate(candidate_segment):
             continue
 
-        # Candidate names usually contain 2-4 alphabetic words (allowing initials like "D.").
+        # Candidate names usually contain 2-4 alphabetic words (including accented Unicode letters).
         words = candidate_segment.split()
 
         if (
             2 <= len(words) <= 4
-            and all(re.fullmatch(r"[A-Za-z][A-Za-z'.-]*", word) for word in words)
+            and all(_is_unicode_name_word(word) for word in words)
         ):
             return candidate_segment
 
-    # Fallback: use shared spaCy NLP engine PERSON entities.
+    # Fallback: use shared spaCy NLP engine PERSON entities from header lines.
     try:
         from modules.nlp.nlp_engine import process_text
 
-        doc = process_text(text[:5000])
+        header_text = "\n".join(_extract_header_lines(text, max_lines=8)) or text[:1500]
+        doc = process_text(header_text)
 
         for entity in doc.ents:
-            if entity.label_ == "PERSON":
-                return entity.text.strip()
+            ent_text = entity.text.strip()
+            if (
+                entity.label_ == "PERSON"
+                and not _is_disallowed_name_candidate(ent_text)
+                and not re.search(r"[@\d]|https?://|www\.", ent_text, re.IGNORECASE)
+            ):
+                return ent_text
 
     except Exception:
         pass

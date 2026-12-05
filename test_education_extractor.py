@@ -154,6 +154,37 @@ def test_invalid_input():
     print("Invalid input validation: PASSED")
 
 
+def test_international_institutions_and_field_of_study():
+    edu_text = """
+    EDUCATION
+    Bachelor of Technology in Computer Science
+    Amrita Vishwa Vidyapeetham | 2020 - 2024
+    CGPA: 8.9/10
+
+    M.Sc. in Data Science
+    ETH Zürich | 2024 - 2026
+
+    B.Tech. in Computer Science (Cybersecurity)
+    """
+    res = extract_education_information(edu_text)
+    entries = res["entries"]
+    assert len(entries) == 3
+
+    assert entries[0]["degree"] == "Bachelor of Technology"
+    assert entries[0]["field_of_study"] == "Computer Science"
+    assert entries[0]["institution"] == "Amrita Vishwa Vidyapeetham"
+
+    assert entries[1]["degree"] == "Master of Science"
+    assert entries[1]["field_of_study"] == "Data Science"
+    assert entries[1]["institution"] == "ETH Zürich"
+
+    assert entries[2]["degree"] == "Bachelor of Technology"
+    assert entries[2]["field_of_study"] == "Computer Science (Cybersecurity)"
+    assert entries[2]["institution"] is None
+
+    print("International institutions & field of study: PASSED")
+
+
 if __name__ == "__main__":
     test_degree_extraction()
     test_degree_case_insensitive()
@@ -165,5 +196,6 @@ if __name__ == "__main__":
     test_combined_education_extraction()
     test_empty_input()
     test_invalid_input()
+    test_international_institutions_and_field_of_study()
 
     print("\nAll education extractor tests completed!")
