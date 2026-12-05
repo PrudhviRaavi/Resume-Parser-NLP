@@ -244,6 +244,25 @@ def test_invalid_input():
     print("Invalid input validation: PASSED")
 
 
+def test_bulleted_and_wrapped_achievements_no_duplication():
+    text = """
+    ACHIEVEMENTS
+    - Winner of National Hackathon 2024 among 150 participating teams.
+    - Published an IEEE conference paper on neural document parsing and
+      achieved 95% F1 accuracy across multi-format documents.
+    - Winner of National Hackathon 2024 among 150 participating teams.
+    """
+    info = extract_certification_information(text)
+    titles = info["achievement_titles"]
+    descs = info["achievement_descriptions"]
+
+    assert len(titles) == 2
+    assert any("150 participating teams" in t for t in titles)
+    assert any("95% F1 accuracy across multi-format documents" in t for t in titles)
+    assert descs == []
+    print("Bulleted & wrapped achievements deduplication: PASSED")
+
+
 if __name__ == "__main__":
     test_certification_section_extraction()
     test_achievement_section_extraction()
@@ -258,5 +277,6 @@ if __name__ == "__main__":
     test_combined_certification_extraction()
     test_empty_input()
     test_invalid_input()
+    test_bulleted_and_wrapped_achievements_no_duplication()
 
     print("\nAll certification extractor tests completed!")

@@ -343,12 +343,21 @@ def extract_achievement_titles(text):
             if not lines:
                 continue
 
-            # If lines are bulleted (e.g. "- Winner of ..."), extract each bullet.
-            bullet_lines = [
-                ln for ln in lines
-                if re.match(r"^[•●▪◦‣*+\-\d.)]+\s+", ln)
-            ]
-            candidate_lines = bullet_lines if bullet_lines else [lines[0]]
+            # Merge wrapped continuation lines onto their preceding bullet line.
+            bullet_re = re.compile(r"^[•●▪◦‣*+\-\d.)]+\s+")
+            has_bullets = any(bullet_re.match(ln) for ln in lines)
+            if has_bullets:
+                merged_bullets = []
+                for ln in lines:
+                    if bullet_re.match(ln):
+                        merged_bullets.append(ln)
+                    elif merged_bullets:
+                        merged_bullets[-1] = f"{merged_bullets[-1]} {ln}"
+                    else:
+                        merged_bullets.append(ln)
+                candidate_lines = merged_bullets
+            else:
+                candidate_lines = [lines[0]]
 
             for raw_ln in candidate_lines:
                 title = _clean_entry_title(raw_ln)
@@ -365,12 +374,13 @@ def extract_achievement_titles(text):
 
 
 def extract_achievement_descriptions(text):
-    """Extract descriptions associated with achievements."""
+    """Extract descriptions associated with non-bulleted achievement titles."""
     _validate_text(text)
 
     sections = extract_achievement_sections(text)
 
     descriptions = []
+    bullet_re = re.compile(r"^[•●▪◦‣*+\-\d.)]+\s+")
 
     for section in sections:
         for paragraph in _split_paragraphs(section):
@@ -381,6 +391,11 @@ def extract_achievement_descriptions(text):
             ]
 
             if len(lines) < 2:
+                continue
+
+            # Bulleted achievement lines (and their wrapped continuations) are
+            # already extracted completely by extract_achievement_titles().
+            if bullet_re.match(lines[0]):
                 continue
 
             if not _is_valid_title(
@@ -397,7 +412,7 @@ def extract_achievement_descriptions(text):
                 description,
             ).strip()
 
-            if description:
+            if description and description not in descriptions:
                 descriptions.append(description)
 
     return descriptions

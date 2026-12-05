@@ -202,6 +202,47 @@ def test_invalid_input():
     print("Invalid input validation: PASSED")
 
 
+def test_skill_subsections_not_extracted_as_projects():
+    text = """
+    PROJECTS
+
+    Resume Intelligence Platform
+    - Built an offline hybrid NLP resume parser with Python and spaCy.
+
+    Cloud Metrics Collector
+    - Built a distributed telemetry collector using FastAPI and Docker.
+
+    TECHNICAL SKILLS
+    Languages: Python, Java, SQL
+    Databases: PostgreSQL, MongoDB
+    Developer Tools: Git, Docker, VS Code
+    Cloud Technologies: AWS, GCP
+    Soft Skills: Leadership, Communication
+    """
+    names = extract_project_names(text)
+    assert "Resume Intelligence Platform" in names
+    assert "Cloud Metrics Collector" in names
+    for bad in ("Languages", "Databases", "Developer Tools", "Cloud Technologies", "Soft Skills"):
+        assert not any(bad.lower() in n.lower() for n in names), f"Unexpected skill subsection in projects: {names}"
+
+    # Also test when skill subheadings appear inside or adjacent to projects without a TECHNICAL SKILLS header
+    text_unclosed = """
+    PROJECTS
+
+    Smart Search Engine
+    - Implemented BM25 indexing in Python.
+
+    Languages: Python, C++
+    Databases: PostgreSQL, Redis
+    Developer Tools: Git, Docker
+    Cloud Technologies: AWS
+    Soft Skills: Teamwork
+    """
+    names2 = extract_project_names(text_unclosed)
+    assert names2 == ["Smart Search Engine"]
+    print("Skill subsections excluded from projects: PASSED")
+
+
 if __name__ == "__main__":
     test_project_section_extraction()
     test_project_name_extraction()
@@ -213,5 +254,6 @@ if __name__ == "__main__":
     test_combined_project_extraction()
     test_empty_input()
     test_invalid_input()
+    test_skill_subsections_not_extracted_as_projects()
 
     print("\nAll project extractor tests completed!")

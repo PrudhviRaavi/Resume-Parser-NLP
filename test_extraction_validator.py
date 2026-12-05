@@ -196,6 +196,82 @@ def test_malformed_and_empty_inputs():
     print("Malformed and empty input handling: PASSED")
 
 
+def test_internship_vs_fulltime_experience_validation():
+    from modules.resume_parser import parse_resume
+
+    # 1. Internship-only resume under EXPERIENCE heading (must NOT emit false extraction_failure)
+    intern_only = parse_resume("""
+    ALEX TAYLOR
+    alex@example.com
+
+    EXPERIENCE
+    AI Research Intern | Digital Nexus AI
+    May 2024 - Aug 2024
+    - Built Python NLP pipelines.
+    """)
+    r_intern = validate_extraction(intern_only)
+    assert len(intern_only["internships"]) == 1
+    assert not any(
+        i["issue_type"] == "extraction_failure" and i["section"] in {"experience", "internships"}
+        for i in r_intern["issues"]
+    )
+
+    # 2. Full-time experience-only resume
+    ft_only = parse_resume("""
+    ALEX TAYLOR
+    alex@example.com
+
+    EXPERIENCE
+    Software Engineer | CloudCorp
+    2021 - Present
+    - Built backend APIs.
+    """)
+    r_ft = validate_extraction(ft_only)
+    assert len(ft_only["experience"]) == 1
+    assert not any(
+        i["issue_type"] == "extraction_failure" and i["section"] in {"experience", "internships"}
+        for i in r_ft["issues"]
+    )
+
+    # 3. Resume containing both full-time and internship
+    both = parse_resume("""
+    ALEX TAYLOR
+    alex@example.com
+
+    EXPERIENCE
+    Software Engineer | CloudCorp
+    2022 - Present
+    - Built backend APIs.
+
+    Software Engineering Intern | StartupX
+    May 2021 - Aug 2021
+    - Built dashboards.
+    """)
+    r_both = validate_extraction(both)
+    assert len(both["experience"]) >= 1 and len(both["internships"]) >= 1
+    assert not any(i["issue_type"] == "extraction_failure" for i in r_both["issues"])
+
+    # 4. Experience heading with no extractable structured entries (must still warn)
+    unextractable = {
+        "personal_information": {"name": "Alex Taylor", "email": "alex@example.com"},
+        "technical_skills": {},
+        "education": {"entries": []},
+        "work_experience": {"experience_sections": ["Worked on software tasks without structured entries."]},
+        "experience": [],
+        "internships": [],
+        "projects": {"entries": []},
+        "certifications": {"entries": []},
+        "achievements": {},
+        "sections": [{"category": "experience", "heading": "EXPERIENCE", "content": "Worked on software tasks."}],
+    }
+    r_fail = validate_extraction(unextractable)
+    assert any(
+        i["issue_type"] == "extraction_failure" and i["section"] == "experience"
+        for i in r_fail["issues"]
+    )
+    print("Internship vs full-time experience validation: PASSED")
+
+
 if __name__ == "__main__":
     print("\n========== EXTRACTION VALIDATOR TESTS ==========\n")
     test_complete_valid_resume()
@@ -204,4 +280,5 @@ if __name__ == "__main__":
     test_invalid_and_reversed_dates()
     test_suspicious_results_and_missing_fields()
     test_malformed_and_empty_inputs()
+    test_internship_vs_fulltime_experience_validation()
     print("\n========== ALL VALIDATOR TESTS PASSED ==========")

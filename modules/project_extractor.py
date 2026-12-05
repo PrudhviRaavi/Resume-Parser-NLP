@@ -65,6 +65,19 @@ def extract_project_sections(text):
                 inside_project_section = False
                 continue
 
+            # Also stop if the central section detector recognizes another non-project section
+            try:
+                from modules.nlp.section_detector import detect_heading
+                detected_h = detect_heading(cleaned_line)
+                if detected_h and detected_h.get("category") != "projects":
+                    if current_section:
+                        sections.append("\n".join(current_section).strip())
+                    current_section = []
+                    inside_project_section = False
+                    continue
+            except Exception:
+                pass
+
             current_section.append(line)
 
     if inside_project_section and current_section:
@@ -177,11 +190,19 @@ def _is_project_title_candidate(line):
 
     if re.match(
         r"^(technologies|tech stack|tools used|description|"
-        r"skills summary|relevant coursework)\s*:",
+        r"skills summary|relevant coursework|"
+        r"(?:programming\s+)?languages|databases?|developer\s+tools|"
+        r"cloud(?:\s+technologies|\s+platforms)?|frameworks?(?:\s*&\s*libraries)?|"
+        r"libraries|tools|soft\s+skills|core\s+competencies|operating\s+systems)\s*:",
         cleaned,
         re.IGNORECASE,
     ):
         return False
+
+    if ":" in cleaned:
+        label_norm = _normalize_heading(cleaned.split(":", 1)[0])
+        if label_norm in excluded_titles or label_norm in link_labels:
+            return False
 
     # Description lines usually begin with action words.
     description_starters = {

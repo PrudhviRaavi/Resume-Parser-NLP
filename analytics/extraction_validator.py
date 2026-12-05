@@ -525,17 +525,19 @@ def validate_extraction(parsed_resume: Dict[str, Any]) -> Dict[str, Any]:
     edu_cov = _validate_education(edu, detected_categories, issues)
 
     raw_exp_sections = _safe_list(work_exp.get("experience_sections"), "work_experience", issues)
+    # If an Experience heading yielded internship entries (and no full-time entries),
+    # do not emit a false extraction_failure warning for 'experience'.
     exp_cov = _validate_experience_list(
         exp_entries,
         "experience",
-        "experience" in detected_categories,
-        raw_exp_sections if "experience" in detected_categories else [],
+        "experience" in detected_categories and not intern_entries,
+        raw_exp_sections if ("experience" in detected_categories and not intern_entries) else [],
         issues,
     )
     intern_cov = _validate_experience_list(
         intern_entries,
         "internships",
-        "internships" in detected_categories,
+        "internships" in detected_categories and not exp_entries,
         [],
         issues,
     )

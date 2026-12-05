@@ -351,11 +351,18 @@ if uploaded_file is not None:
             ach = analysis["achievements"]
             ach_titles = ach.get("achievement_titles", [])
             ach_descs = ach.get("achievement_descriptions", [])
-            with st.expander("🌟 Achievements", expanded=bool(ach_titles or ach_descs)):
+            norm_titles = {re.sub(r"\s+", " ", t.lower()).strip() for t in ach_titles if isinstance(t, str)}
+            unique_descs = [
+                d for d in ach_descs
+                if isinstance(d, str)
+                and re.sub(r"\s+", " ", d.lower()).strip() not in norm_titles
+                and not any(re.sub(r"\s+", " ", d.lower()).strip() in nt for nt in norm_titles)
+            ]
+            with st.expander("🌟 Achievements", expanded=bool(ach_titles or unique_descs)):
                 if ach_titles:
                     for title in ach_titles:
                         st.markdown(f"- {title}")
-                    for desc in ach_descs:
+                    for desc in unique_descs:
                         st.caption(desc)
                 else:
                     display_extracted_data(ach)

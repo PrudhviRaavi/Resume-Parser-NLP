@@ -1,97 +1,206 @@
 # Resume Parser NLP
 
-An offline, hybrid Natural Language Processing (NLP) Resume Intelligence Platform and Streamlit dashboard built with Python, spaCy (`en_core_web_sm`), NLTK, regular expressions, PyMuPDF, `python-docx`, scikit-learn, Plotly, and ReportLab.
+**An offline, deterministic, hybrid NLP Resume Intelligence Platform for structured extraction, evidence-backed skill analysis, explainable job matching, fair resume comparison, and shareable PDF/Markdown/JSON reporting.**
 
-## Key Capabilities
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![spaCy](https://img.shields.io/badge/spaCy-en__core__web__sm-09A3D5?style=for-the-badge&logo=spacy&logoColor=white)](https://spacy.io/)
+[![NLTK](https://img.shields.io/badge/NLTK-Preprocessing-154F3C?style=for-the-badge)](https://www.nltk.org/)
+[![PyMuPDF](https://img.shields.io/badge/PyMuPDF-PDF%20Layout-4B8BBE?style=for-the-badge)](https://pymupdf.readthedocs.io/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-Visualizations-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
+[![ReportLab](https://img.shields.io/badge/ReportLab-PDF%20Export-0B5394?style=for-the-badge)](https://www.reportlab.com/)
+[![Processing](https://img.shields.io/badge/Processing-100%25%20Local%20%26%20Offline-2EA44F?style=for-the-badge)](#privacy-and-security-design)
 
-- **Document Layout Extraction (`modules/document_reader.py`)**: Extracts text from `.pdf` (single- and two-column block-coordinate reading order) and `.docx` (paragraphs, multi-column layout tables, nested tables, headers/footers, and `w:txbxContent` text boxes).
-- **Optional Local OCR (`modules/ocr_processor.py`)**: Detects scanned/image-only PDFs and supports optional local Tesseract OCR (never cloud APIs). Standard text-based PDF/DOCX parsing does not require Tesseract.
-- **Hybrid NLP Parsing (`modules/resume_parser.py`)**: Extracts personal info, technical skills, education, work experience, internships, projects, certifications, achievements, publications, languages, interests, and section/sentence context.
-- **Resume Intelligence (`analytics/`)**:
-  - Semantic skill analysis (`semantic_skill_analyzer.py`) and certification/achievement intelligence (`achievement_analyzer.py`).
-  - Explainable single-job (`explainable_job_matcher.py`) and multi-job (`multi_job_matcher.py`) matching with user-adjustable weights.
-  - Neutral, evidence-based resume comparison (`resume_comparison.py`) excluding personal identifiers from scoring.
-  - 10-dimension resume quality assessment (`resume_quality_analyzer.py`) and intelligence report generation (`resume_intelligence_report.py`).
-- **Shareable Report Exports (`analytics/report_exporter.py`)**: Exports JSON, Markdown, and ReportLab PDF reports with personal contact information redacted by default.
-- **Privacy & Security (`modules/privacy_security.py`)**: 100% local/offline processing, magic-byte file verification, 10 MB upload limit, filename sanitization, SHA-256 content-keyed cache isolation, and user cache-clear controls (see [docs/PRIVACY_AND_DATA_HANDLING.md](docs/PRIVACY_AND_DATA_HANDLING.md)).
+---
 
-## Hybrid NLP Architecture (Phase 6)
+## 1. Overview
 
-The parser combines three complementary layers while preserving original resume text and exact character offsets:
+**Resume Parser NLP** is a local-first Python and Streamlit application that parses `.pdf` and `.docx` resumes (plus raw text via Python API) into structured JSON, maps technical skills to supporting project/experience evidence, explains candidate-to-job alignment, compares multiple resumes without using personal identifiers, and exports shareable reports with contact PII redacted by default.
 
-1. **Shared NLP Engine (`modules/nlp/nlp_engine.py`)**
-   - Cached `en_core_web_sm` spaCy pipeline for tokenization, lemmatization, POS tagging, sentence segmentation, and named entity recognition.
-2. **Resume Section Detector (`modules/nlp/section_detector.py`)**
-   - Normalizes headings and maps variations (e.g., *Academic Background*, *Employment History*, *Selected Technical Work*, *Credentials*) to standardized section categories with exact character boundaries.
-3. **Contextual Sentence & Entity Analyzer (`modules/nlp/context_analyzer.py`)**
-   - Line-aware sentence classification (`professional_summary`, `skill_statement`, `experience_heading`, `date_range`, `responsibility`, `achievement`, `project_title`, `project_description`, `technology_statement`, `project_link`, `education_detail`, `certification_detail`).
-   - Contextual skill matching with URL/email false-positive filtering and duplicate prevention.
-   - Evidence-based entity interpretation (resolving spaCy misclassifications against known skills/locations) and action–skill–organization relationship extraction.
-4. **Domain Extractors & Central Pipeline (`modules/resume_parser.py`)**
-   - `parse_resume(text)` integrates personal info (name, email, Indian/international phone, LinkedIn, GitHub, portfolio, location), technical skills, education entries, work experience & internship entries, projects, certifications, achievements, publications, languages, interests, contextual analysis, and completeness scoring.
+## 2. Problem Statement
 
-## Project Structure
+Conventional resume parsers either rely on brittle regular expressions that scramble multi-column PDFs and misclassify prose words (such as *"express"* or *"render"*), or send sensitive candidate PII to external cloud LLM APIs that introduce cost, latency, and non-deterministic hallucinations. This platform solves both problems with a **100% local hybrid NLP pipeline** backed by an automated **21-document benchmark and frozen regression gate**.
+
+## 3. Key Features
+
+- **Layout-Aware Document Ingestion**: Block-coordinate two-column PDF reading order (`PyMuPDF`) and body-order DOCX extraction across paragraphs, layout/nested tables, headers/footers, and `w:txbxContent` text boxes (`python-docx`).
+- **Optional Local OCR**: Detects image-only/scanned PDFs and supports optional local Tesseract OCR (`modules/ocr_processor.py`) without requiring Tesseract for standard text-based PDFs or DOCX files.
+- **Hybrid NLP Extraction**: Extracts personal information, technical skills, education, work experience (with same-company multi-role support), internships, projects, certifications, achievements, publications, languages, interests, and completeness scores.
+- **Semantic Skill & Achievement Intelligence**: Categorizes skills into semantic domains, detects ecosystem overlap, distinguishes *listed-only* vs. *demonstrated* skills, and classifies quantified/leadership/research achievements.
+- **Explainable Single- & Multi-Job Matching**: Splits mandatory vs. preferred requirements, awards partial credit for related technologies, supports user-adjustable dimension weights, and explains every score.
+- **Fair Resume Comparison**: Compares 2+ resumes across 9 evidence-based criteria while excluding personal identifiers (`name`, `email`, `phone`) from scoring.
+- **10-Dimension Resume Quality Assessment**: Evaluates completeness, section organization, skill evidence, project/experience descriptions, achievements, certification metadata, date consistency, duplicates, and unsupported claims.
+- **Privacy-First Shareable Exports**: Generates JSON, Markdown, and ReportLab PDF reports with personal contact fields redacted by default.
+
+## 4. Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **UI & Visualization** | `Streamlit`, `Plotly`, `Pandas`, `NumPy` |
+| **Document Processing** | `PyMuPDF`, `python-docx`, `Pillow`, optional local `Tesseract OCR` |
+| **NLP & Matching** | `spaCy` (`en_core_web_sm`), `NLTK`, `scikit-learn` (TF-IDF), curated Python dictionaries, regex/context rules |
+| **Reporting & QA** | `ReportLab`, unified `run_tests.py`, GitHub Actions CI |
+
+## 5. System Architecture
+
+```mermaid
+flowchart TB
+    User["User (Local Browser / Python CLI)"] --> UI["app.py (Streamlit 6-Tab Dashboard)"]
+
+    subgraph Ingestion ["Layer 1: Security & Ingestion"]
+        Priv["modules/privacy_security.py (Magic Bytes, <=10 MB, Path Safety)"]
+        Doc["modules/document_reader.py (PDF Blocks, DOCX Tables/Headers/TextBoxes)"]
+        OCR["modules/ocr_processor.py (Optional Local Tesseract)"]
+    end
+
+    subgraph CoreNLP ["Layer 2: Hybrid NLP Pipeline"]
+        Parser["modules/resume_parser.py: parse_resume()"]
+        NLP["modules/nlp/ (nlp_engine, section_detector, context_analyzer)"]
+        Ext["6 Domain Extractors + data/ Dictionaries"]
+    end
+
+    subgraph Analytics ["Layer 3: Intelligence & Export"]
+        Helpers["analytics/dashboard_helpers.py"]
+        Intel["Skill, Achievement, Quality, Explainable & Multi-Job Matchers, Comparison"]
+        Export["analytics/report_exporter.py (JSON, Markdown, ReportLab PDF)"]
+    end
+
+    UI --> Priv --> Doc
+    Doc -. "If scanned & Tesseract installed" .-> OCR
+    Doc --> Helpers --> Parser
+    Parser --> NLP
+    Parser --> Ext
+    Helpers --> Intel --> Export
+```
+
+## 6. How the Hybrid NLP Pipeline Works
+
+`parse_resume(text)` in `modules/resume_parser.py` coordinates three complementary layers while preserving original text and exact `(start_char, end_char)` offsets:
+1. **Section Detection (`modules/nlp/section_detector.py`)**: Normalizes Unicode headings and maps aliases (e.g., *Academic Background* → `education`) with exact character boundaries.
+2. **Contextual Analysis (`modules/nlp/context_analyzer.py`)**: Runs cached `spaCy en_core_web_sm` once (`modules/nlp/nlp_engine.py`), classifies sentences (`professional_summary`, `skill_statement`, `experience_heading`, `date_range`, `responsibility`, `achievement`, `certification_detail`), and builds action–skill–organization relationships.
+3. **Domain Extractors (`modules/*_extractor.py`)**: Extract structured entries using curated dictionaries in `data/` and context filters (e.g., `find_ignored_spans` ignores URLs, emails, and certification issuer lines). Missing fields remain `None` or `[]` rather than being guessed.
+
+## 7. Document Ingestion & Layout Extraction
+
+- **PDF (`extract_pdf_text`)**: Inspects PyMuPDF block bounding boxes `(x0, y0, x1, y1)` per page. Two-column layouts are ordered top-banner → left column → right column → bottom-banner instead of interleaving columns horizontally.
+- **DOCX (`extract_docx_text`)**: Reads body paragraphs, tables, and `w:txbxContent` floating text boxes in XML body order alongside deduplicated section headers/footers. Multi-line layout tables are read column-by-column; compact data tables preserve `" | "` row formatting.
+
+## 8. Skill Evidence & Contextual Intelligence
+
+- `analytics/skill_analyzer.py` and `analytics/semantic_skill_analyzer.py` cross-reference extracted skills against `contextual_analysis` and section spans to separate **demonstrated** skills (evidenced in `Experience`, `Projects`, or `Internships`) from **listed-only** skills.
+- `analytics/achievement_analyzer.py` structures certification metadata (issuer, dates, credential ID, URL) and categorizes achievements across quantified results, competitions, research/publications, and leadership.
+
+## 9. Job Description Matching, Multi-Job Evaluation & Resume Comparison
+
+- **Explainable Job Matching (`analytics/explainable_job_matcher.py`)**: Splits JD requirements into mandatory vs. preferred skills, awards partial credit for semantically related tools (`SKILL_RELATIONSHIPS`), and scores 5 weighted dimensions (`technical_skill_match`: `0.45`, `experience_relevance`: `0.25`, `education_relevance`: `0.10`, `certification_relevance`: `0.10`, `project_evidence`: `0.10`).
+- **Multi-Job Matching (`analytics/multi_job_matcher.py`)**: Evaluates one resume against multiple target JDs with user-configurable weights and aggregates cross-job skill gaps.
+- **Resume Comparison (`analytics/resume_comparison.py`)**: Compares 2+ resumes across 9 transparent criteria while excluding personal identifiers (`name`, `email`, `phone`) from scoring and distinguishing missing resume text from lack of ability.
+
+## 10. Resume Quality Assessment
+
+`analytics/resume_quality_analyzer.py` evaluates 10 independent dimensions (`completeness`, `section_organization`, `skill_evidence_quality`, `project_description_quality`, `experience_description_quality`, `achievement_evidence`, `certification_completeness`, `date_consistency`, `duplicate_content`, `unsupported_or_ambiguous_claims`) without rewarding length over substance.
+
+## 11. Privacy & Security Design
+
+- **Local & Offline**: Uploaded documents are processed locally in memory and are **not** sent to external AI APIs or cloud OCR services.
+- **Upload Validation (`modules/privacy_security.py`)**: Enforces `.pdf`/`.docx` extensions, 10 MB size cap, filename sanitization (blocking `..` and null bytes), and magic-byte verification (`%PDF-` / `PK\x03\x04`).
+- **Cache Isolation**: `@st.cache_data` keys cached results by uploaded bytes/text, and the sidebar provides a **Clear Cached Data** button (`st.cache_data.clear()`).
+- **Default Export Redaction**: Shareable JSON, Markdown, and PDF exports redact `name`, `email`, `phone`, `location`, and `links` by default unless the user explicitly opts in. See [docs/PRIVACY_AND_DATA_HANDLING.md](docs/PRIVACY_AND_DATA_HANDLING.md).
+
+## 12. Streamlit Dashboard Tabs
+
+The local Streamlit application (`app.py`) provides 6 interactive tabs:
+1. **Overview & Extracted Data** — Completeness score, validation status, quality assessment breakdown, section coverage chart, and structured section expanders.
+2. **Skill Analysis** — Category distribution chart, demonstrated vs. listed-only chart, skill table, and supporting sentence evidence.
+3. **Job Description Match** — Single-JD explainable requirement table + chart, and Multi-Job Evaluation (`---` separated JDs).
+4. **Resume Comparison** — Upload or paste a second resume for neutral 9-criterion comparison and shared/unique skill diffs.
+5. **Improvement Suggestions** — Priority-filtered, evidence-backed recommendations.
+6. **Contextual NLP & Export** — Section/entity/relationship metrics and JSON, Markdown, and PDF intelligence report downloads.
+
+## 13. Benchmark Results & Regression Gate
+
+Evaluated offline across **21 benchmark documents** (`10` TXT, `5` PDF, `6` DOCX) against manually authored ground truth (`benchmarks/baseline.json` is **frozen** and protected by `benchmarks/regression_gate.py`):
+
+| Format | Docs | PI Acc | Skills F1 | Edu F1 | Exp F1 | Intern F1 | Proj F1 | Cert F1 | Ach F1 | Sec F1 | Avoid Violations |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **TXT** | 10 | 97.14% | 96.70% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 99.01% | 0 |
+| **PDF** | 5 | 97.14% | 95.05% | 100.00% | 100.00% | 100.00% | 100.00% | 83.33% | 100.00% | 100.00% | 0 |
+| **DOCX** | 6 | 97.62% | 94.92% | 100.00% | 100.00% | 100.00% | 100.00% | 85.71% | 100.00% | 98.51% | 0 |
+
+- **Cross-Format Parity** (`benchmarks/cross_format_evaluator.py`): `98.65%` average parity (`txt_vs_pdf`: `98.52%`, `txt_vs_docx`: `98.77%`).
+- **Benchmark Limitations**: PDF/DOCX certificate F1 is lower than TXT (`83.33%`/`85.71%` vs `100.00%`) due to multi-column/line-wrapped certificate layouts in dense benchmark fixtures (e.g., `BM-10`), and minor location/skill-alias edge cases remain documented in `benchmarks/results/benchmark_report.md`.
+
+## 14. Project Structure
+
+<details>
+<summary>Expand full repository layout</summary>
 
 ```text
 Resume-Parser-NLP/
-├── app.py                              # Streamlit dashboard
-├── requirements.txt                    # Python dependencies
+├── app.py                                  # Local Streamlit 6-tab dashboard
+├── requirements.txt                        # Python dependencies
+├── run_tests.py                            # Unified test runner (+ regression gate)
+├── .github/workflows/ci.yml                # GitHub Actions CI workflow
 ├── analytics/
-│   ├── keyword_matcher.py              # Job description skill matching
-│   └── resume_scorer.py                # Resume completeness scoring
-├── data/
-│   ├── certification_dictionary.py
-│   ├── education_dictionary.py
-│   ├── experience_dictionary.py
-│   ├── project_dictionary.py
-│   ├── section_dictionary.py
-│   └── skills_dictionary.py
+│   ├── achievement_analyzer.py             # Certification & achievement intelligence
+│   ├── dashboard_helpers.py                # Analytics orchestration & Plotly charts
+│   ├── explainable_job_matcher.py          # Evidence-backed JD matching
+│   ├── extraction_validator.py             # Extraction completeness & sanity checks
+│   ├── job_matcher.py                      # Base JD skill/experience/TF-IDF matching
+│   ├── keyword_matcher.py                  # Core keyword matching helper
+│   ├── multi_job_matcher.py                # Multi-JD weighted evaluation
+│   ├── report_exporter.py                  # JSON, Markdown & ReportLab PDF export
+│   ├── resume_comparison.py                # Neutral multi-resume comparison
+│   ├── resume_intelligence_report.py       # 10-section report builder
+│   ├── resume_quality_analyzer.py          # 10-dimension quality scoring
+│   ├── resume_scorer.py                    # Structural completeness score
+│   ├── resume_suggestions.py               # Grounded improvement suggestions
+│   ├── semantic_skill_analyzer.py          # Semantic domains & skill overlap
+│   └── skill_analyzer.py                   # Listed vs. demonstrated skill mapping
+├── benchmarks/
+│   ├── baseline.json                       # Frozen regression baseline
+│   ├── cross_format_evaluator.py           # TXT vs. PDF/DOCX parity evaluator
+│   ├── evaluate_benchmark.py               # 21-doc benchmark evaluator
+│   ├── profile_parser.py                   # Multi-iteration latency profiler
+│   ├── regression_gate.py                  # Frozen-baseline regression gate
+│   ├── documents/ & resumes/ & ground_truth/
+│   └── results/                            # Benchmark, cross-format, perf & gate reports
+├── data/                                   # Curated offline dictionaries (6 modules)
+├── docs/                                   # Privacy & phase reports
 ├── modules/
-│   ├── document_reader.py              # PDF (PyMuPDF) & DOCX reader
-│   ├── text_preprocessor.py            # Cleaning & NLTK preprocessing
-│   ├── personal_info_extractor.py
-│   ├── skill_extractor.py
-│   ├── education_extractor.py
-│   ├── experience_extractor.py
-│   ├── project_extractor.py
-│   ├── certification_extractor.py
-│   ├── resume_parser.py                # Central hybrid NLP pipeline
-│   └── nlp/
-│       ├── nlp_engine.py
-│       ├── section_detector.py
-│       └── context_analyzer.py
-└── test_*.py                           # Unit & regression test suites
+│   ├── document_reader.py                  # PDF & DOCX layout-aware reader
+│   ├── ocr_processor.py                    # Optional local Tesseract OCR
+│   ├── privacy_security.py                 # Upload validation, sanitization & redaction
+│   ├── resume_parser.py                    # Central parse_resume() pipeline
+│   ├── text_preprocessor.py                # Text cleaning & NLTK preprocessing
+│   ├── *_extractor.py                      # Personal info, skill, edu, exp, project, cert
+│   └── nlp/                                # nlp_engine, section_detector, context_analyzer
+├── test_data/sample_resume.txt             # Synthetic sample fixture
+└── test_*.py                               # 38 unit, integration, E2E & reliability suites
 ```
 
-## Installation
+</details>
 
-```bash
+## 15. Installation & Local Execution (Windows)
+
+```powershell
 # 1. Create and activate a virtual environment
 python -m venv venv
-# Windows PowerShell:
 .\venv\Scripts\Activate.ps1
-# macOS/Linux:
-source venv/bin/activate
 
-# 2. Install dependencies
+# 2. Install Python dependencies
 pip install -r requirements.txt
 
-# 3. Download required spaCy and NLTK models
+# 3. Download required offline spaCy and NLTK models
 python -m spacy download en_core_web_sm
 python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('stopwords'); nltk.download('wordnet')"
-```
 
-## Usage
-
-### Run the Streamlit Dashboard
-
-```bash
+# 4. Run the local Streamlit dashboard
 streamlit run app.py
 ```
 
-Upload a `.pdf` or `.docx` resume (up to 10 MB) to view extracted structured data, completeness score breakdown, contextual NLP analysis, and optional job description keyword matching.
-
-### Use the Python Pipeline Directly
+### Direct Python API Usage
 
 ```python
 from modules.resume_parser import parse_resume
@@ -102,41 +211,47 @@ print(result["experience"])
 print(result["score"]["overall_score"])
 ```
 
-## Testing
+## 16. Testing & Benchmark Commands
 
-Run all unit, integration, edge-case, and benchmark tests with one command (requires Python 3.10+, verified on Python 3.13):
+```powershell
+# Run all 38 test suites
+.\venv\Scripts\python.exe run_tests.py
 
-```bash
-python run_tests.py
+# Run all 38 test suites + frozen-baseline regression gate
+.\venv\Scripts\python.exe run_tests.py --with-regression-gate
+
+# Run 21-document benchmark evaluator
+.\venv\Scripts\python.exe -m benchmarks.evaluate_benchmark
+
+# Run regression gate directly
+.\venv\Scripts\python.exe benchmarks/regression_gate.py --compare-only
+
+# Run cross-format parity evaluator & performance profiler
+.\venv\Scripts\python.exe benchmarks/cross_format_evaluator.py
+.\venv\Scripts\python.exe -m benchmarks.profile_parser
 ```
 
-Run all tests plus the automated benchmark regression gate:
+## 17. Optional OCR Setup & Limitations
 
-```bash
-python run_tests.py --with-regression-gate
-```
+- Standard text-based `.pdf` and `.docx` resumes work with **no** OCR installation.
+- Scanning image-only PDFs requires a **separately installed local `tesseract` executable** (`winget install UB-Mannheim.TesseractOCR` on Windows, `brew install tesseract` on macOS, or `sudo apt install tesseract-ocr` on Ubuntu/Debian).
+- If `tesseract` is not installed, `modules/ocr_processor.py` reports clear setup instructions without breaking normal parsing.
 
-### Benchmark, Profiling & Cross-Format Tools
+## 18. Export Functionality
 
-```bash
-# Run offline benchmark evaluator (TXT, PDF, DOCX)
-python -m benchmarks.evaluate_benchmark
+Shareable reports can be exported from the **Contextual NLP & Export** tab in **JSON**, **Markdown**, and **PDF** (`ReportLab` with styled tables, page breaks, and `"Page X of Y"` footers). Contact fields (`name`, `email`, `phone`, `location`, `links`) are redacted (`[Redacted]`) by default unless the user checks *"Include personal contact info in exported reports"*.
 
-# Run regression gate against frozen Phase 8.4.4 baseline
-python benchmarks/regression_gate.py
-python benchmarks/regression_gate.py --compare-only
+## 19. Known Limitations & Future Improvements
 
-# Run multi-iteration parser performance profiler
-python benchmarks/profile_parser.py
+- **Known Limitations**:
+  - Local `tesseract` binary is required for real scanned PDFs.
+  - PDF block ordering targets 1- and 2-column layouts; 3+ column or overlapping graphic layouts fall back to default extraction order.
+  - `en_core_web_sm` is lightweight and offline-friendly but relies on dictionary/context fallbacks for rare institutions or international names.
+  - ReportLab's built-in `Helvetica` font covers Latin-1 cleanly; non-Latin scripts in PDF exports require registering an external TTF font.
+  - Quality and match scores measure deterministic text alignment only—they do **not** predict hiring outcomes or guarantee ATS compatibility.
+- **Future Improvements**: Broaden non-software skill/institution dictionaries, register a Unicode TTF font for non-Latin PDF exports, and add optional multi-column (>2) PDF clustering.
 
-# Run cross-format consistency evaluator (TXT vs PDF & DOCX)
-python benchmarks/cross_format_evaluator.py
-```
+## 20. Author & Repository
 
-## Limitations & Honest Scope
-
-- **Optional Local OCR**: Image-only/scanned PDFs require a locally installed `tesseract` executable (`winget install UB-Mannheim.TesseractOCR` / `brew install tesseract` / `sudo apt install tesseract-ocr`). If Tesseract is not installed, standard text-based PDFs and DOCX files continue to work normally.
-- **Complex Multi-Column PDFs**: Two-column PDFs are ordered using PyMuPDF block coordinates; 3+ column or heavily overlapping graphic layouts may fall back to default extraction order.
-- **Small spaCy Model**: `en_core_web_sm` is fast and offline-friendly but can misclassify uncommon organization or person names when context is minimal.
-- **PDF Unicode Fonts**: ReportLab's built-in Helvetica font family supports Latin-1 characters cleanly; non-Latin scripts in PDF exports require registering an external TTF font.
-- **No Predictive Claims**: Quality and job-match scores measure deterministic evidence alignment in extracted text; they do not predict hiring outcomes or guarantee ATS compatibility.
+- **Author**: Prudhvi Raavi
+- **GitHub Repository**: [https://github.com/PrudhviRaavi/Resume-Parser-NLP](https://github.com/PrudhviRaavi/Resume-Parser-NLP)
