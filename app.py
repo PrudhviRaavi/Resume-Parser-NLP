@@ -3,6 +3,7 @@ Resume Parser NLP — Streamlit Analytics Dashboard (Phase 7.5).
 """
 
 import json
+import re
 
 import pandas as pd
 import streamlit as st
@@ -17,8 +18,25 @@ from analytics.dashboard_helpers import (
     run_resume_analytics,
 )
 from analytics.job_matcher import JobMatchError
+from analytics.multi_job_matcher import (
+    MultiJobMatchError,
+    evaluate_candidate_against_jobs,
+)
+from analytics.report_exporter import (
+    ReportExportError,
+    export_report_json,
+    export_report_markdown,
+    export_report_pdf,
+)
+from analytics.resume_comparison import ResumeComparisonError, compare_resumes
 from analytics.resume_scorer import get_resume_score_feedback
 from modules.document_reader import DocumentReadError, extract_text
+from modules.ocr_processor import get_ocr_status
+from modules.privacy_security import (
+    DATA_RETENTION_POLICY,
+    PrivacySecurityError,
+    validate_upload_security,
+)
 from modules.resume_parser import ResumeParsingError, parse_resume
 
 
@@ -102,6 +120,17 @@ with st.sidebar:
     st.divider()
     st.markdown("**Pipeline**")
     st.info("Hybrid NLP (spaCy + NLTK + Rules) — 100% Local & Offline")
+    ocr_info = get_ocr_status()
+    if ocr_info["available"]:
+        st.success("Optional Local OCR: Available (Tesseract)")
+    else:
+        st.caption("Optional Local OCR: Not installed (standard PDF/DOCX unaffected)")
+    st.divider()
+    st.markdown("**Privacy & Local Data**")
+    st.caption(DATA_RETENTION_POLICY["resume_disk_storage"])
+    if st.button("Clear Cached Data", key="clear_cache_btn"):
+        st.cache_data.clear()
+        st.success("In-memory cache cleared.")
     st.divider()
     st.caption("Built with Python, Streamlit, spaCy, NLTK, scikit-learn & Plotly")
 
@@ -122,8 +151,11 @@ if uploaded_file is not None:
     file_bytes = uploaded_file.getvalue()
 
     try:
+        upload_meta = validate_upload_security(file_name, file_bytes)
+        safe_name = upload_meta["safe_filename"]
+
         with st.spinner("Extracting resume text..."):
-            resume_text = cached_extract_text(file_name, file_bytes)
+            resume_text = cached_extract_text(safe_name, file_bytes)
 
         st.session_state["resume_text"] = resume_text
         st.session_state["resume_file_name"] = file_name
@@ -156,10 +188,11 @@ if uploaded_file is not None:
         # DASHBOARD TABS
         # ==========================================
 
-        tab_overview, tab_skills, tab_jd, tab_suggestions, tab_nlp = st.tabs([
+        tab_overview, tab_skills, tab_jd, tab_compare, tab_suggestions, tab_nlp = st.tabs([
             "Overview & Extracted Data",
             "Skill Analysis",
             "Job Description Match",
+            "Resume Comparison",
             "Improvement Suggestions",
             "Contextual NLP & Export",
         ])
@@ -190,6 +223,25 @@ if uploaded_file is not None:
                 f"File: {file_name} ({len(file_bytes) / 1024:.1f} KB, "
                 f"{len(resume_text.split())} words)"
             )
+
+            intel_report = bundle.get("intelligence_report") or {}
+            qual_assess = intel_report.get("resume_quality_assessment") or {}
+            if qual_assess:
+                with st.expander(
+                    f"Resume Quality & Evidence Assessment ({qual_assess.get('overall_quality_score', 0.0)}/100)",
+                    expanded=False,
+                ):
+                    q_dims = qual_assess.get("dimension_scores") or {}
+                    if q_dims:
+                        st.dataframe(
+                            pd.DataFrame([
+                                {"Dimension": k.replace("_", " ").title(), "Score (0-100)": v}
+                                for k, v in q_dims.items()
+                            ]),
+                            width="stretch",
+                            hide_index=True,
+                        )
+                    st.caption(qual_assess.get("disclaimer", ""))
 
             # Extraction Validation Summary
             issues = validation.get("issues", [])
@@ -444,6 +496,101 @@ if uploaded_file is not None:
             else:
                 st.info("Paste a job description above to compare requirements, evidence, experience, and education.")
 
+            with st.expander("Multi-Job Evaluation (compare against multiple JDs separated by ---)"):
+                multi_jds_raw = st.text_area(
+                    "Paste multiple job descriptions separated by a line containing ---",
+                    key="multi_jd_input",
+                    height=130,
+                )
+                if multi_jds_raw.strip():
+                    jd_blocks = [b.strip() for b in re.split(r"\r?\n\s*---\s*\r?\n", multi_jds_raw.strip()) if b.strip()]
+                    if jd_blocks:
+                        try:
+                            multi_res = evaluate_candidate_against_jobs(
+                                analysis,
+                                [
+                                    {"job_id": f"role_{i+1}", "title": f"Target Role {i+1}", "job_description": blk}
+                                    for i, blk in enumerate(jd_blocks)
+                                ],
+                            )
+                            st.dataframe(
+                                pd.DataFrame([
+                                    {
+                                        "Role": ev["title"],
+                                        "Weighted Score": ev["weighted_match_score"],
+                                        "Strong Skills": ", ".join(ev["strongest_evidence"]["skills"]) or "None",
+                                        "Missing Mandatory": ", ".join(ev["missing_requirements"]["mandatory_skills"]) or "None",
+                                    }
+                                    for ev in multi_res["job_evaluations"]
+                                ]),
+                                width="stretch",
+                                hide_index=True,
+                            )
+                            st.caption(multi_res["disclaimer"])
+                        except MultiJobMatchError as err:
+                            st.warning(str(err))
+
+        # ------------------------------------------
+        # TAB 4: RESUME COMPARISON
+        # ------------------------------------------
+        with tab_compare:
+            st.subheader("Evidence-Based Resume Comparison")
+            st.caption("Compare the uploaded resume against a second resume using neutral, evidence-based criteria.")
+            comp_file = st.file_uploader(
+                "Upload second resume for comparison (PDF or DOCX)",
+                type=["pdf", "docx"],
+                key="compare_resume_uploader",
+            )
+            comp_text_input = st.text_area(
+                "Or paste second resume text for comparison",
+                key="compare_resume_text",
+                height=120,
+            )
+            second_text = ""
+            if comp_file is not None:
+                try:
+                    c_bytes = comp_file.getvalue()
+                    c_meta = validate_upload_security(comp_file.name, c_bytes)
+                    second_text = cached_extract_text(c_meta["safe_filename"], c_bytes)
+                except (PrivacySecurityError, DocumentReadError) as err:
+                    st.error(str(err))
+            elif comp_text_input.strip():
+                second_text = comp_text_input.strip()
+
+            if second_text:
+                try:
+                    second_parsed = cached_resume_analytics(second_text)["parsed"]
+                    comp_result = compare_resumes([
+                        {"label": "Primary Resume", "parsed_resume": analysis},
+                        {"label": "Comparison Resume", "parsed_resume": second_parsed},
+                    ])
+                    st.dataframe(
+                        pd.DataFrame([
+                            {
+                                "Candidate": c["label"],
+                                "Weighted Score": c["weighted_criteria_score"],
+                                "Unique Skills": len(c["unique_skills"]),
+                                "Demonstrated Skills": len(c["demonstrated_skills"]),
+                                "Missing Info Items": len(c["missing_information"]),
+                            }
+                            for c in comp_result["candidates"]
+                        ]),
+                        width="stretch",
+                        hide_index=True,
+                    )
+                    st.info(comp_result["fairness_notice"])
+                    shared_all = comp_result.get("skill_overlap", {}).get("shared_by_all", [])
+                    st.markdown(f"**Shared Skills:** {', '.join(shared_all) if shared_all else 'None'}")
+                    with st.expander("Detailed Skill & Missing-Information Differences"):
+                        for c in comp_result["candidates"]:
+                            st.markdown(f"**{c['label']}**")
+                            st.write(f"- Unique skills: {', '.join(c['unique_skills']) if c['unique_skills'] else 'None'}")
+                            st.write(f"- Missing info: {'; '.join(c['missing_information']) if c['missing_information'] else 'None'}")
+                except (ResumeComparisonError, ResumeParsingError) as err:
+                    st.warning(str(err))
+            else:
+                st.info("Upload or paste a second resume above to run an evidence-based comparison.")
+
         # ------------------------------------------
         # TAB 4: IMPROVEMENT SUGGESTIONS
         # ------------------------------------------
@@ -492,13 +639,18 @@ if uploaded_file is not None:
         # ------------------------------------------
         with tab_nlp:
             st.subheader("Contextual NLP Analysis & Export")
-            sections = analysis.get("sections", [])
+            sections = analysis.get("sections", {})
+            section_count = (
+                sum(1 for k, v in sections.items() if k != "other" and str(v or "").strip())
+                if isinstance(sections, dict)
+                else len(sections)
+            )
             sentences = analysis.get("contextual_analysis", {}).get("sentences", [])
             entities = analysis.get("named_entities", [])
             relationships = analysis.get("relationships", [])
 
             c1, c2, c3, c4 = st.columns(4)
-            c1.metric("Detected Sections", len(sections))
+            c1.metric("Detected Sections", section_count)
             c2.metric("Analyzed Sentences", len(sentences))
             c3.metric("Named Entities", len(entities))
             c4.metric("Action-Skill Links", len(relationships))
@@ -515,9 +667,52 @@ if uploaded_file is not None:
             st.download_button(
                 label="Download Full Analysis (JSON)",
                 data=json.dumps(export_payload, indent=2, default=str),
-                file_name=f"{file_name.rsplit('.', 1)[0]}_analysis.json",
+                file_name=f"{safe_name.rsplit('.', 1)[0]}_analysis.json",
                 mime="application/json",
             )
+
+            if intel_report:
+                st.divider()
+                st.markdown("**Shareable Intelligence Report Export**")
+                include_pii = st.checkbox(
+                    "Include personal contact info in exported reports",
+                    value=False,
+                    key="export_include_pii",
+                )
+                active_intel = (
+                    jd_bundle["intelligence_report"]
+                    if jd_bundle and jd_bundle.get("intelligence_report")
+                    else intel_report
+                )
+                stem = safe_name.rsplit(".", 1)[0]
+                e1, e2, e3 = st.columns(3)
+                try:
+                    with e1:
+                        st.download_button(
+                            label="Export Report (JSON)",
+                            data=export_report_json(active_intel, include_personal_info=include_pii),
+                            file_name=f"{stem}_intelligence.json",
+                            mime="application/json",
+                            key="dl_intel_json",
+                        )
+                    with e2:
+                        st.download_button(
+                            label="Export Report (Markdown)",
+                            data=export_report_markdown(active_intel, include_personal_info=include_pii),
+                            file_name=f"{stem}_intelligence.md",
+                            mime="text/markdown",
+                            key="dl_intel_md",
+                        )
+                    with e3:
+                        st.download_button(
+                            label="Export Report (PDF)",
+                            data=export_report_pdf(active_intel, include_personal_info=include_pii),
+                            file_name=f"{stem}_intelligence.pdf",
+                            mime="application/pdf",
+                            key="dl_intel_pdf",
+                        )
+                except ReportExportError as err:
+                    st.error(f"Report export error: {err}")
 
             with st.expander("View Original Extracted Text"):
                 st.text_area("Resume Content", value=resume_text, height=260, disabled=True)
@@ -543,8 +738,12 @@ if uploaded_file is not None:
                 with st.expander("Interpreted Named Entities"):
                     st.json(entities)
 
+    except PrivacySecurityError as error:
+        st.error(f"File validation error: {error}")
     except DocumentReadError as error:
         st.error(f"Document processing error: {error}")
+        if "scanned" in str(error).lower():
+            st.info(get_ocr_status()["setup_instructions"])
     except ResumeParsingError as error:
         st.error(f"Resume parsing error: {error}")
     except Exception as error:

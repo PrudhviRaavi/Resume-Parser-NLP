@@ -82,11 +82,16 @@ def test_malformed_chart_inputs():
 
 
 def test_streamlit_app_smoke():
-    at = AppTest.from_file("app.py", default_timeout=15)
+    at = AppTest.from_file("app.py", default_timeout=20)
     at.run()
     assert not at.exception, f"AppTest exception: {at.exception}"
     assert any("Resume Parser NLP" in t.value for t in at.title)
-    print("Streamlit AppTest smoke test: PASSED")
+    # Verify sidebar Clear Cached Data button works cleanly
+    clear_btns = [b for b in at.button if b.key == "clear_cache_btn"]
+    assert len(clear_btns) == 1
+    clear_btns[0].click().run()
+    assert not at.exception
+    print("Streamlit AppTest smoke & sidebar cache clear test: PASSED")
 
 
 if __name__ == "__main__":

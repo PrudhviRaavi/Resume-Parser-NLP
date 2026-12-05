@@ -8,3 +8,4 @@ numpy
 plotly
 scikit-learn
 Pillow
+reportlab
