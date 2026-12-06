@@ -24,3 +24,6 @@ desktop.ini
 
 # Generated files
 *.log
+
+# Local-only personal learning and audit notes
+docs/local/

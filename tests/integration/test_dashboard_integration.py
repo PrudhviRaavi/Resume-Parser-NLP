@@ -82,7 +82,8 @@ def test_malformed_chart_inputs():
 
 
 def test_streamlit_app_smoke():
-    at = AppTest.from_file("app.py", default_timeout=20)
+    app_path = Path(__file__).resolve().parents[2] / "app.py"
+    at = AppTest.from_file(str(app_path), default_timeout=20)
     at.run()
     assert not at.exception, f"AppTest exception: {at.exception}"
     assert any("Resume Parser NLP" in t.value for t in at.title)

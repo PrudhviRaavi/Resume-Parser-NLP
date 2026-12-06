@@ -107,7 +107,7 @@ flowchart TB
 - **Local & Offline**: Uploaded documents are processed locally in memory and are **not** sent to external AI APIs or cloud OCR services.
 - **Upload Validation (`modules/privacy_security.py`)**: Enforces `.pdf`/`.docx` extensions, 10 MB size cap, filename sanitization (blocking `..` and null bytes), and magic-byte verification (`%PDF-` / `PK\x03\x04`).
 - **Cache Isolation**: `@st.cache_data` keys cached results by uploaded bytes/text, and the sidebar provides a **Clear Cached Data** button (`st.cache_data.clear()`).
-- **Default Export Redaction**: Shareable JSON, Markdown, and PDF exports redact `name`, `email`, `phone`, `location`, and `links` by default unless the user explicitly opts in. See [docs/PRIVACY_AND_DATA_HANDLING.md](docs/PRIVACY_AND_DATA_HANDLING.md).
+- **Default Export Redaction**: Shareable JSON, Markdown, and PDF exports redact `name`, `email`, `phone`, `location`, and `links` by default unless the user explicitly opts in. See [docs/guides/PRIVACY_AND_DATA_HANDLING.md](docs/guides/PRIVACY_AND_DATA_HANDLING.md).
 
 ## 12. Streamlit Dashboard Tabs
 
@@ -168,7 +168,10 @@ Resume-Parser-NLP/
 │   ├── documents/ & resumes/ & ground_truth/
 │   └── results/                            # Benchmark, cross-format, perf & gate reports
 ├── data/                                   # Curated offline dictionaries (6 modules)
-├── docs/                                   # Privacy & phase reports
+├── docs/
+│   ├── audits/                             # Repository audit & verified commit plan
+│   ├── guides/                             # Privacy & data handling guide
+│   └── reports/                            # Phase 8, 9 & 10 summary reports
 ├── modules/
 │   ├── document_reader.py                  # PDF & DOCX layout-aware reader
 │   ├── ocr_processor.py                    # Optional local Tesseract OCR
@@ -178,7 +181,10 @@ Resume-Parser-NLP/
 │   ├── *_extractor.py                      # Personal info, skill, edu, exp, project, cert
 │   └── nlp/                                # nlp_engine, section_detector, context_analyzer
 ├── test_data/sample_resume.txt             # Synthetic sample fixture
-└── test_*.py                               # 38 unit, integration, E2E & reliability suites
+└── tests/
+    ├── unit/                               # 27 unit test suites
+    ├── integration/                        # 5 integration, AppTest & E2E suites
+    └── regression/                         # 6 benchmark, edge-case & regression suites
 ```
 
 </details>

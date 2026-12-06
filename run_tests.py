@@ -7,6 +7,7 @@ code if any required test fails.
 """
 
 import argparse
+import os
 import subprocess
 import sys
 import time
@@ -15,8 +16,9 @@ from typing import List
 
 
 def discover_test_files(root: Path) -> List[Path]:
-    """Discover unique standalone test_*.py files in deterministic order."""
-    return sorted({p.resolve(): p for p in root.glob("test_*.py")}.values(), key=lambda p: p.name)
+    """Discover unique standalone test_*.py files under tests/ and root in deterministic order."""
+    candidates = list((root / "tests").rglob("test_*.py")) + list(root.glob("test_*.py"))
+    return sorted({p.resolve(): p for p in candidates}.values(), key=lambda p: p.as_posix())
 
 
 def main() -> int:
@@ -38,11 +40,16 @@ def main() -> int:
     print(f"Discovered {len(test_files)} test scripts.\n")
     t_all = time.perf_counter()
 
+    test_env = os.environ.copy()
+    existing_pp = test_env.get("PYTHONPATH", "")
+    test_env["PYTHONPATH"] = f"{root}{os.pathsep}{existing_pp}" if existing_pp else str(root)
+
     for test_path in test_files:
         t0 = time.perf_counter()
         proc = subprocess.run(
             [sys.executable, str(test_path)],
             cwd=str(root),
+            env=test_env,
             capture_output=True,
             text=True,
             encoding="utf-8",
