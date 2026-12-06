@@ -263,6 +263,24 @@ def test_bulleted_and_wrapped_achievements_no_duplication():
     print("Bulleted & wrapped achievements deduplication: PASSED")
 
 
+def test_dense_bulleted_certs_after_metadata():
+    text = """
+    CERTIFICATIONS
+    Certified Kubernetes Administrator
+    Issued by: CNCF
+    Date: March 2024
+    URL: https://training.linuxfoundation.org/cert/cka-123
+    - Google Data Analytics Professional Certificate | Coursera | 2023
+    - AWS Cloud Practitioner | Amazon Web Services | 2022
+    """
+    info = extract_certification_information(text)
+    names = [e["name"] for e in info["entries"]]
+    assert "Certified Kubernetes Administrator" in names
+    assert "Google Data Analytics Professional Certificate" in names
+    assert "AWS Cloud Practitioner" in names
+    print("Dense bulleted certifications after metadata: PASSED")
+
+
 if __name__ == "__main__":
     test_certification_section_extraction()
     test_achievement_section_extraction()
@@ -278,5 +296,6 @@ if __name__ == "__main__":
     test_empty_input()
     test_invalid_input()
     test_bulleted_and_wrapped_achievements_no_duplication()
+    test_dense_bulleted_certs_after_metadata()
 
     print("\nAll certification extractor tests completed!")

@@ -182,6 +182,9 @@ def test_international_institutions_and_field_of_study():
     assert entries[2]["field_of_study"] == "Computer Science (Cybersecurity)"
     assert entries[2]["institution"] is None
 
+    abbr = extract_education_information("EDUCATION\nB.Tech in Computer Science\nNIT Surathkal | 2018 - 2022")
+    assert any("NIT Surathkal" in inst for inst in abbr["institutions"])
+
     print("International institutions & field of study: PASSED")
 
 

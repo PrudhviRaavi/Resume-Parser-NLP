@@ -219,6 +219,32 @@ def _is_valid_title(line, exclusions):
     return True
 
 
+_BULLET_LINE_RE = re.compile(r"^[•●▪◦‣*+\-\d.)]+\s+")
+
+
+def _split_cert_blocks(lines):
+    """Split paragraph lines into individual certification blocks."""
+    if not lines:
+        return []
+    if len(lines) > 1 and all(
+        "|" in ln or DATE_PATTERN.search(ln) or _BULLET_LINE_RE.match(ln)
+        for ln in lines
+    ):
+        return [[ln] for ln in lines]
+
+    blocks = []
+    current = []
+    for ln in lines:
+        if _BULLET_LINE_RE.match(ln) and current:
+            blocks.append(current)
+            current = [ln]
+        else:
+            current.append(ln)
+    if current:
+        blocks.append(current)
+    return blocks
+
+
 def extract_certification_names(text):
     """Extract certification titles."""
     _validate_text(text)
@@ -235,17 +261,17 @@ def extract_certification_names(text):
                 if line.strip()
             ]
 
-            if not lines:
-                continue
+            for block in _split_cert_blocks(lines):
+                title = _clean_entry_title(block[0])
+                if "|" in title:
+                    title = title.split("|", 1)[0].strip()
 
-            title = _clean_entry_title(lines[0])
-
-            if _is_valid_title(
-                title,
-                CERTIFICATION_TITLE_EXCLUSIONS,
-            ):
-                if title not in names:
-                    names.append(title)
+                if _is_valid_title(
+                    title,
+                    CERTIFICATION_TITLE_EXCLUSIONS,
+                ):
+                    if title not in names:
+                        names.append(title)
 
     return names
 
@@ -441,17 +467,7 @@ def _parse_certification_entries(sections):
             if not lines:
                 continue
 
-            # If every line in the paragraph has pipe separators, dates, or bullets,
-            # treat each line as an individual certification entry.
-            if len(lines) > 1 and all(
-                "|" in ln
-                or DATE_PATTERN.search(ln)
-                or re.match(r"^[•●▪◦‣*+\-\d.)]+\s+", ln)
-                for ln in lines
-            ):
-                blocks = [[ln] for ln in lines]
-            else:
-                blocks = [lines]
+            blocks = _split_cert_blocks(lines)
 
             for block in blocks:
                 first_line = block[0]

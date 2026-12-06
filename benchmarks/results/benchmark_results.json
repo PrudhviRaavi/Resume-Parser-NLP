@@ -8,7 +8,7 @@
   "aggregate_by_format": {
     "txt": {
       "document_count": 10,
-      "avg_runtime_ms": 234.38,
+      "avg_runtime_ms": 340.9,
       "personal_info_accuracy": 0.9714,
       "technical_skills": {
         "tp": 88,
@@ -78,7 +78,7 @@
     },
     "pdf": {
       "document_count": 5,
-      "avg_runtime_ms": 191.09,
+      "avg_runtime_ms": 275.73,
       "personal_info_accuracy": 0.9714,
       "technical_skills": {
         "tp": 48,
@@ -121,12 +121,12 @@
         "f1": 1.0
       },
       "certifications": {
-        "tp": 5,
+        "tp": 7,
         "fp": 0,
-        "fn": 2,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.7143,
-        "f1": 0.8333
+        "recall": 1.0,
+        "f1": 1.0
       },
       "achievements": {
         "tp": 4,
@@ -148,7 +148,7 @@
     },
     "docx": {
       "document_count": 6,
-      "avg_runtime_ms": 192.09,
+      "avg_runtime_ms": 249.83,
       "personal_info_accuracy": 0.9762,
       "technical_skills": {
         "tp": 56,
@@ -191,12 +191,12 @@
         "f1": 1.0
       },
       "certifications": {
-        "tp": 6,
+        "tp": 8,
         "fp": 0,
-        "fn": 2,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571
+        "recall": 1.0,
+        "f1": 1.0
       },
       "achievements": {
         "tp": 5,
@@ -219,7 +219,7 @@
   },
   "overall_aggregate": {
     "document_count": 21,
-    "avg_runtime_ms": 211.99,
+    "avg_runtime_ms": 299.36,
     "personal_info_accuracy": 0.9728,
     "technical_skills": {
       "tp": 192,
@@ -262,12 +262,12 @@
       "f1": 1.0
     },
     "certifications": {
-      "tp": 21,
+      "tp": 25,
       "fp": 0,
-      "fn": 4,
+      "fn": 0,
       "precision": 1.0,
-      "recall": 0.84,
-      "f1": 0.913
+      "recall": 1.0,
+      "f1": 1.0
     },
     "achievements": {
       "tp": 14,
@@ -293,7 +293,7 @@
       "profile_type": "standard_fresher",
       "source_label": "benchmarks\\resumes\\01_fresher_standard.txt",
       "format": "txt",
-      "runtime_ms": 907.22,
+      "runtime_ms": 1351.91,
       "personal_information": {
         "fields": {
           "name": {
@@ -498,7 +498,7 @@
       "profile_type": "standard_fresher",
       "source_label": "benchmarks\\documents\\pdf\\01_fresher_standard.pdf",
       "format": "pdf",
-      "runtime_ms": 210.16,
+      "runtime_ms": 523.0,
       "personal_information": {
         "fields": {
           "name": {
@@ -703,7 +703,7 @@
       "profile_type": "standard_fresher",
       "source_label": "benchmarks\\documents\\docx\\01_fresher_standard.docx",
       "format": "docx",
-      "runtime_ms": 233.74,
+      "runtime_ms": 332.97,
       "personal_information": {
         "fields": {
           "name": {
@@ -908,7 +908,7 @@
       "profile_type": "experienced_multi_role",
       "source_label": "benchmarks\\resumes\\02_experienced_multi_role.txt",
       "format": "txt",
-      "runtime_ms": 199.91,
+      "runtime_ms": 275.09,
       "personal_information": {
         "fields": {
           "name": {
@@ -1102,7 +1102,7 @@
       "profile_type": "experienced_multi_role",
       "source_label": "benchmarks\\documents\\pdf\\02_experienced_multi_role.pdf",
       "format": "pdf",
-      "runtime_ms": 205.74,
+      "runtime_ms": 208.36,
       "personal_information": {
         "fields": {
           "name": {
@@ -1296,7 +1296,7 @@
       "profile_type": "experienced_multi_role",
       "source_label": "benchmarks\\documents\\docx\\02_experienced_multi_role.docx",
       "format": "docx",
-      "runtime_ms": 189.03,
+      "runtime_ms": 258.82,
       "personal_information": {
         "fields": {
           "name": {
@@ -1490,7 +1490,7 @@
       "profile_type": "same_company_promotions",
       "source_label": "benchmarks\\resumes\\03_same_company_promotions.txt",
       "format": "txt",
-      "runtime_ms": 151.42,
+      "runtime_ms": 288.11,
       "personal_information": {
         "fields": {
           "name": {
@@ -1684,7 +1684,7 @@
       "profile_type": "unusual_headings",
       "source_label": "benchmarks\\resumes\\04_unusual_headings.txt",
       "format": "txt",
-      "runtime_ms": 126.49,
+      "runtime_ms": 171.94,
       "personal_information": {
         "fields": {
           "name": {
@@ -1894,7 +1894,7 @@
       "profile_type": "unusual_headings",
       "source_label": "benchmarks\\documents\\docx\\04_unusual_headings.docx",
       "format": "docx",
-      "runtime_ms": 121.4,
+      "runtime_ms": 144.28,
       "personal_information": {
         "fields": {
           "name": {
@@ -2104,7 +2104,7 @@
       "profile_type": "international_eu_uk",
       "source_label": "benchmarks\\resumes\\05_international_eu_uk.txt",
       "format": "txt",
-      "runtime_ms": 123.53,
+      "runtime_ms": 145.84,
       "personal_information": {
         "fields": {
           "name": {
@@ -2297,7 +2297,7 @@
       "profile_type": "international_eu_uk",
       "source_label": "benchmarks\\documents\\pdf\\05_international_eu_uk.pdf",
       "format": "pdf",
-      "runtime_ms": 120.09,
+      "runtime_ms": 188.84,
       "personal_information": {
         "fields": {
           "name": {
@@ -2490,7 +2490,7 @@
       "profile_type": "international_eu_uk",
       "source_label": "benchmarks\\documents\\docx\\05_international_eu_uk.docx",
       "format": "docx",
-      "runtime_ms": 158.65,
+      "runtime_ms": 162.63,
       "personal_information": {
         "fields": {
           "name": {
@@ -2683,7 +2683,7 @@
       "profile_type": "incomplete_missing_sections",
       "source_label": "benchmarks\\resumes\\06_incomplete_missing_sections.txt",
       "format": "txt",
-      "runtime_ms": 39.73,
+      "runtime_ms": 56.69,
       "personal_information": {
         "fields": {
           "name": {
@@ -2855,7 +2855,7 @@
       "profile_type": "cybersecurity_specialist",
       "source_label": "benchmarks\\resumes\\07_cybersecurity_specialist.txt",
       "format": "txt",
-      "runtime_ms": 192.99,
+      "runtime_ms": 252.83,
       "personal_information": {
         "fields": {
           "name": {
@@ -3042,7 +3042,7 @@
       "profile_type": "cybersecurity_specialist",
       "source_label": "benchmarks\\documents\\pdf\\07_cybersecurity_specialist.pdf",
       "format": "pdf",
-      "runtime_ms": 179.78,
+      "runtime_ms": 201.22,
       "personal_information": {
         "fields": {
           "name": {
@@ -3229,7 +3229,7 @@
       "profile_type": "cybersecurity_specialist",
       "source_label": "benchmarks\\documents\\docx\\07_cybersecurity_specialist.docx",
       "format": "docx",
-      "runtime_ms": 204.51,
+      "runtime_ms": 252.65,
       "personal_information": {
         "fields": {
           "name": {
@@ -3416,7 +3416,7 @@
       "profile_type": "data_science_analyst",
       "source_label": "benchmarks\\resumes\\08_data_science_analyst.txt",
       "format": "txt",
-      "runtime_ms": 182.77,
+      "runtime_ms": 206.24,
       "personal_information": {
         "fields": {
           "name": {
@@ -3606,7 +3606,7 @@
       "profile_type": "devops_cloud_engineer",
       "source_label": "benchmarks\\resumes\\09_devops_cloud_engineer.txt",
       "format": "txt",
-      "runtime_ms": 155.64,
+      "runtime_ms": 366.06,
       "personal_information": {
         "fields": {
           "name": {
@@ -3786,7 +3786,7 @@
       "profile_type": "dense_projects_certs_awards",
       "source_label": "benchmarks\\resumes\\10_dense_projects_certs_awards.txt",
       "format": "txt",
-      "runtime_ms": 264.12,
+      "runtime_ms": 294.24,
       "personal_information": {
         "fields": {
           "name": {
@@ -4004,7 +4004,7 @@
       "profile_type": "dense_projects_certs_awards",
       "source_label": "benchmarks\\documents\\pdf\\10_dense_projects_certs_awards.pdf",
       "format": "pdf",
-      "runtime_ms": 239.68,
+      "runtime_ms": 257.23,
       "personal_information": {
         "fields": {
           "name": {
@@ -4156,32 +4156,17 @@
         "mismatches": []
       },
       "certifications": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 2,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.3333,
-        "f1": 0.5,
+        "recall": 1.0,
+        "f1": 1.0,
         "gt_count": 3,
-        "pred_count": 1,
+        "pred_count": 3,
         "issuer_accuracy": 1.0,
         "date_accuracy": 1.0,
-        "mismatches": [
-          {
-            "section": "certifications",
-            "field": "entry",
-            "expected": "Google Data Analytics Professional Certificate",
-            "actual": null,
-            "type": "missed"
-          },
-          {
-            "section": "certifications",
-            "field": "entry",
-            "expected": "AWS Cloud Practitioner",
-            "actual": null,
-            "type": "missed"
-          }
-        ]
+        "mismatches": []
       },
       "achievements": {
         "tp": 3,
@@ -4211,7 +4196,7 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 4,
+      "mismatch_count": 2,
       "mismatches": [
         {
           "section": "education",
@@ -4219,20 +4204,6 @@
           "expected": "94%",
           "actual": "94",
           "type": "mismatch"
-        },
-        {
-          "section": "certifications",
-          "field": "entry",
-          "expected": "Google Data Analytics Professional Certificate",
-          "actual": null,
-          "type": "missed"
-        },
-        {
-          "section": "certifications",
-          "field": "entry",
-          "expected": "AWS Cloud Practitioner",
-          "actual": null,
-          "type": "missed"
         },
         {
           "section": "technical_skills",
@@ -4251,7 +4222,7 @@
       "profile_type": "dense_projects_certs_awards",
       "source_label": "benchmarks\\documents\\docx\\10_dense_projects_certs_awards.docx",
       "format": "docx",
-      "runtime_ms": 245.18,
+      "runtime_ms": 347.6,
       "personal_information": {
         "fields": {
           "name": {
@@ -4403,32 +4374,17 @@
         "mismatches": []
       },
       "certifications": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 2,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.3333,
-        "f1": 0.5,
+        "recall": 1.0,
+        "f1": 1.0,
         "gt_count": 3,
-        "pred_count": 1,
+        "pred_count": 3,
         "issuer_accuracy": 1.0,
         "date_accuracy": 1.0,
-        "mismatches": [
-          {
-            "section": "certifications",
-            "field": "entry",
-            "expected": "Google Data Analytics Professional Certificate",
-            "actual": null,
-            "type": "missed"
-          },
-          {
-            "section": "certifications",
-            "field": "entry",
-            "expected": "AWS Cloud Practitioner",
-            "actual": null,
-            "type": "missed"
-          }
-        ]
+        "mismatches": []
       },
       "achievements": {
         "tp": 3,
@@ -4458,7 +4414,7 @@
         "missed_expected": [],
         "incorrectly_detected_absent": []
       },
-      "mismatch_count": 4,
+      "mismatch_count": 2,
       "mismatches": [
         {
           "section": "education",
@@ -4466,20 +4422,6 @@
           "expected": "94%",
           "actual": "94",
           "type": "mismatch"
-        },
-        {
-          "section": "certifications",
-          "field": "entry",
-          "expected": "Google Data Analytics Professional Certificate",
-          "actual": null,
-          "type": "missed"
-        },
-        {
-          "section": "certifications",
-          "field": "entry",
-          "expected": "AWS Cloud Practitioner",
-          "actual": null,
-          "type": "missed"
         },
         {
           "section": "technical_skills",

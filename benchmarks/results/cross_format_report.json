@@ -1,20 +1,20 @@
 {
   "total_comparisons": 11,
-  "avg_overall_parity": 0.9865,
+  "avg_overall_parity": 1.0,
   "summary_by_pair": {
     "txt_vs_pdf": {
       "count": 5,
-      "avg_overall_parity": 0.9852,
+      "avg_overall_parity": 1.0,
       "avg_skills_parity": 1.0,
       "avg_sections_parity": 1.0,
-      "avg_certifications_parity": 0.8667
+      "avg_certifications_parity": 1.0
     },
     "txt_vs_docx": {
       "count": 6,
-      "avg_overall_parity": 0.9877,
+      "avg_overall_parity": 1.0,
       "avg_skills_parity": 1.0,
       "avg_sections_parity": 1.0,
-      "avg_certifications_parity": 0.8889
+      "avg_certifications_parity": 1.0
     }
   },
   "comparisons": [
@@ -164,7 +164,7 @@
     },
     {
       "pair": "txt_vs_pdf",
-      "overall_parity": 0.9259,
+      "overall_parity": 1.0,
       "personal_info_parity": 1.0,
       "skills_parity": 1.0,
       "sections_parity": 1.0,
@@ -172,25 +172,15 @@
       "experience_parity": 1.0,
       "internships_parity": 1.0,
       "projects_parity": 1.0,
-      "certifications_parity": 0.3333,
+      "certifications_parity": 1.0,
       "achievements_parity": 1.0,
-      "difference_count": 1,
-      "differences": [
-        {
-          "category": "certifications",
-          "field": "names",
-          "only_in_txt": [
-            "aws cloud practitioner",
-            "google data analytics professional certificate"
-          ],
-          "only_in_pdf": []
-        }
-      ],
+      "difference_count": 0,
+      "differences": [],
       "stem": "10_dense_projects_certs_awards"
     },
     {
       "pair": "txt_vs_docx",
-      "overall_parity": 0.9259,
+      "overall_parity": 1.0,
       "personal_info_parity": 1.0,
       "skills_parity": 1.0,
       "sections_parity": 1.0,
@@ -198,20 +188,10 @@
       "experience_parity": 1.0,
       "internships_parity": 1.0,
       "projects_parity": 1.0,
-      "certifications_parity": 0.3333,
+      "certifications_parity": 1.0,
       "achievements_parity": 1.0,
-      "difference_count": 1,
-      "differences": [
-        {
-          "category": "certifications",
-          "field": "names",
-          "only_in_txt": [
-            "aws cloud practitioner",
-            "google data analytics professional certificate"
-          ],
-          "only_in_docx": []
-        }
-      ],
+      "difference_count": 0,
+      "differences": [],
       "stem": "10_dense_projects_certs_awards"
     }
   ]

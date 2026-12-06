@@ -76,6 +76,13 @@ def test_exports_and_privacy_redaction():
         assert "Job Match Analysis" in pdf_text
         assert "Page 1 of" in pdf_text
 
+    # 4. Unicode TTF PDF export when include_personal_info=True
+    pdf_unicode = export_report_pdf(report, include_personal_info=True)
+    with pymupdf.open(stream=pdf_unicode, filetype="pdf") as pdf_u:
+        u_text = "\n".join(page.get_text("text") for page in pdf_u)
+        assert "ETH Zürich" in u_text or "Zürich" in u_text
+        assert "elodie.laurent@example.com" in u_text
+
     print("JSON, Markdown, PDF export & privacy redaction: PASSED")
 
 

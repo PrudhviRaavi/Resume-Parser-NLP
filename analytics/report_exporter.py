@@ -13,13 +13,16 @@ unless include_personal_info=True is explicitly requested.
 import copy
 import json
 from io import BytesIO
-from typing import Any, Dict, List, Optional
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (
     PageBreak,
@@ -98,6 +101,25 @@ def export_report_markdown(
     return md
 
 
+def _resolve_pdf_fonts() -> Tuple[str, str]:
+    """Register an available system Unicode TTF font pair, or fall back to Helvetica."""
+    candidates = [
+        ("UnicodeSans", r"C:\Windows\Fonts\arial.ttf", "UnicodeSansBold", r"C:\Windows\Fonts\arialbd.ttf"),
+        ("UnicodeSans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "UnicodeSansBold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ]
+    for reg_name, reg_path, bold_name, bold_path in candidates:
+        if Path(reg_path).exists():
+            try:
+                if reg_name not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont(reg_name, reg_path))
+                if Path(bold_path).exists() and bold_name not in pdfmetrics.getRegisteredFontNames():
+                    pdfmetrics.registerFont(TTFont(bold_name, bold_path))
+                return reg_name, (bold_name if Path(bold_path).exists() else reg_name)
+            except Exception:
+                continue
+    return "Helvetica", "Helvetica-Bold"
+
+
 class _NumberedCanvas(canvas.Canvas):
     """Canvas that adds 'Page X of Y' footer numbering."""
 
@@ -119,7 +141,8 @@ class _NumberedCanvas(canvas.Canvas):
 
     def _draw_page_number(self, page_count: int):
         self.saveState()
-        self.setFont("Helvetica", 8)
+        font_name = "UnicodeSans" if "UnicodeSans" in pdfmetrics.getRegisteredFontNames() else "Helvetica"
+        self.setFont(font_name, 8)
         self.setFillColor(colors.grey)
         self.drawRightString(
             LETTER[0] - 0.75 * inch,
@@ -133,14 +156,19 @@ def _safe_p(text: Any, style: ParagraphStyle) -> Paragraph:
     return Paragraph(escape(str(text if text is not None else "")), style)
 
 
-def _styled_table(rows: List[List[Any]], col_widths: List[float], style_body: ParagraphStyle) -> Table:
+def _styled_table(
+    rows: List[List[Any]],
+    col_widths: List[float],
+    style_body: ParagraphStyle,
+    bold_font: str = "Helvetica-Bold",
+) -> Table:
     formatted = [[_safe_p(cell, style_body) for cell in row] for row in rows]
     tbl = Table(formatted, colWidths=col_widths, repeatRows=1)
     tbl.setStyle(
         TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1F3A5F")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+            ("FONTNAME", (0, 0), (-1, 0), bold_font),
             ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#CBD5E1")),
             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F8FAFC")]),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -174,10 +202,12 @@ def export_report_pdf(
         title="Resume Intelligence Report",
     )
 
+    regular_font, bold_font = _resolve_pdf_fonts()
     styles = getSampleStyleSheet()
     title_style = ParagraphStyle(
         "ReportTitle",
         parent=styles["Heading1"],
+        fontName=bold_font,
         fontSize=16,
         textColor=colors.HexColor("#0F172A"),
         spaceAfter=10,
@@ -185,6 +215,7 @@ def export_report_pdf(
     h2_style = ParagraphStyle(
         "SectionH2",
         parent=styles["Heading2"],
+        fontName=bold_font,
         fontSize=12,
         textColor=colors.HexColor("#1F3A5F"),
         spaceBefore=10,
@@ -193,6 +224,7 @@ def export_report_pdf(
     body_style = ParagraphStyle(
         "BodyTextClean",
         parent=styles["BodyText"],
+        fontName=regular_font,
         fontSize=9,
         leading=12,
     )

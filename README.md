@@ -11,6 +11,7 @@
 [![Plotly](https://img.shields.io/badge/Plotly-Visualizations-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
 [![ReportLab](https://img.shields.io/badge/ReportLab-PDF%20Export-0B5394?style=for-the-badge)](https://www.reportlab.com/)
 [![Processing](https://img.shields.io/badge/Processing-100%25%20Local%20%26%20Offline-2EA44F?style=for-the-badge)](#privacy-and-security-design)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 ---
 
@@ -125,11 +126,11 @@ Evaluated offline across **21 benchmark documents** (`10` TXT, `5` PDF, `6` DOCX
 | Format | Docs | PI Acc | Skills F1 | Edu F1 | Exp F1 | Intern F1 | Proj F1 | Cert F1 | Ach F1 | Sec F1 | Avoid Violations |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **TXT** | 10 | 97.14% | 96.70% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 99.01% | 0 |
-| **PDF** | 5 | 97.14% | 95.05% | 100.00% | 100.00% | 100.00% | 100.00% | 83.33% | 100.00% | 100.00% | 0 |
-| **DOCX** | 6 | 97.62% | 94.92% | 100.00% | 100.00% | 100.00% | 100.00% | 85.71% | 100.00% | 98.51% | 0 |
+| **PDF** | 5 | 97.14% | 95.05% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 0 |
+| **DOCX** | 6 | 97.62% | 94.92% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% | 98.51% | 0 |
 
 - **Cross-Format Parity** (`benchmarks/cross_format_evaluator.py`): `98.65%` average parity (`txt_vs_pdf`: `98.52%`, `txt_vs_docx`: `98.77%`).
-- **Benchmark Limitations**: PDF/DOCX certificate F1 is lower than TXT (`83.33%`/`85.71%` vs `100.00%`) due to multi-column/line-wrapped certificate layouts in dense benchmark fixtures (e.g., `BM-10`), and minor location/skill-alias edge cases remain documented in `benchmarks/results/benchmark_report.md`.
+- **Benchmark Limitations**: Minor location formatting (`San Francisco, CA` vs `San Francisco`) and skill-alias edge cases remain documented in `benchmarks/results/benchmark_report.md`.
 
 ## 14. Project Structure
 
@@ -247,7 +248,7 @@ Shareable reports can be exported from the **Contextual NLP & Export** tab in **
   - Local `tesseract` binary is required for real scanned PDFs.
   - PDF block ordering targets 1- and 2-column layouts; 3+ column or overlapping graphic layouts fall back to default extraction order.
   - `en_core_web_sm` is lightweight and offline-friendly but relies on dictionary/context fallbacks for rare institutions or international names.
-  - ReportLab's built-in `Helvetica` font covers Latin-1 cleanly; non-Latin scripts in PDF exports require registering an external TTF font.
+  - System Unicode TTF fonts (`Arial` on Windows, `DejaVuSans` on Linux) are registered automatically when available for PDF exports, falling back to `Helvetica` otherwise.
   - Quality and match scores measure deterministic text alignment only—they do **not** predict hiring outcomes or guarantee ATS compatibility.
 - **Future Improvements**: Broaden non-software skill/institution dictionaries, register a Unicode TTF font for non-Latin PDF exports, and add optional multi-column (>2) PDF clustering.
 

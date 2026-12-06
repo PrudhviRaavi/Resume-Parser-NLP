@@ -117,6 +117,11 @@ def extract_degrees(text):
     return sorted(degrees_found)
 
 
+_INSTITUTION_ABBREV_RE = re.compile(
+    r"\b(?:IIT|NIT|IIIT|BITS|MIT|ETH|DTU|NSUT|IIITD)\b"
+)
+
+
 def extract_institutions(text):
     """
     Identify likely educational institution names
@@ -143,7 +148,7 @@ def extract_institutions(text):
         if any(
             keyword in lowered_line
             for keyword in INSTITUTION_KEYWORDS
-        ):
+        ) or _INSTITUTION_ABBREV_RE.search(cleaned_line):
             institutions.append(cleaned_line)
 
     return list(dict.fromkeys(institutions))
