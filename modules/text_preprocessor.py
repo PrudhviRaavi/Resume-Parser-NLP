@@ -10,6 +10,8 @@ from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from nltk.tokenize import sent_tokenize, word_tokenize
 
+from modules.nlp.nlp_engine import NLPEngineError, get_nlp_model
+
 
 # =========================================================
 # 1. CUSTOM EXCEPTION
@@ -24,28 +26,36 @@ class TextPreprocessingError(Exception):
 # 2. INITIALIZATION
 # =========================================================
 
-# Load spaCy model only when required.
-_nlp = None
-
-# Initialize NLTK components.
+# Initialize NLTK components lazily so importing this module never fails
+# on fresh environments before NLTK corpora are downloaded.
 lemmatizer = WordNetLemmatizer()
-english_stopwords = set(stopwords.words("english"))
+_english_stopwords = None
+
+
+def _ensure_nltk_resource(resource_path: str, download_name: str) -> None:
+    try:
+        nltk.data.find(resource_path)
+    except LookupError:
+        try:
+            nltk.download(download_name, quiet=True)
+        except Exception:
+            pass
+
+
+def _get_english_stopwords() -> set[str]:
+    global _english_stopwords
+    if _english_stopwords is None:
+        _ensure_nltk_resource("corpora/stopwords", "stopwords")
+        _english_stopwords = set(stopwords.words("english"))
+    return _english_stopwords
 
 
 def get_spacy_model():
-    """Load and cache the spaCy English model."""
-
-    global _nlp
-
-    if _nlp is None:
-        try:
-            _nlp = spacy.load("en_core_web_sm")
-        except OSError as error:
-            raise TextPreprocessingError(
-                "spaCy model 'en_core_web_sm' is not installed."
-            ) from error
-
-    return _nlp
+    """Reuse the shared cached spaCy English model to avoid duplicate memory usage."""
+    try:
+        return get_nlp_model()
+    except NLPEngineError as error:
+        raise TextPreprocessingError(str(error)) from error
 
 
 # =========================================================
@@ -129,6 +139,8 @@ def tokenize_text(text: str) -> list[str]:
         return []
 
     try:
+        _ensure_nltk_resource("tokenizers/punkt", "punkt")
+        _ensure_nltk_resource("tokenizers/punkt_tab", "punkt_tab")
         return word_tokenize(text)
 
     except LookupError as error:
@@ -150,10 +162,11 @@ def remove_stopwords(tokens: list[str]) -> list[str]:
     """
 
     filtered_tokens = []
+    sw = _get_english_stopwords()
 
     for token in tokens:
 
-        if token.lower() in english_stopwords:
+        if token.lower() in sw:
             continue
 
         # Remove tokens containing only punctuation.
@@ -178,6 +191,8 @@ def get_pos_tags(tokens: list[str]) -> list[dict[str, str]]:
         return []
 
     try:
+        _ensure_nltk_resource("taggers/averaged_perceptron_tagger_eng", "averaged_perceptron_tagger_eng")
+        _ensure_nltk_resource("taggers/averaged_perceptron_tagger", "averaged_perceptron_tagger")
         tagged_tokens = nltk.pos_tag(tokens)
 
         return [

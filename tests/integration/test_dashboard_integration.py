@@ -92,7 +92,18 @@ def test_streamlit_app_smoke():
     assert len(clear_btns) == 1
     clear_btns[0].click().run()
     assert not at.exception
-    print("Streamlit AppTest smoke & sidebar cache clear test: PASSED")
+
+    # Verify two independent AppTest sessions do not share session_state caches
+    at_a = AppTest.from_file(str(app_path), default_timeout=20)
+    at_b = AppTest.from_file(str(app_path), default_timeout=20)
+    at_a.run()
+    at_b.run()
+    at_a.session_state["_session_analytics_cache"] = {"k1": {"user": "A"}}
+    at_b.session_state["_session_analytics_cache"] = {"k2": {"user": "B"}}
+    [b for b in at_a.button if b.key == "clear_cache_btn"][0].click().run()
+    assert "_session_analytics_cache" not in at_a.session_state
+    assert at_b.session_state["_session_analytics_cache"] == {"k2": {"user": "B"}}
+    print("Streamlit AppTest smoke, cache clear & session isolation test: PASSED")
 
 
 if __name__ == "__main__":

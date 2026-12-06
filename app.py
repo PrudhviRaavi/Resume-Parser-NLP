@@ -35,6 +35,7 @@ from modules.ocr_processor import get_ocr_status
 from modules.privacy_security import (
     DATA_RETENTION_POLICY,
     PrivacySecurityError,
+    compute_content_digest,
     validate_upload_security,
 )
 from modules.resume_parser import ResumeParsingError, parse_resume
@@ -53,26 +54,59 @@ st.set_page_config(
 
 
 # ==================================================
-# CACHED ANALYTICS WRAPPERS
+# SESSION-SCOPED CACHE WRAPPERS (PRIVACY-ISOLATED)
 # ==================================================
 
-@st.cache_data(show_spinner=False, max_entries=16)
+_MAX_SESSION_CACHE_ENTRIES = 4
+
+
+def _session_cache_get(bucket: str, key: str):
+    cache = st.session_state.setdefault(bucket, {})
+    return cache.get(key)
+
+
+def _session_cache_set(bucket: str, key: str, value) -> None:
+    cache = st.session_state.setdefault(bucket, {})
+    if key in cache:
+        cache.pop(key)
+    elif len(cache) >= _MAX_SESSION_CACHE_ENTRIES:
+        oldest_key = next(iter(cache))
+        cache.pop(oldest_key, None)
+    cache[key] = value
+
+
 def cached_extract_text(file_name: str, file_bytes: bytes) -> str:
-    """Extract document text once per uploaded file."""
-    return extract_text(file_name, file_bytes)
+    """Extract document text once per uploaded file within the current session."""
+    key = f"{file_name}:{compute_content_digest(file_bytes)}"
+    hit = _session_cache_get("_session_text_cache", key)
+    if hit is not None:
+        return hit
+    text = extract_text(file_name, file_bytes)
+    _session_cache_set("_session_text_cache", key, text)
+    return text
 
 
-@st.cache_data(show_spinner=False, max_entries=16)
 def cached_resume_analytics(resume_text: str) -> dict:
-    """Run parsing, validation, skill analysis, and general suggestions once per resume."""
-    return run_resume_analytics(resume_text)
+    """Run parsing, validation, skill analysis, and suggestions once per session resume."""
+    key = compute_content_digest(resume_text.encode("utf-8", errors="replace"))
+    hit = _session_cache_get("_session_analytics_cache", key)
+    if hit is not None:
+        return hit
+    result = run_resume_analytics(resume_text)
+    _session_cache_set("_session_analytics_cache", key, result)
+    return result
 
 
-@st.cache_data(show_spinner=False, max_entries=16)
 def cached_jd_analytics(resume_text: str, job_description: str) -> dict:
     """Run JD matching and JD-aware suggestions without re-parsing the resume."""
     base = cached_resume_analytics(resume_text)
-    return run_jd_analytics(base["parsed"], job_description)
+    key = compute_content_digest(f"{resume_text}\n---\n{job_description}".encode("utf-8", errors="replace"))
+    hit = _session_cache_get("_session_jd_cache", key)
+    if hit is not None:
+        return hit
+    result = run_jd_analytics(base["parsed"], job_description)
+    _session_cache_set("_session_jd_cache", key, result)
+    return result
 
 
 def analyze_resume(resume_text: str) -> dict:
@@ -129,8 +163,18 @@ with st.sidebar:
     st.markdown("**Privacy & Local Data**")
     st.caption(DATA_RETENTION_POLICY["resume_disk_storage"])
     if st.button("Clear Cached Data", key="clear_cache_btn"):
-        st.cache_data.clear()
-        st.success("In-memory cache cleared.")
+        for k in (
+            "_session_text_cache",
+            "_session_analytics_cache",
+            "_session_jd_cache",
+            "resume_text",
+            "resume_file_name",
+            "jd_input",
+            "multi_jd_input",
+            "compare_resume_text",
+        ):
+            st.session_state.pop(k, None)
+        st.success("Session data cleared.")
     st.divider()
     st.caption("Built with Python, Streamlit, spaCy, NLTK, scikit-learn & Plotly")
 
