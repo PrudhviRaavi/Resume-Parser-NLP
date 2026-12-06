@@ -194,7 +194,7 @@ pip install -r requirements.txt
 
 # 3. Download required offline spaCy and NLTK models
 python -m spacy download en_core_web_sm
-python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('stopwords'); nltk.download('wordnet')"
+python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4'); nltk.download('averaged_perceptron_tagger_eng'); nltk.download('averaged_perceptron_tagger')"
 
 # 4. Run the local Streamlit dashboard
 streamlit run app.py
