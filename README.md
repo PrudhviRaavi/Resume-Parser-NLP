@@ -2,6 +2,7 @@
 
 **An offline, deterministic, hybrid NLP Resume Intelligence Platform for structured extraction, evidence-backed skill analysis, explainable job matching, fair resume comparison, and shareable PDF/Markdown/JSON reporting.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://resume-parser-nlp.streamlit.app/)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![spaCy](https://img.shields.io/badge/spaCy-en__core__web__sm-09A3D5?style=for-the-badge&logo=spacy&logoColor=white)](https://spacy.io/)
@@ -12,6 +13,19 @@
 [![ReportLab](https://img.shields.io/badge/ReportLab-PDF%20Export-0B5394?style=for-the-badge)](https://www.reportlab.com/)
 [![Processing](https://img.shields.io/badge/Processing-100%25%20Local%20%26%20Offline-2EA44F?style=for-the-badge)](#privacy-and-security-design)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
+---
+
+## Live Demo & Quick Summary
+
+| Resource | Details |
+| :--- | :--- |
+| **Live Demo** | **[https://resume-parser-nlp.streamlit.app/](https://resume-parser-nlp.streamlit.app/)** |
+| **GitHub Repository** | **[https://github.com/PrudhviRaavi/Resume-Parser-NLP](https://github.com/PrudhviRaavi/Resume-Parser-NLP)** |
+| **Supported Formats** | **PDF**, **DOCX** (Streamlit UI) & **TXT** (Python API & benchmark suite) |
+| **CI & Deployment** | **GitHub Actions** (`ubuntu-latest` 39-check gate) & **Streamlit Community Cloud** |
+
+**What it does in 30 seconds:** Upload a resume to extract structured profile, skills, education, experience, projects, and certifications using deterministic hybrid NLP (`spaCy` + `NLTK` + rules) — then inspect skill evidence, explainable single/multi-job matching, fair resume comparison, quality scoring, and redacted JSON/Markdown/PDF exports.
 
 ---
 
@@ -41,38 +55,23 @@ Conventional resume parsers either rely on brittle regular expressions that scra
 | **UI & Visualization** | `Streamlit`, `Plotly`, `Pandas`, `NumPy` |
 | **Document Processing** | `PyMuPDF`, `python-docx`, `Pillow`, optional local `Tesseract OCR` |
 | **NLP & Matching** | `spaCy` (`en_core_web_sm`), `NLTK`, `scikit-learn` (TF-IDF), curated Python dictionaries, regex/context rules |
-| **Reporting & QA** | `ReportLab`, unified `run_tests.py`, GitHub Actions CI |
+| **Reporting & QA** | `ReportLab`, unified `run_tests.py`, `GitHub Actions` CI, `Streamlit Community Cloud` |
 
 ## 5. System Architecture
 
 ```mermaid
 flowchart TB
-    User["User (Local Browser / Python CLI)"] --> UI["app.py (Streamlit 6-Tab Dashboard)"]
-
-    subgraph Ingestion ["Layer 1: Security & Ingestion"]
-        Priv["modules/privacy_security.py (Magic Bytes, <=10 MB, Path Safety)"]
-        Doc["modules/document_reader.py (PDF Blocks, DOCX Tables/Headers/TextBoxes)"]
-        OCR["modules/ocr_processor.py (Optional Local Tesseract)"]
-    end
-
-    subgraph CoreNLP ["Layer 2: Hybrid NLP Pipeline"]
-        Parser["modules/resume_parser.py: parse_resume()"]
-        NLP["modules/nlp/ (nlp_engine, section_detector, context_analyzer)"]
-        Ext["6 Domain Extractors + data/ Dictionaries"]
-    end
-
-    subgraph Analytics ["Layer 3: Intelligence & Export"]
-        Helpers["analytics/dashboard_helpers.py"]
-        Intel["Skill, Achievement, Quality, Explainable & Multi-Job Matchers, Comparison"]
-        Export["analytics/report_exporter.py (JSON, Markdown, ReportLab PDF)"]
-    end
-
-    UI --> Priv --> Doc
-    Doc -. "If scanned & Tesseract installed" .-> OCR
-    Doc --> Helpers --> Parser
-    Parser --> NLP
-    Parser --> Ext
-    Helpers --> Intel --> Export
+    Upload["Resume Upload (.pdf / .docx)"] --> Sec["modules/privacy_security.py (Extension, <=10 MB, Magic Bytes)"]
+    Sec --> TextExt["modules/document_reader.py (PDF Blocks / DOCX Layout + Optional OCR)"]
+    TextExt --> Pre["Text & Section Detection (modules/text_preprocessor.py, section_detector.py)"]
+    Pre --> Ctx["Contextual NLP Analysis (modules/nlp/nlp_engine.py + context_analyzer.py)"]
+    Ctx --> Ext["Specialized Extractors (Personal Info, Skills, Edu, Exp, Projects, Certs)"]
+    Ext --> Data["Structured Resume Data (modules/resume_parser.py: parse_resume)"]
+    Data --> Analytics["Resume Analytics (Skill Evidence, Quality, Validation, Intelligence Report)"]
+    Analytics --> UI["Streamlit 6-Tab Dashboard (app.py)"]
+    UI --> Match["Job Matching & Multi-Job Evaluation (explainable_job_matcher, multi_job_matcher)"]
+    UI --> Compare["Fair Resume Comparison (resume_comparison.py)"]
+    UI --> Export["Shareable Exports (report_exporter.py: JSON, Markdown, PDF)"]
 ```
 
 ## 6. How the Hybrid NLP Pipeline Works
@@ -104,9 +103,9 @@ flowchart TB
 
 ## 11. Privacy & Security Design
 
-- **Local & Offline**: Uploaded documents are processed locally in memory and are **not** sent to external AI APIs or cloud OCR services.
-- **Upload Validation (`modules/privacy_security.py`)**: Enforces `.pdf`/`.docx` extensions, 10 MB size cap, filename sanitization (blocking `..` and null bytes), and magic-byte verification (`%PDF-` / `PK\x03\x04`).
-- **Cache Isolation**: `@st.cache_data` keys cached results by uploaded bytes/text, and the sidebar provides a **Clear Cached Data** button (`st.cache_data.clear()`).
+- **Processing & Retention**: Uploaded documents are processed in memory and are **not** written to a persistent database or sent to external AI APIs. Optional OCR uses ephemeral `TemporaryDirectory` storage deleted after each page.
+- **Session-Scoped Cache Isolation**: `app.py` stores extracted text and analytics inside per-user `st.session_state` caches (max 4 entries per bucket, keyed by SHA-256 content digest), and the **Clear Cached Data** button clears only the active user's session data.
+- **Public Demo Caution**: Avoid uploading confidential or sensitive personal resumes to the public Streamlit Community Cloud demo; run the app locally for private documents.
 - **Default Export Redaction**: Shareable JSON, Markdown, and PDF exports redact `name`, `email`, `phone`, `location`, and `links` by default unless the user explicitly opts in. See [docs/guides/PRIVACY_AND_DATA_HANDLING.md](docs/guides/PRIVACY_AND_DATA_HANDLING.md).
 
 ## 12. Streamlit Dashboard Tabs
@@ -119,9 +118,28 @@ The local Streamlit application (`app.py`) provides 6 interactive tabs:
 5. **Improvement Suggestions** — Priority-filtered, evidence-backed recommendations.
 6. **Contextual NLP & Export** — Section/entity/relationship metrics and JSON, Markdown, and PDF intelligence report downloads.
 
+## Screenshots
+
+<details open>
+<summary>Application Walkthrough (Captured Using Synthetic Resumes)</summary>
+
+| 1. Dashboard & Upload | 2. Overview & Extracted Data |
+| :---: | :---: |
+| ![Dashboard Upload](docs/images/01_dashboard_upload.png) | ![Resume Overview](docs/images/02_resume_overview.png) |
+
+| 3. Skill Analysis & Charts | 4. Explainable Job Matching |
+| :---: | :---: |
+| ![Skills Analytics](docs/images/03_skills_analytics.png) | ![Job Matching](docs/images/04_job_matching.png) |
+
+| 5. Evidence-Based Resume Comparison | 6. Contextual NLP & Report Exports |
+| :---: | :---: |
+| ![Resume Comparison](docs/images/05_resume_comparison.png) | ![Export Reports](docs/images/06_export_reports.png) |
+
+</details>
+
 ## 13. Benchmark Results & Regression Gate
 
-Evaluated offline across **21 benchmark documents** (`10` TXT, `5` PDF, `6` DOCX) against manually authored ground truth (`benchmarks/baseline.json` is **frozen** and protected by `benchmarks/regression_gate.py`):
+Evaluated offline across **21 benchmark documents** (`10` TXT, `5` PDF, `6` DOCX) against manually authored ground truth (`benchmarks/baseline.json` is **frozen** and protected by `benchmarks/regression_gate.py`). *These results reflect the project's 21-document benchmark dataset, not guaranteed accuracy on every real-world resume.*
 
 | Format | Docs | PI Acc | Skills F1 | Edu F1 | Exp F1 | Intern F1 | Proj F1 | Cert F1 | Ach F1 | Sec F1 | Avoid Violations |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
